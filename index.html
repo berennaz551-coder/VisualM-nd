@@ -246,9 +246,8 @@ footer{flex-direction:column;text-align:center}
 </head>
 
 <body>
-<header>
-  <div class="logo">Visual<span>Mind.</span></div>
-  <nav>
+
+    <nav>
     <a href="#" onclick="goHome();return false" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
     <a href="#subjects" onclick="goSubjects()" data-tr="Dersler" data-en="Subjects">Dersler</a>
     <a href="#about" onclick="goAbout()" data-tr="Biz kimiz?" data-en="About us">Biz kimiz?</a>
@@ -498,7 +497,8 @@ footer{flex-direction:column;text-align:center}
               <path d="M0 210 Q150 195 300 210 T600 210 V270 H0Z" fill="#cbdde4"/>
               <line x1="0" y1="215" x2="600" y2="215" stroke="#91aeb9" stroke-width="3"/>
               <g id="physicsAnimatedCart" transform="translate(90 0)">
-                <rect x="0" y="160" width="100" height="48" rx="10" fill="#e7a15d"/>
+
+                                <rect x="0" y="160" width="100" height="48" rx="10" fill="#e7a15d"/>
                 <rect x="20" y="137" width="60" height="27" rx="8" fill="#85b2c9"/>
                 <circle cx="23" cy="211" r="12" fill="#456578"/>
                 <circle cx="78" cy="211" r="12" fill="#456578"/>
@@ -748,8 +748,7 @@ function openLesson(key,index){
  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function goBackToSubject(){openSubject(currentSubject);}
+  function goBackToSubject(){openSubject(currentSubject);}
 
 function searchContent(value){
  const query=value.trim().toLocaleLowerCase(currentLanguage==="tr"?"tr-TR":"en-US");
@@ -998,7 +997,7 @@ function nextTrigQuestion(){
 }
 
 function showTrigResults(){
- document.getElementById("trigQuiz").style.display="none";
+   document.getElementById("trigQuiz").style.display="none";
  document.getElementById("trigQuizResults").style.display="block";
  let correct=0;
  let wrong=[];
@@ -1247,8 +1246,7 @@ function resetPhysicsQuiz(){
 function renderPhysicsQuestion(){
  const current=physicsQuestions[physicsCurrentQuestion];
  if(!current)return;
-
- document.getElementById("physicsQuestion").textContent=(physicsCurrentQuestion+1)+". Soru: "+current.question;
+   document.getElementById("physicsQuestion").textContent=(physicsCurrentQuestion+1)+". Soru: "+current.question;
  document.getElementById("physicsQuizCounter").textContent="Soru "+(physicsCurrentQuestion+1)+" / "+physicsQuestions.length;
  document.getElementById("physicsQuizScore").textContent="Cevaplanan: "+physicsAnswers.length;
  document.getElementById("physicsQuizProgressFill").style.width=(physicsAnswers.length/physicsQuestions.length*100)+"%";
@@ -1498,7 +1496,7 @@ const biologyModuleHTML = `
           <button type="button" onclick="replayBioAnimation()">↻ Baştan başlat</button>
           <button type="button" id="bioNextSceneButton" onclick="changeBioScene(1)">Sonraki →</button>
         </div>
-      </div>
+              </div>
 
       <div class="bio-theory">
         <h3>Bu bölümde neler öğreneceksin?</h3>
@@ -1748,7 +1746,7 @@ const bioOrganelles={
  mitochondria:{
   name:"Mitokondri",
   description:"Hücresel solunumla ATP üretiminde görev alır. ATP, hücrenin kullandığı temel enerji taşıyıcı moleküldür.",
-  types:"Bitki ve hayvan hücrelerinde bulunur."
+     types:"Bitki ve hayvan hücrelerinde bulunur."
  },
  ribosome:{
   name:"Ribozom",
@@ -1998,7 +1996,7 @@ let bioSelectedAnswer=null;
 function resetBioQuiz(){
  document.getElementById("bioQuizResults").style.display="none";
  document.getElementById("bioQuiz").style.display="block";
- bioCurrentQuestion=0;
+   bioCurrentQuestion=0;
  bioAnswers=[];
  bioSelectedAnswer=null;
  renderBioQuestion();
@@ -2130,9 +2128,12 @@ openLesson = function(key,index){
  originalOpenLesson(key,index);
 
  const isBiology=key==="biology"&&index===0;
+ const isChemistry=key==="chemistry"&&index===0;
 
  document.getElementById("biologyModule").style.display=
   isBiology?"block":"none";
+ document.getElementById("chemistryModule").style.display=
+  isChemistry?"block":"none";
 
  if(isBiology){
   document.getElementById("lessonPlaceholder").style.display="none";
@@ -2140,6 +2141,14 @@ openLesson = function(key,index){
   renderBioScene();
   showBioStage(1);
   setBioCellType("animal");
+ }
+
+ if(isChemistry){
+  document.getElementById("lessonPlaceholder").style.display="none";
+  chemSetStage(1);
+  chemStartScenes();
+  chemBuildAtom();
+  chemRestartQuiz();
  }
 };
 
@@ -2149,9 +2158,9 @@ renderBioScene();
 renderBioCell();
 resetBioQuiz();
   updatePhysicsLab();
-<!-- ================= CHEMISTRY MODULE ================= -->
-
-<style>
+/* ================= CHEMISTRY MODULE STYLES ================= */
+const chemistryStyle = document.createElement("style");
+chemistryStyle.textContent = `
 #chemistryModule {
   --chem-green: #63a88c;
   --chem-dark: #244c40;
@@ -2236,7 +2245,6 @@ resetBioQuiz();
 }
 
 #chemistryModule .chem-visual svg { width: 100%; height: 100%; }
-
 #chemistryModule .chem-scene h4 { color: #315e4d; font-size: 21px; margin: 10px 0; }
 #chemistryModule .chem-scene p { max-width: 650px; line-height: 1.8; color: #61796c; }
 
@@ -2398,8 +2406,11 @@ resetBioQuiz();
   #chemistryModule .chem-lab-grid { grid-template-columns: 1fr; }
   #chemistryModule .chem-controls { justify-content: center; }
 }
-</style>
+`;
+document.head.appendChild(chemistryStyle);
 
+/* ================= CHEMISTRY MODULE HTML ================= */
+const chemistryModuleHTML = `
 <section id="chemistryModule" style="display:none;">
 
   <div class="chem-header">
@@ -2484,12 +2495,14 @@ resetBioQuiz();
       <div class="score" id="chemFinalScore">0/10</div>
       <p id="chemFinalMessage"></p>
       <button class="chem-btn" onclick="chemRestartQuiz()">Try Again</button>
-    </div>
+          </div>
   </div>
 
 </section>
+`;
+lessonBox.insertAdjacentHTML("beforeend", chemistryModuleHTML);
 
-<script>
+/* ================= CHEMISTRY MODULE JAVASCRIPT ================= */
 const chemScenes = [
 {
 title:"1. What is an Atom?",
@@ -2696,9 +2709,6 @@ function chemSetStage(stage){
 chemRenderScene();
 chemBuildAtom();
 chemRenderQuestion();
-</script>
-
-<!-- ================= END CHEMISTRY MODULE ================= -->
 </script>
 </body>
 </html>
