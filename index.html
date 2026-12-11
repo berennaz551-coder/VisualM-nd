@@ -721,6 +721,71 @@ footer p { font-size: 12px; opacity: .7; }
        data-en="Visual explanations and interactive laboratory activities for this topic are being prepared. Your learning journey continues here on VisualMind!">
        Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!
     </p>
+    
+<div id="trigModule" style="display:none">
+
+  <div class="trig-intro">
+    <span class="trig-label">VISUALMIND • MATEMATİK</span>
+    <h2>Trigonometriyi keşfet.</h2>
+    <p>Formülleri ezberlemek yerine açıların ve değerlerin nasıl oluştuğunu görerek öğren.</p>
+  </div>
+
+  <div class="trig-card">
+    <span class="trig-step">01 — ANİMASYONLU ANLATIM</span>
+    <h3>Birim çember nedir?</h3>
+    <p>Merkezi orijinde ve yarıçapı 1 birim olan çemberdir. Açıyı değiştirdikçe çember üzerindeki noktanın konumu da değişir.</p>
+
+    <div class="trig-visual">
+      <svg id="trigCircle" viewBox="0 0 320 320">
+        <line x1="20" y1="160" x2="300" y2="160" stroke="#8ba9a0" stroke-width="1.5"/>
+        <line x1="160" y1="20" x2="160" y2="300" stroke="#8ba9a0" stroke-width="1.5"/>
+        <circle cx="160" cy="160" r="110" fill="none" stroke="#8ba9a0" stroke-width="2"/>
+        <line id="trigRadius" x1="160" y1="160" x2="237.8" y2="82.2" stroke="#df8b49" stroke-width="3"/>
+        <circle cx="160" cy="160" r="4" fill="#194e4a"/>
+        <circle id="trigPoint" cx="237.8" cy="82.2" r="7" fill="#df8b49"/>
+        <text x="285" y="151" fill="#194e4a" font-size="12">x</text>
+        <text x="170" y="25" fill="#194e4a" font-size="12">y</text>
+      </svg>
+    </div>
+
+    <label for="trigAngle">Açıyı değiştir:</label>
+    <input id="trigAngle" type="range" min="0" max="360" value="45">
+
+    <div class="trig-values">
+      <div><small>AÇI</small><strong id="trigAngleValue">45°</strong></div>
+      <div><small>SİNÜS</small><strong id="trigSinValue">0.707</strong></div>
+      <div><small>KOSİNÜS</small><strong id="trigCosValue">0.707</strong></div>
+    </div>
+    <p class="trig-hint">İpucu: Kosinüs x koordinatını, sinüs ise y koordinatını gösterir.</p>
+  </div>
+
+  <div class="trig-card">
+    <span class="trig-step">02 — İNTERAKTİF ETKİNLİK</span>
+    <h3>Bilgini dene!</h3>
+    <p>30° açısının sinüs değeri hangisidir?</p>
+
+    <div class="trig-options">
+      <button onclick="checkTrigActivity(this)" data-correct="false">1/2</button>
+      <button onclick="checkTrigActivity(this)" data-correct="true">1/2</button>
+      <button onclick="checkTrigActivity(this)" data-correct="false">√3/2</button>
+      <button onclick="checkTrigActivity(this)" data-correct="false">1</button>
+    </div>
+    <p id="trigActivityFeedback" aria-live="polite"></p>
+  </div>
+
+  <div class="trig-card">
+    <span class="trig-step">03 — KENDİNİ TEST ET</span>
+    <h3>Trigonometri mini testi</h3>
+    <div id="trigQuiz">
+      <p id="trigQuestion">Hazır olduğunda teste başlayabilirsin.</p>
+      <div id="trigQuizOptions"></div>
+      <p id="trigQuizFeedback" aria-live="polite"></p>
+      <button id="trigNextButton" onclick="nextTrigQuestion()">Teste başla</button>
+    </div>
+  </div>
+
+</div>
+
   </div>
 </section>
 
