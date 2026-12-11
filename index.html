@@ -1492,8 +1492,59 @@ footer p { font-size: 12px; opacity: .7; }
           <span id="trigAnimationCaption">Bir açının başlangıç kolu pozitif x eksenidir.</span>
         </div>
 
-        <div class="trig-scene-controls">
-          <button type="button" id="trigReplayButton" onclick="replayTrigAnimation()">↻ Animasyonu yeniden oynat</button>
+         <div class="trig-scene-controls">
+  <button type="button" id="trigPrevButton" onclick="changeTrigScene(-1)">
+    ← Önceki
+  </button>
+.trig-scene-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.trig-scene-controls button {
+  padding: 11px 16px;
+  border: 1px solid #d5e5da;
+  border-radius: 10px;
+  background: white;
+  color: #315b50;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.trig-scene-controls button:hover {
+  background: #dceee4;
+  transform: translateY(-2px);
+}
+
+.trig-scene-controls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.trig-keyboard-hint {
+  padding: 0 20px 17px;
+  color: #81958b;
+  font-size: 11px;
+  text-align: center;
+}
+          </div>
+<button type="button" id="trigReplayButton" onclick="replayTrigAnimation()">
+    ↻ Baştan başlat
+  </button>
+
+  <button type="button" id="trigNextSceneButton" onclick="changeTrigScene(1)">
+    Sonraki →
+  </button>
+</div>
+
+<p class="trig-keyboard-hint">
+  İpucu: Sonraki sahneye geçmek için boşluk tuşunu kullanabilirsin.
+</p>
         </div>
 
       </div>
@@ -1940,43 +1991,45 @@ function showTrigStage(stageNumber) {
   });
 }
 
-
 // ========================================
-// 1. AŞAMA: ANİMASYONLU ANLATIM
+// 1. AŞAMA: KONTROLLÜ ANİMASYON
 // ========================================
 
 const trigScenes = [
   {
     title: "Açı ve çember",
-    caption: "Bir açının başlangıç kolu pozitif x eksenidir. Açıyı ölçerken başlangıç noktasından hareket ederiz.",
+    caption: "Bir açının başlangıç kolu pozitif x eksenidir. Açımızı bu eksenden başlayarak ölçeriz.",
     angle: 0
   },
   {
     title: "Açının oluşumu",
-    caption: "Açı büyüdükçe ışın çember üzerinde saat yönünün tersine ilerler.",
+    caption: "Işını saat yönünün tersine döndürdüğümüzde açımız büyür. Örneğin burada 45 derecelik bir açı görüyoruz.",
     angle: 45
   },
   {
     title: "Birim çember",
-    caption: "Birim çemberin merkezi orijindir ve yarıçapı 1 birimdir.",
+    caption: "Birim çemberin merkezi koordinat sisteminin başlangıç noktasıdır. Yarıçapı tam olarak 1 birimdir.",
     angle: 90
   },
   {
     title: "Sinüs ve kosinüs",
-    caption: "Çember üzerindeki noktanın y koordinatı sinüsü, x koordinatı kosinüsü verir.",
+    caption: "Çember üzerindeki noktanın x koordinatı kosinüsü, y koordinatı ise sinüsü verir.",
     angle: 135
   },
   {
     title: "Tanjant ve kotanjant",
-    caption: "Tanjant sinüsün kosinüse, kotanjant ise kosinüsün sinüse oranıdır. Payda sıfır olduğunda ilgili değer tanımsızdır.",
+    caption: "Tanjant sinüsün kosinüse, kotanjant ise kosinüsün sinüse oranıdır. Payda sıfır olduğunda değer tanımsızdır.",
     angle: 180
   }
 ];
 
-let trigAnimationTimer = null;
 let trigAnimationIndex = 0;
 
 function playTrigScene(index) {
+  if (index < 0 || index >= trigScenes.length) return;
+
+  trigAnimationIndex = index;
+
   const scene = trigScenes[index];
 
   const ray = document.getElementById("trigAnimatedRay");
@@ -1985,32 +2038,69 @@ function playTrigScene(index) {
 
   if (!ray || !caption || !sceneNumber) return;
 
-  ray.style.transform = "rotate(" + scene.angle + "deg)";
+  ray.style.transform = `rotate(${scene.angle}deg)`;
+
   caption.textContent = scene.caption;
   sceneNumber.textContent = scene.title;
 
-  const heading = document.querySelector(".trig-scene-heading span:first-child");
-  if (heading) heading.textContent = "SAHNE 0" + (index + 1);
+  const heading = document.querySelector(
+    ".trig-scene-heading span:first-child"
+  );
+
+  if (heading) {
+    heading.textContent = "SAHNE 0" + (index + 1);
+  }
+
+  const previousButton = document.getElementById("trigPrevButton");
+  const nextButton = document.getElementById("trigNextSceneButton");
+
+  if (previousButton) {
+    previousButton.disabled = index === 0;
+  }
+
+  if (nextButton) {
+    nextButton.disabled = index === trigScenes.length - 1;
+  }
+}
+
+function changeTrigScene(direction) {
+  const nextIndex = trigAnimationIndex + direction;
+
+  if (nextIndex < 0 || nextIndex >= trigScenes.length) return;
+
+  playTrigScene(nextIndex);
 }
 
 function replayTrigAnimation() {
-  clearInterval(trigAnimationTimer);
-
-  trigAnimationIndex = 0;
   playTrigScene(0);
-
-  trigAnimationTimer = setInterval(() => {
-    trigAnimationIndex++;
-
-    if (trigAnimationIndex >= trigScenes.length) {
-      clearInterval(trigAnimationTimer);
-      return;
-    }
-
-    playTrigScene(trigAnimationIndex);
-  }, 3500);
 }
 
+// Boşluk tuşuyla sonraki sahneye geç
+document.addEventListener("keydown", function(event) {
+  if (event.code !== "Space") return;
+
+  const module = document.getElementById("trigModule");
+
+  if (!module || module.style.display === "none") return;
+
+  const stage = document.getElementById("trigStage1");
+
+  if (!stage || !stage.classList.contains("active")) return;
+
+  const target = event.target;
+
+  if (
+    target.tagName === "INPUT" ||
+    target.tagName === "TEXTAREA" ||
+    target.tagName === "BUTTON"
+  ) return;
+
+  event.preventDefault();
+  changeTrigScene(1);
+});
+
+// Animasyon başlangıç sahnesi
+playTrigScene(0);
 
 // ========================================
 // 2. AŞAMA: BİRİM ÇEMBER LABORATUVARI
@@ -2024,106 +2114,99 @@ function formatTrigValue(value) {
 
   if (Math.abs(value) < 0.0000001) value = 0;
 
-  const rounded = Math.round(value * 1000) / 1000;
-  return String(rounded);
+  return String(Math.round(value * 1000) / 1000);
 }
 
-function updateTrigCircle() {
-  if (!trigAngleInput || !trigDegreeInput) return;
+// Özel açıların tam değerleri
+function exactTrigValue(type, angle, decimalValue) {
+  const values = {
+    sin: {
+      0: "0",
+      30: "1/2",
+      45: "√2/2",
+      60: "√3/2",
+      90: "1",
+      120: "√3/2",
+      135: "√2/2",
+      150: "1/2",
+      180: "0",
+      210: "-1/2",
+      225: "-√2/2",
+      240: "-√3/2",
+      270: "-1",
+      300: "-√3/2",
+      315: "-√2/2",
+      330: "-1/2",
+      360: "0"
+    },
 
-  let angle = Number(trigDegreeInput.value);
+    cos: {
+      0: "1",
+      30: "√3/2",
+      45: "√2/2",
+      60: "1/2",
+      90: "0",
+      120: "-1/2",
+      135: "-√2/2",
+      150: "-√3/2",
+      180: "-1",
+      210: "-√3/2",
+      225: "-√2/2",
+      240: "-1/2",
+      270: "0",
+      300: "1/2",
+      315: "√2/2",
+      330: "√3/2",
+      360: "1"
+    },
 
-  if (!Number.isFinite(angle)) return;
+    tan: {
+      0: "0",
+      30: "√3/3",
+      45: "1",
+      60: "√3",
+      90: "Tanımsız",
+      120: "-√3",
+      135: "-1",
+      150: "-√3/3",
+      180: "0",
+      210: "√3/3",
+      225: "1",
+      240: "√3",
+      270: "Tanımsız",
+      300: "-√3",
+      315: "-1",
+      330: "-√3/3",
+      360: "0"
+    },
 
-  angle = Math.max(0, Math.min(360, angle));
-
-  const radians = angle * Math.PI / 180;
-
-  const sin = Math.sin(radians);
-  const cos = Math.cos(radians);
-
-  const tangent = Math.abs(cos) < 0.0000001
-    ? NaN
-    : sin / cos;
-
-  const cotangent = Math.abs(sin) < 0.0000001
-    ? NaN
-    : cos / sin;
-
-  const x = 160 + 110 * cos;
-  const y = 160 - 110 * sin;
-
-  trigAngleInput.value = angle;
-  trigDegreeInput.value = angle;
-
-  const point = document.getElementById("trigPoint");
-  const radius = document.getElementById("trigRadius");
-  const sinLine = document.getElementById("trigSinLine");
-  const cosLine = document.getElementById("trigCosLine");
-
-  if (point) {
-    point.setAttribute("cx", x);
-    point.setAttribute("cy", y);
-  }
-
-  if (radius) {
-    radius.setAttribute("x2", x);
-    radius.setAttribute("y2", y);
-  }
-
-  if (cosLine) {
-    cosLine.setAttribute("x2", x);
-    cosLine.setAttribute("y2", 160);
-  }
-
-  if (sinLine) {
-    sinLine.setAttribute("x1", x);
-    sinLine.setAttribute("y1", 160);
-    sinLine.setAttribute("x2", x);
-    sinLine.setAttribute("y2", y);
-  }
-
-  document.getElementById("trigAngleValue").textContent = angle + "°";
-  document.getElementById("trigSinValue").textContent = formatTrigValue(sin);
-  document.getElementById("trigCosValue").textContent = formatTrigValue(cos);
-  document.getElementById("trigTanValue").textContent = formatTrigValue(tangent);
-  document.getElementById("trigCotValue").textContent = formatTrigValue(cotangent);
-
-  const explanation = document.getElementById("trigMathExplanation");
-
-  if (explanation) {
-    explanation.textContent =
-      angle + "° için sinüs = " + formatTrigValue(sin) +
-      ", kosinüs = " + formatTrigValue(cos) +
-      ", tanjant = " + formatTrigValue(tangent) +
-      " ve kotanjant = " + formatTrigValue(cotangent) + ".";
-  }
-}
-
-function setTrigAngle(angle) {
-  trigDegreeInput.value = angle;
-  updateTrigCircle();
-}
-
-if (trigAngleInput && trigDegreeInput) {
-  trigAngleInput.addEventListener("input", () => {
-    trigDegreeInput.value = trigAngleInput.value;
-    updateTrigCircle();
-  });
-
-  trigDegreeInput.addEventListener("input", updateTrigCircle);
-
-  trigDegreeInput.addEventListener("change", () => {
-    if (trigDegreeInput.value === "") {
-      trigDegreeInput.value = 0;
+    cot: {
+      0: "Tanımsız",
+      30: "√3",
+      45: "1",
+      60: "√3/3",
+      90: "0",
+      120: "-√3/3",
+      135: "-1",
+      150: "-√3",
+      180: "Tanımsız",
+      210: "√3",
+      225: "1",
+      240: "√3/3",
+      270: "0",
+      300: "-√3/3",
+      315: "-1",
+      330: "-√3",
+      360: "Tanımsız"
     }
-    updateTrigCircle();
-  });
+  };
 
-  updateTrigCircle();
+  const special = values[type][angle];
+
+  if (special !== undefined) return special;
+
+  return formatTrigValue(decimalValue);
 }
-
-
 // ========================================
 // 3. AŞAMA: TEST SİSTEMİ
 // ========================================
