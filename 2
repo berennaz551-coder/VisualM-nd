@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISUALMIND — Learn Visually</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#101722;
+  --cream:#f1eee5;
+  --muted:#a5afbd;
+  --mint:#9bd6c7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 45%,#253849 0%,transparent 48%),
+    radial-gradient(ellipse at 10% 90%,#172d30 0%,transparent 40%);
+  z-index:-1;
+}
+header{
+  height:85px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
+}
+.logo{
+  font-family:Manrope,sans-serif;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+.logo span{color:var(--mint)}
+.header-right{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#8997a7;
+}
+.hero{
+  min-height:calc(100vh - 85px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:45px 5%;
+}
+.layout{
+  width:min(1200px,100%);
+  display:grid;
+  grid-template-columns:1fr 1.15fr 1fr;
+  align-items:center;
+  gap:28px;
+}
+.subject-column{
+  display:grid;
+  gap:22px;
+}
+.subject{
+  position:relative;
+  overflow:hidden;
+  padding:25px 24px;
+  min-height:158px;
+  border:1px solid #ffffff19;
+  border-radius:19px;
+  background:linear-gradient(140deg,#ffffff0e,#ffffff03);
+  cursor:pointer;
+  transition:transform .35s,border-color .35s,background .35s;
+  animation:appear .8s both;
+}
+.subject:hover{
+  transform:translateY(-7px);
+  background:#ffffff13;
+  border-color:var(--accent);
+}
+.subject:after{
+  content:"↗";
+  position:absolute;
+  right:23px;
+  bottom:20px;
+  color:var(--accent);
+  font-size:19px;
+  opacity:.5;
+  transition:.3s;
+}
+.subject:hover:after{
+  opacity:1;
+  transform:translate(3px,-3px);
+}
+.subject .icon{
+  font-size:29px;
+  margin-bottom:18px;
+  color:var(--accent);
+}
+.subject h2{
+  font-size:16px;
+  letter-spacing:2px;
+  margin:0 0 9px;
+}
+.subject p{
+  color:#9ba7b5;
+  font-size:12px;
+  margin:0;
+  line-height:1.6;
+}
+.math{--accent:#9daeff;animation-delay:.1s}
+.physics{--accent:#78d4dc;animation-delay:.25s}
+.chemistry{--accent:#edb28a;animation-delay:.4s}
+.biology{--accent:#a4d7a4;animation-delay:.55s}
+
+.center{
+  text-align:center;
+  position:relative;
+}
+.center-label{
+  color:var(--mint);
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:0;
+}
+.cat-wrap{
+  width:100%;
+  max-width:390px;
+  margin:auto;
+  animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 25px 35px #0006);
+}
+.cat-wrap svg{width:100%;height:auto;overflow:visible}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-11px)}
+}
+.cat-body{fill:url(#fur)}
+.cat-shadow{fill:#0002}
+.eye-white{fill:#fffdf2}
+.pupil{
+  fill:#273b35;
+  transition:transform .08s linear;
+}
+.cat-title{
+  font-family:Manrope,sans-serif;
+  font-size:13px;
+  letter-spacing:5px;
+  margin-top:3px;
+  color:#d6d8d4;
+}
+.cat-subtitle{
+  font-size:11px;
+  color:#8393a2;
+  margin-top:9px;
+  letter-spacing:1px;
+}
+.orbit{
+  position:absolute;
+  border:1px solid #ffffff0d;
+  border-radius:50%;
+  width:350px;
+  height:350px;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+.orbit:after{
+  content:"";
+  position:absolute;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--mint);
+  top:35px;left:55px;
+  box-shadow:0 0 15px var(--mint);
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* SUBJECT PAGE */
+#subjectPage{
+  display:none;
+  min-height:100vh;
+  padding:35px 7% 70px;
+  animation:appear .5s both;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back{
+  background:#ffffff09;
+  border:1px solid #ffffff22;
+  color:white;
+  padding:12px 19px;
+  border-radius:10px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.2s;
+}
+.back:hover{background:#ffffff1a}
+.page-label{
+  color:#8997a7;
+  font-size:10px;
+  letter-spacing:3px;
+}
+.page-heading{
+  margin:85px 0 55px;
+}
+.page-heading small{
+  color:var(--accent);
+  letter-spacing:4px;
+  font-size:11px;
+}
+.page-heading h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(40px,7vw,76px);
+  margin:13px 0;
+  letter-spacing:-3px;
+}
+.page-heading p{
+  color:#9ba7b5;
+  max-width:550px;
+  line-height:1.8;
+  font-size:14px;
+}
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.topic{
+  padding:25px;
+  min-height:155px;
+  border:1px solid #ffffff19;
+  border-radius:16px;
+  background:linear-gradient(140deg,#ffffff0d,#ffffff03);
+  cursor:pointer;
+  transition:.3s;
+}
+.topic:hover{
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  background:#ffffff12;
+}
+.topic-number{
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:2px;
+}
+.topic h3{
+  font-size:17px;
+  margin-top:24px;
+  font-weight:600;
+}
+.topic-arrow{
+  color:#81909e;
+  float:right;
+}
+#lessonPage{
+  display:none;
+  min-height:100vh;
+  padding:35px 7% 70px;
+  animation:appear .4s both;
+}
+.lesson-content{
+  max-width:850px;
+  margin:80px auto;
+}
+.lesson-content h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(35px,6vw,65px);
+  margin:15px 0;
+}
+.lesson-content p{
+  color:#aab5c1;
+  line-height:1.9;
+}
+.lesson-panel{
+  margin-top:35px;
+  padding:28px;
+  border:1px solid #ffffff20;
+  border-radius:18px;
+  background:#ffffff08;
+}
+.lesson-panel h3{color:var(--mint)}
+.lesson-note{
+  font-size:12px;
+  color:#8d9bab;
+}
+@media(max-width:850px){
+  .layout{
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+  .center{
+    grid-column:1/-1;
+    grid-row:1;
+  }
+  .cat-wrap{max-width:300px}
+  .topic-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  header{height:70px;padding:0 5%}
+  .logo{font-size:18px}
+  .header-right{font-size:8px;letter-spacing:1px}
+  .hero{padding:35px 5%}
+  .layout{gap:12px}
+  .subject{padding:18px 14px;min-height:135px}
+  .subject h2{font-size:12px}
+  .subject p{font-size:10px}
+  .subject .icon{font-size:24px;margin-bottom:13px}
+  .cat-wrap{max-width:260px}
+  .orbit{width:270px;height:270px}
+  .topic-grid{grid-template-columns:1fr}
+  #subjectPage,#lessonPage{padding:25px 5% 50px}
+  .page-heading{margin:60px 0 35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VISUAL<span>MIND</span></div>
+  <div class="header-right">LEARN DIFFERENT · SEE EVERYTHING</div>
+</header>
+
+<main class="hero" id="home">
+  <div class="layout">
+
+    <div class="subject-column">
+      <div class="subject math" onclick="openSubject('Matematik')">
+        <div class="icon">∑</div>
+        <h2>MATEMATİK</h2>
+        <p>Sayıların ardındaki dünyayı keşfet.</p>
+      </div>
+      <div class="subject physics" onclick="openSubject('Fizik')">
+        <div class="icon">◉</div>
+        <h2>FİZİK</h2>
+        <p>Evrenin çalışma biçimini keşfet.</p>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="orbit"></div>
+
+      <div class="cat-wrap">
+        <svg viewBox="0 0 360 430" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f4f0e6"/>
+              <stop offset="55%" stop-color="#d5d0c5"/>
+              <stop offset="100%" stop-color="#aaa79f"/>
+            </linearGradient>
+            <linearGradient id="innerEar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bd858c"/>
+              <stop offset="100%" stop-color="#e6b6b3"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Tail -->
+          <path d="M245 320 C310 345 330 290 304 270 C290 259 275 271 282 286"
+            fill="none" stroke="#bcb9b0" stroke-width="23" stroke-linecap="round"/>
+
+          <!-- Body -->
+          <ellipse cx="180" cy="310" rx="105" ry="108" fill="url(#fur)"/>
+          <ellipse cx="180" cy="334" rx="66" ry="75" fill="#f0ece3" opacity=".65"/>
+
+          <!-- Back legs -->
+          <ellipse cx="110" cy="374" rx="49" ry="28" fill="#d4d0c7"/>
+          <ellipse cx="249" cy="374" rx="49" ry="28" fill="#d4d0c7"/>
+
+          <!-- Front paws -->
+          <path d="M118 305 Q98 350 111 386 Q130 406 159 388 Q166 353 153 313Z" fill="#e6e1d7"/>
+          <path d="M207 313 Q194 353 203 388 Q232 406 250 386 Q263 350 242 305Z" fill="#e6e1d7"/>
+
+          <path d="M120 382 Q135 390 150 382" fill="none" stroke="#b4ada5" stroke-width="2"/>
+          <path d="M211 382 Q226 390 242 382" fill="none" stroke="#b4ada5" stroke-width="2"/>
+
+          <!-- Ears -->
+          <path d="M78 128 L65 22 Q65 9 81 17 L151 79Z" fill="#d9d5cb"/>
+          <path d="M282 128 L295 22 Q295 9 279 17 L209 79Z" fill="#d9d5cb"/>
+          <path d="M85 103 L79 43 L130 87Z" fill="url(#innerEar)"/>
+          <path d="M275 103 L281 43 L230 87Z" fill="url(#innerEar)"/>
+
+          <!-- Head -->
+          <ellipse cx="180" cy="160" rx="120" ry="116" fill="url(#fur)"/>
+
+          <!-- Cheeks -->
+          <ellipse cx="111" cy="182" rx="38" ry="27" fill="#f2e9df" opacity=".7"/>
+          <ellipse cx="249" cy="182" rx="38" ry="27" fill="#f2e9df" opacity=".7"/>
+
+          <!-- Eyes -->
+          <ellipse cx="133" cy="148" rx="23" ry="30" class="eye-white"/>
+          <ellipse cx="227" cy="148" rx="23" ry="30" class="eye-white"/>
+
+          <g id="leftPupil">
+            <ellipse cx="135" cy="151" rx="11" ry="18" class="pupil"/>
+            <circle cx="131" cy="144" r="4" fill="white"/>
+          </g>
+          <g id="rightPupil">
+            <ellipse cx="229" cy="151" rx="11" ry="18" class="pupil"/>
+            <circle cx="225" cy="144" r="4" fill="white"/>
+          </g>
+
+          <!-- Nose -->
+          <path d="M169 191 Q180 181 191 191 Q180 207 169 191Z" fill="#bc858d"/>
+          <!-- Mouth -->
+          <path d="M180 202 Q166 220 153 210 M180 202 Q194 220 207 210"
+            stroke="#84736f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Whiskers -->
+          <g stroke="#a8a49b" stroke-width="2" stroke-linecap="round" opacity=".8">
+            <path d="M105 195 L45 184 M105 207 L44 211 M255 195 L315 184 M255 207 L316 211"/>
+          </g>
+
+          <!-- Chest detail -->
+          <path d="M145 245 Q180 275 215 245" fill="none" stroke="#f6f1e7" stroke-width="8" opacity=".7"/>
+        </svg>
+      </div>
+
+      <div class="cat-title">YOUR LEARNING COMPANION</div>
+      <div class="cat-subtitle">Merak et. Keşfet. Öğren.</div>
+    </div>
+
+    <div class="subject-column">
+      <div class="subject chemistry" onclick="openSubject('Kimya')">
+        <div class="icon">⚗</div>
+        <h2>KİMYA</h2>
+        <p>Maddenin görünmeyen dünyası.</p>
+      </div>
+      <div class="subject biology" onclick="openSubject('Biyoloji')">
+        <div class="icon">⌘</div>
+        <h2>BİYOLOJİ</h2>
+        <p>Yaşamın sırlarını keşfet.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<section id="subjectPage">
+  <div class="topbar">
+    <button class="back" onclick="goHome()">← Ana sayfa</button>
+    <div class="page-label">VISUALMIND / EXPLORE</div>
+  </div>
+  <div class="page-heading">
+    <small id="subjectLabel">EXPLORE SUBJECT</small>
+    <h1 id="subjectTitle">Matematik</h1>
+    <p>Konuları keşfet, görsel öğrenme deneyimine katıl ve bilginin derinliklerine in.</p>
+  </div>
+  <div class="topic-grid" id="topicGrid"></div>
+</section>
+
+<section id="lessonPage">
+  <div class="topbar">
+    <button class="back" onclick="backToTopics()">← Konulara dön</button>
+    <div class="page-label">VISUALMIND / LEARN</div>
+  </div>
+  <div class="lesson-content">
+    <small id="lessonSubject" class="page-label"></small>
+    <h1 id="lessonTitle"></h1>
+    <p>Bu konu için görsel öğrenme alanına hoş geldin.</p>
+    <div class="lesson-panel">
+      <h3>Keşfetmeye hazır mısın?</h3>
+      <p>Bu bölüm, konuyu adım adım anlaman için hazırlanmıştır. Bir sonraki geliştirme aşamasında buraya animasyonlu deneyler, etkileşimli modeller ve konu anlatımları ekleyeceğiz.</p>
+      <p class="lesson-note">VISUALMIND · LEARN BY SEEING</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const subjects = {
+  Matematik: {
+    color:"#9daeff",
+    topics:[
+      "Trigonometri","Limit ve Süreklilik","Türev",
+      "İntegral","Logaritma","Diziler",
+      "Olasılık","Karmaşık Sayılar","Analitik Geometri",
+      "Fonksiyonlar","Polinomlar","Vektörler"
+    ]
+  },
+  Fizik:{
+    color:"#78d4dc",
+    topics:[
+      "Vektörler ve Kuvvet","Newton Yasaları","İş ve Enerji",
+      "Atış Hareketleri","Momentum","Elektrik Alan",
+      "Manyetizma","Dalgalar","Optik",
+      "Modern Fizik","Basit Harmonik Hareket","Dairesel Hareket"
+    ]
+  },
+  Kimya:{
+    color:"#edb28a",
+    topics:[
+      "Atomun Kuantum Modeli","Gazlar","Çözeltiler",
+      "Kimyasal Tepkimeler","Tepkime Hızı","Kimyasal Denge",
+      "Asitler ve Bazlar","Elektrokimya","Organik Kimya",
+      "Kimyasal Hesaplamalar","Moleküller Arası Etkileşimler","Periyodik Sistem"
+    ]
+  },
+  Biyoloji:{
+    color:"#a4d7a4",
+    topics:[
+      "Hücre ve Organeller","Hücre Zarından Madde Geçişi","Enzimler",
+      "Fotosentez","Hücresel Solunum","DNA ve Genetik Şifre",
+      "Protein Sentezi","Ekosistem Ekolojisi","Evrim",
+      "Sinir Sistemi","Endokrin Sistem","Bağışıklık Sistemi"
+    ]
+  }
+};
+
+let currentSubject="";
+
+function openSubject(name){
+  currentSubject=name;
+  const data=subjects[name];
+  document.getElementById("home").style.display="none";
+  document.getElementById("lessonPage").style.display="none";
+  document.getElementById("subjectPage").style.display="block";
+  document.getElementById("subjectTitle").textContent=name;
+  document.getElementById("subjectLabel").textContent="EXPLORE / "+name.toUpperCase();
+  document.getElementById("subjectPage").style.setProperty("--accent",data.color);
+
+  document.getElementById("topicGrid").innerHTML=data.topics.map((topic,i)=>`
+    <div class="topic" onclick="openLesson(${i})">
+      <span class="topic-number">TOPIC / ${String(i+1).padStart(2,"0")}</span>
+      <span class="topic-arrow">↗</span>
+      <h3>${topic}</h3>
+    </div>
+  `).join("");
+
+  window.scrollTo(0,0);
+}
+
+function openLesson(index){
+  const topic=subjects[currentSubject].topics[index];
+  document.getElementById("subjectPage").style.display="none";
+  document.getElementById("lessonPage").style.display="block";
+  document.getElementById("lessonPage").style.setProperty("--accent",subjects[currentSubject].color);
+  document.getElementById("lessonSubject").textContent=currentSubject.toUpperCase();
+  document.getElementById("lessonTitle").textContent=topic;
+  window.scrollTo(0,0);
+}
+
+function backToTopics(){
+  document.getElementById("lessonPage").style.display="none";
+  document.getElementById("subjectPage").style.display="block";
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  document.getElementById("subjectPage").style.display="none";
+  document.getElementById("lessonPage").style.display="none";
+  document.getElementById("home").style.display="flex";
+  window.scrollTo(0,0);
+}
+
+// Cat eye tracking
+document.addEventListener("mousemove",e=>{
+  const pupils=[
+    {el:document.getElementById("leftPupil"),x:135,y:151},
+    {el:document.getElementById("rightPupil"),x:229,y:151}
+  ];
+  pupils.forEach(p=>{
+    const rect=p.el.ownerSVGElement.getBoundingClientRect();
+    const sx=360/rect.width;
+    const sy=430/rect.height;
+    const cx=(e.clientX-rect.left)*sx;
+    const cy=(e.clientY-rect.top)*sy;
+    const dx=cx-p.x;
+    const dy=cy-p.y;
+    const angle=Math.atan2(dy,dx);
+    const distance=Math.min(7,Math.hypot(dx,dy)/18);
+    p.el.setAttribute("transform",
+      `translate(${Math.cos(angle)*distance} ${Math.sin(angle)*distance})`);
+  });
+});
+</script>
+</body>
+</html>
