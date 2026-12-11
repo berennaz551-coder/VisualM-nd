@@ -1373,7 +1373,782 @@ document.addEventListener("keydown",event=>{
 });
 
 /* İLK AÇILIŞTA LABORATUVAR DEĞERLERİNİ HAZIRLA */
-updatePhysicsLab();
+/* =====================================================
+   VISUALMIND — BİYOLOJİ: HÜCRE VE ORGANELLER
+   3 AŞAMA: ANLATIM / LABORATUVAR / TEST
+===================================================== */
+
+const biologyStyle = document.createElement("style");
+biologyStyle.textContent = `
+#biologyModule{display:none;width:100%;margin:30px auto;animation:trigFadeIn .7s ease}
+.bio-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.bio-progress-item{padding:14px 8px;border-radius:12px;text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;color:#81958b;background:#edf3ef;transition:.3s}
+.bio-progress-item.active{background:#527a45;color:white}
+.bio-progress-item.completed{background:#e3efd9;color:#527a45}
+.bio-stage{display:none;animation:trigStageIn .5s ease}
+.bio-stage.active{display:block}
+.bio-intro{padding:36px;margin-bottom:24px;border-radius:24px;background:linear-gradient(135deg,#e8f1dc,#f8eee2)}
+.bio-intro h2{margin:14px 0;color:#385d38;font-size:clamp(25px,4vw,36px)}
+.bio-intro p,.bio-card p{color:#687b68;line-height:1.8}
+.bio-tag{display:inline-block;color:#72945d;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.bio-card{padding:30px;margin-bottom:22px;border:1px solid #e5eddf;border-radius:22px;background:#fff;box-shadow:0 8px 28px rgba(65,90,55,.06)}
+.bio-card h2,.bio-card h3{color:#496d40}
+.bio-card h2{font-size:27px;margin:14px 0}
+.bio-card h3{margin:12px 0;font-size:21px}
+.bio-main-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 20px;margin-top:24px;border:0;border-radius:13px;background:#527a45;color:white;font-size:15px;font-weight:800;cursor:pointer;transition:.25s}
+.bio-main-button:hover{background:#668f57;transform:translateY(-2px)}
+.bio-animation{overflow:hidden;margin:24px 0;border-radius:20px;background:#f2f7ed}
+.bio-animation-heading{display:flex;justify-content:space-between;gap:10px;padding:17px 20px;color:#648456;font-size:11px;font-weight:800;letter-spacing:1px}
+#bioAnimationSvg{display:block;width:100%;max-height:340px}
+.bio-animation-caption{min-height:75px;padding:16px 20px;color:#45633d;line-height:1.7;background:#e9f1e2}
+.bio-scene-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px 20px}
+.bio-scene-controls button{padding:11px 16px;border:1px solid #d5e5cc;border-radius:10px;background:white;color:#496d40;font-weight:700;cursor:pointer}
+.bio-scene-controls button:disabled{opacity:.4;cursor:not-allowed}
+.bio-theory{padding:20px;margin:20px 0;border-radius:15px;background:#f3f7ef}
+.bio-theory p{margin:9px 0}
+.bio-cell-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.bio-cell-controls button{flex:1;padding:13px;border:1px solid #d7e5d0;border-radius:12px;background:#f5f8f1;color:#496d40;font-weight:800;cursor:pointer}
+.bio-cell-controls button.active{background:#527a45;color:white;border-color:#527a45}
+.bio-cell-visual{padding:10px;border-radius:18px;background:#f2f7ed;overflow:hidden}
+#bioCellSvg{display:block;width:100%;max-height:390px}
+.bio-cell-svg-item{cursor:pointer;transition:opacity .2s}
+.bio-cell-svg-item:hover{opacity:.7}
+.bio-organelle-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.bio-organelle-button{padding:11px 8px;border:1px solid #dce8d5;border-radius:10px;background:#f8faf5;color:#496d40;font-size:12px;font-weight:700;cursor:pointer}
+.bio-organelle-button.active{background:#dcebd3;border:2px solid #72945d}
+.bio-info-panel{padding:20px;border-radius:15px;background:#edf4e8;min-height:120px}
+.bio-info-panel h3{margin:0 0 9px;color:#496d40}
+.bio-info-panel p{line-height:1.7;color:#61765a}
+.bio-quiz-option{display:block;width:100%;padding:15px;margin:10px 0;border:1px solid #dce9d6;border-radius:12px;background:#f5f8f2;color:#496d40;text-align:left;font-size:15px;cursor:pointer;transition:.2s}
+.bio-quiz-option:hover{border-color:#91b27d;background:#edf4e8}
+.bio-quiz-option.selected{border:2px solid #72945d;background:#e1eed9}
+.bio-quiz-progress{display:flex;justify-content:space-between;gap:10px;margin:22px 0 12px;color:#71866a;font-size:12px;font-weight:800}
+.bio-quiz-progress-bar{height:8px;overflow:hidden;border-radius:20px;background:#e8f0e4}
+#bioQuizProgressFill{width:0%;height:100%;border-radius:20px;background:#80a96b;transition:width .3s}
+#bioQuizFeedback{min-height:24px;margin-top:15px;color:#648456;font-weight:700}
+#bioNextButton{padding:14px 18px;border:0;border-radius:12px;background:#527a45;color:white;font-weight:700;margin-top:12px}
+.bio-result-summary{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.bio-result-summary div{display:flex;flex-direction:column;align-items:center;padding:24px;border-radius:16px;background:#edf4e8}
+.bio-result-summary strong{color:#527a45;font-size:34px}
+.bio-result-summary span{color:#71866a;font-weight:700}
+.bio-wrong-item{padding:18px;margin:13px 0;border:1px solid #e1ead9;border-radius:14px;background:#f7faf4}
+.bio-wrong-item h4{margin:0 0 10px;color:#a45f4d}
+.bio-wrong-item p{margin:7px 0;color:#687b68}
+@media(max-width:620px){
+ .bio-card,.bio-intro{padding:20px}
+ .bio-progress{gap:5px}
+ .bio-progress-item{padding:11px 4px;font-size:9px}
+ .bio-organelle-list{grid-template-columns:repeat(2,1fr)}
+}
+`;
+document.head.appendChild(biologyStyle);
+
+/* BİYOLOJİ MODÜLÜNÜ SAYFAYA EKLE */
+
+const biologyModuleHTML = `
+<div id="biologyModule">
+
+  <div class="bio-progress">
+    <div class="bio-progress-item active" id="bioProgress1">01 · ANLATIM</div>
+    <div class="bio-progress-item" id="bioProgress2">02 · LABORATUVAR</div>
+    <div class="bio-progress-item" id="bioProgress3">03 · TEST</div>
+  </div>
+
+  <!-- AŞAMA 1 -->
+  <section class="bio-stage active" id="bioStage1">
+    <div class="bio-intro">
+      <span class="bio-tag">VISUALMIND · BIOLOGY</span>
+      <h2>Hücrenin mikroskobik dünyasını keşfet.</h2>
+      <p>Canlılığın temel yapı birimi olan hücreyi ve onu yaşatan organelleri birlikte inceleyelim.</p>
+    </div>
+
+    <div class="bio-card">
+      <span class="bio-tag">01 — ANİMASYONLU KONU ANLATIMI</span>
+      <h3>Bir hücrenin içinde neler oluyor?</h3>
+      <p>Hücrenin temel yapılarını sahne sahne keşfet.</p>
+
+      <div class="bio-animation">
+        <div class="bio-animation-heading">
+          <span id="bioSceneLabel">SAHNE 01</span>
+          <span id="bioSceneTitle">Hücreye giriş</span>
+        </div>
+        <svg id="bioAnimationSvg" viewBox="0 0 500 320" role="img" aria-label="Hücre ve organellerin görsel anlatımı">
+          <rect width="500" height="320" rx="20" fill="#edf5e7"/>
+          <ellipse cx="250" cy="160" rx="170" ry="112" fill="#d7e9c9" stroke="#71975f" stroke-width="5"/>
+          <ellipse cx="250" cy="160" rx="155" ry="98" fill="#edf5e7"/>
+          <circle cx="250" cy="155" r="39" fill="#a8b9d9" stroke="#6d83ad" stroke-width="3"/>
+          <circle cx="250" cy="155" r="12" fill="#687da9"/>
+          <g fill="#e5a66b" stroke="#bd8050" stroke-width="2">
+            <ellipse cx="155" cy="130" rx="20" ry="11"/>
+            <ellipse cx="345" cy="190" rx="20" ry="11"/>
+            <ellipse cx="190" cy="220" rx="18" ry="10"/>
+          </g>
+          <g fill="#71975f">
+            <circle cx="175" cy="165" r="5"/>
+            <circle cx="315" cy="120" r="5"/>
+            <circle cx="300" cy="220" r="5"/>
+          </g>
+          <text x="250" y="45" text-anchor="middle" fill="#496d40" font-size="16" font-weight="bold">HÜCRE</text>
+        </svg>
+        <div class="bio-animation-caption" id="bioAnimationCaption">
+          Hücre, canlıların temel yapı ve görev birimidir.
+        </div>
+        <div class="bio-scene-controls">
+          <button type="button" id="bioPrevButton" onclick="changeBioScene(-1)">← Önceki</button>
+          <button type="button" onclick="replayBioAnimation()">↻ Baştan başlat</button>
+          <button type="button" id="bioNextSceneButton" onclick="changeBioScene(1)">Sonraki →</button>
+        </div>
+      </div>
+
+      <div class="bio-theory">
+        <h3>Bu bölümde neler öğreneceksin?</h3>
+        <p>• Hücre zarı, sitoplazma ve çekirdek</p>
+        <p>• Mitokondri ve ribozomların görevleri</p>
+        <p>• Endoplazmik retikulum ve Golgi aygıtı</p>
+        <p>• Lizozom ve koful</p>
+        <p>• Bitki ve hayvan hücreleri arasındaki farklar</p>
+        <p>• Kloroplast ve hücre duvarı</p>
+      </div>
+
+      <button type="button" class="bio-main-button" onclick="showBioStage(2)">
+        Hücre laboratuvarına geç →
+      </button>
+    </div>
+  </section>
+
+  <!-- AŞAMA 2 -->
+  <section class="bio-stage" id="bioStage2">
+    <div class="bio-card">
+      <span class="bio-tag">02 — İNTERAKTİF BİYOLOJİ LABORATUVARI</span>
+      <h2>Hücrenin içine gir.</h2>
+      <p>Bitki ve hayvan hücreleri arasında geçiş yap. Organelleri seçerek görevlerini keşfet.</p>
+
+      <div class="bio-cell-controls">
+        <button type="button" id="bioAnimalButton" class="active" onclick="setBioCellType('animal')">🐾 Hayvan hücresi</button>
+        <button type="button" id="bioPlantButton" onclick="setBioCellType('plant')">🌿 Bitki hücresi</button>
+      </div>
+
+      <div class="bio-cell-visual">
+        <svg id="bioCellSvg" viewBox="0 0 500 350" role="img" aria-label="Etkileşimli hücre modeli"></svg>
+      </div>
+
+      <h3>Organelleri keşfet</h3>
+      <div class="bio-organelle-list" id="bioOrganelleList"></div>
+
+      <div class="bio-info-panel" id="bioOrganelleInfo">
+        <h3>Bir organel seç.</h3>
+        <p>Organellerin görevlerini öğrenmek için yukarıdaki hücre modeline veya listeden bir organel adına tıkla.</p>
+      </div>
+
+      <button type="button" class="bio-main-button" onclick="showBioStage(3)">
+        Bilgimi test et →
+      </button>
+    </div>
+  </section>
+
+  <!-- AŞAMA 3 -->
+  <section class="bio-stage" id="bioStage3">
+    <div class="bio-card">
+      <span class="bio-tag">03 — BİLGİNİ ÖLÇ</span>
+      <h2>Hücre ve organeller mini sınavı</h2>
+      <p>10 soruyu cevapla. Test bitene kadar cevaplarının doğruluğu gösterilmeyecek.</p>
+
+      <div class="bio-quiz-progress">
+        <span id="bioQuizCounter">Soru 1 / 10</span>
+        <span id="bioQuizScore">Cevaplanan: 0</span>
+      </div>
+      <div class="bio-quiz-progress-bar">
+        <div id="bioQuizProgressFill"></div>
+      </div>
+
+      <div id="bioQuiz">
+        <h3 id="bioQuestion">Teste hazır mısın?</h3>
+        <div id="bioQuizOptions"></div>
+        <p id="bioQuizFeedback" aria-live="polite"></p>
+        <button type="button" id="bioNextButton" onclick="nextBioQuestion()">Teste başla</button>
+      </div>
+
+      <div id="bioQuizResults" style="display:none">
+        <h2>Öğrenme raporun</h2>
+        <div class="bio-result-summary">
+          <div><strong id="bioCorrectCount">0</strong><span>Doğru</span></div>
+          <div><strong id="bioWrongCount">0</strong><span>Yanlış</span></div>
+        </div>
+        <div class="trig-result-message" id="bioResultMessage"></div>
+        <h3>Yanlış cevaplarının açıklamaları</h3>
+        <div id="bioWrongExplanations"></div>
+        <button type="button" class="bio-main-button" onclick="restartBioQuiz()">Testi yeniden çöz ↻</button>
+        <button type="button" class="bio-main-button" onclick="showBioStage(1)">Konu anlatımını tekrar izle</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+`;
+
+const lessonBox = document.querySelector(".lesson-box");
+lessonBox.insertAdjacentHTML("beforeend", biologyModuleHTML);
+
+/* AŞAMA GEÇİŞLERİ */
+
+function showBioStage(number){
+ document.querySelectorAll(".bio-stage").forEach(stage=>stage.classList.remove("active"));
+ document.getElementById("bioStage"+number).classList.add("active");
+
+ for(let i=1;i<=3;i++){
+  const item=document.getElementById("bioProgress"+i);
+  item.classList.remove("active","completed");
+  if(i<number)item.classList.add("completed");
+  if(i===number)item.classList.add("active");
+ }
+
+ if(number===2)renderBioCell();
+ if(number===3)resetBioQuiz();
+
+ document.getElementById("biologyModule").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+/* AŞAMA 1 — ANİMASYONLU ANLATIM */
+
+const bioScenes=[
+ {
+  title:"Hücreye giriş",
+  caption:"Hücre, canlıların temel yapı ve görev birimidir. Bazı canlılar tek hücreliyken bazı canlılar çok sayıda hücreden oluşur.",
+  focus:"cell"
+ },
+ {
+  title:"Hücre zarı ve sitoplazma",
+  caption:"Hücre zarı hücreyi çevreler ve madde alışverişini düzenler. Sitoplazma ise organellerin bulunduğu, büyük ölçüde sudan oluşan hücre içi ortamdır.",
+  focus:"membrane"
+ },
+ {
+  title:"Çekirdek",
+  caption:"Çekirdek, ökaryot hücrelerde DNA'nın büyük bölümünü barındırır ve hücresel faaliyetlerin düzenlenmesinde önemli rol oynar.",
+  focus:"nucleus"
+ },
+ {
+  title:"Enerji ve protein üretimi",
+  caption:"Mitokondri, hücresel solunumla ATP üretiminde görevlidir. Ribozomlar ise protein sentezler.",
+  focus:"energy"
+ },
+ {
+  title:"Hücre içi taşıma ve paketleme",
+  caption:"Endoplazmik retikulum hücre içinde madde üretimi ve taşınmasında görev alır. Golgi aygıtı bazı maddeleri işler, düzenler ve paketler.",
+  focus:"transport"
+ },
+ {
+  title:"Bitki hücresine özgü yapılar",
+  caption:"Bitki hücrelerinde hücre duvarı, kloroplast ve genellikle büyük bir merkezi koful bulunur. Kloroplast fotosentezde görev alır.",
+  focus:"plant"
+ }
+];
+
+let bioSceneIndex=0;
+
+function renderBioScene(){
+ const scene=bioScenes[bioSceneIndex];
+ document.getElementById("bioSceneLabel").textContent="SAHNE 0"+(bioSceneIndex+1);
+ document.getElementById("bioSceneTitle").textContent=scene.title;
+ document.getElementById("bioAnimationCaption").textContent=scene.caption;
+
+ const svg=document.getElementById("bioAnimationSvg");
+
+ const colors={
+  cell:"#d7e9c9",
+  membrane:"#71975f",
+  nucleus:"#a8b9d9",
+  energy:"#e5a66b",
+  transport:"#d8b7d9",
+  plant:"#77a95e"
+ };
+
+ let extras=`
+  <ellipse cx="250" cy="160" rx="170" ry="112" fill="${colors.cell}" stroke="${colors.membrane}" stroke-width="5"/>
+  <ellipse cx="250" cy="160" rx="155" ry="98" fill="#edf5e7"/>
+  <circle cx="250" cy="155" r="39" fill="${colors.nucleus}" stroke="#6d83ad" stroke-width="3"/>
+  <circle cx="250" cy="155" r="12" fill="#687da9"/>
+  <g fill="${colors.energy}" stroke="#bd8050" stroke-width="2">
+   <ellipse cx="155" cy="130" rx="20" ry="11"/>
+   <ellipse cx="345" cy="190" rx="20" ry="11"/>
+   <ellipse cx="190" cy="220" rx="18" ry="10"/>
+  </g>
+ `;
+
+ if(scene.focus==="membrane"){
+  extras+=`<ellipse cx="250" cy="160" rx="170" ry="112" fill="none" stroke="#e99b52" stroke-width="10"/>`;
+ }
+ if(scene.focus==="nucleus"){
+  extras+=`<circle cx="250" cy="155" r="48" fill="none" stroke="#d98443" stroke-width="6"/>`;
+ }
+ if(scene.focus==="energy"){
+  extras+=`<g fill="none" stroke="#d98443" stroke-width="5"><ellipse cx="155" cy="130" rx="25" ry="16"/><ellipse cx="345" cy="190" rx="25" ry="16"/></g>`;
+ }
+ if(scene.focus==="transport"){
+  extras+=`
+   <path d="M185 115 Q205 85 230 110 Q250 130 275 105" fill="none" stroke="#a878aa" stroke-width="7" stroke-linecap="round"/>
+   <path d="M185 125 Q205 95 230 120 Q250 140 275 115" fill="none" stroke="#a878aa" stroke-width="3"/>
+   <circle cx="300" cy="110" r="10" fill="#d8b7d9"/>
+   <circle cx="320" cy="120" r="7" fill="#d8b7d9"/>
+  `;
+ }
+ if(scene.focus==="plant"){
+  extras=`
+   <rect x="65" y="45" width="370" height="230" rx="35" fill="#b7d49b" stroke="#527a45" stroke-width="10"/>
+   <rect x="79" y="59" width="342" height="202" rx="27" fill="#e9f2dc" stroke="#71975f" stroke-width="3"/>
+   <rect x="180" y="100" width="150" height="115" rx="35" fill="#c6dca9" opacity=".9"/>
+   <circle cx="125" cy="120" r="28" fill="#a8b9d9" stroke="#6d83ad" stroke-width="3"/>
+   <g fill="#77a95e" stroke="#527a45" stroke-width="2">
+    <ellipse cx="370" cy="110" rx="22" ry="12"/>
+    <ellipse cx="365" cy="210" rx="22" ry="12"/>
+    <ellipse cx="125" cy="220" rx="22" ry="12"/>
+   </g>
+  `;
+ }
+
+ svg.innerHTML=`
+  <rect width="500" height="320" rx="20" fill="#edf5e7"/>
+  ${extras}
+  <text x="250" y="30" text-anchor="middle" fill="#496d40" font-size="15" font-weight="bold">${scene.focus==="plant"?"BİTKİ HÜCRESİ":"HÜCRENİN İÇİ"}</text>
+ `;
+ document.getElementById("bioPrevButton").disabled=bioSceneIndex===0;
+ document.getElementById("bioNextSceneButton").disabled=bioSceneIndex===bioScenes.length-1;
+}
+
+function changeBioScene(direction){
+ bioSceneIndex=Math.max(0,Math.min(bioScenes.length-1,bioSceneIndex+direction));
+ renderBioScene();
+}
+
+function replayBioAnimation(){
+ bioSceneIndex=0;
+ renderBioScene();
+}
+
+/* AŞAMA 2 — İNTERAKTİF HÜCRE LABORATUVARI */
+
+const bioOrganelles={
+ membrane:{
+  name:"Hücre zarı",
+  description:"Hücreyi dış ortamdan ayırır. Seçici geçirgen yapısıyla hücreye giren ve çıkan maddeleri düzenler.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ cytoplasm:{
+  name:"Sitoplazma",
+  description:"Hücre zarının içini dolduran, organellerin bulunduğu hücre içi ortamdır. Birçok metabolik olay burada gerçekleşir.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ nucleus:{
+  name:"Çekirdek",
+  description:"DNA'nın büyük bölümünü barındırır ve hücresel faaliyetlerin düzenlenmesinde görev alır.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ mitochondria:{
+  name:"Mitokondri",
+  description:"Hücresel solunumla ATP üretiminde görev alır. ATP, hücrenin kullandığı temel enerji taşıyıcı moleküldür.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ ribosome:{
+  name:"Ribozom",
+  description:"Protein sentezinin gerçekleştiği yapıdır. Sitoplazmada serbest veya granüllü endoplazmik retikulum üzerinde bulunabilir.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ er:{
+  name:"Endoplazmik retikulum",
+  description:"Hücre içinde madde üretimi ve taşınmasında görev alır. Granüllü ER proteinlerle, düz ER ise lipit sentezi gibi işlevlerle ilişkilidir.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ golgi:{
+  name:"Golgi aygıtı",
+  description:"Hücrede üretilen bazı maddeleri işler, sınıflandırır ve paketler. Salgı maddelerinin hazırlanmasında görev alır.",
+  types:"Bitki ve hayvan hücrelerinde bulunur."
+ },
+ lysosome:{
+  name:"Lizozom",
+  description:"Hücre içi sindirimde görevli enzimler içerir. Eski hücresel yapıların parçalanmasına yardımcı olur.",
+  types:"Özellikle hayvan hücrelerinde belirgin olarak anlatılır. Bitki hücrelerinde benzer sindirim görevlerini koful sistemleri üstlenebilir."
+ },
+ vacuole:{
+  name:"Koful",
+  description:"Su, besin ve atık maddelerin depolanmasında görev alır. Bitki hücrelerinde genellikle büyük bir merkezi koful bulunur.",
+  types:"Bitki ve hayvan hücrelerinde bulunur; bitkilerde genellikle daha büyüktür."
+ },
+ chloroplast:{
+  name:"Kloroplast",
+  description:"Klorofil pigmenti içerir ve fotosentezin gerçekleşmesini sağlar. Işık enerjisinin kimyasal enerjiye dönüştürülmesinde rol oynar.",
+  types:"Fotosentez yapan bitki hücrelerinde ve bazı alglerde bulunur."
+ },
+ cellwall:{
+  name:"Hücre duvarı",
+  description:"Hücre zarının dışında yer alan destekleyici ve koruyucu yapıdır. Bitki hücresine şekil ve dayanıklılık kazandırır.",
+  types:"Bitki hücrelerinde bulunur; hayvan hücrelerinde bulunmaz."
+ }
+};
+
+let bioCellType="animal";
+let bioSelectedOrganelle="nucleus";
+
+function setBioCellType(type){
+ bioCellType=type;
+ document.getElementById("bioAnimalButton").classList.toggle("active",type==="animal");
+ document.getElementById("bioPlantButton").classList.toggle("active",type==="plant");
+ renderBioCell();
+}
+
+function renderBioCell(){
+ const svg=document.getElementById("bioCellSvg");
+ if(!svg)return;
+
+ const isPlant=bioCellType==="plant";
+
+ let drawing="";
+
+ if(isPlant){
+  drawing=`
+   <rect x="40" y="35" width="420" height="280" rx="42" fill="#b6d39a" stroke="#527a45" stroke-width="9"/>
+   <rect x="54" y="49" width="392" height="252" rx="33" fill="#edf5e7" stroke="#71975f" stroke-width="3"/>
+   <rect x="165" y="105" width="170" height="140" rx="35" fill="#c5dba8" opacity=".9" stroke="#8cab72" stroke-width="2"/>
+   <circle cx="115" cy="130" r="31" fill="#a8b9d9" stroke="#6d83ad" stroke-width="3"/>
+   <circle cx="115" cy="130" r="10" fill="#687da9"/>
+   <ellipse cx="380" cy="105" rx="27" ry="15" fill="#79a95c" stroke="#527a45" stroke-width="2"/>
+   <ellipse cx="380" cy="225" rx="27" ry="15" fill="#79a95c" stroke="#527a45" stroke-width="2"/>
+   <ellipse cx="110" cy="235" rx="27" ry="15" fill="#79a95c" stroke="#527a45" stroke-width="2"/>
+   <ellipse cx="220" cy="75" rx="23" ry="12" fill="#e7a76c" stroke="#bd8050" stroke-width="2"/>
+   <ellipse cx="335" cy="275" rx="23" ry="12" fill="#e7a76c" stroke="#bd8050" stroke-width="2"/>
+   <path d="M175 90 Q195 65 220 88 Q240 105 265 83" fill="none" stroke="#a878aa" stroke-width="6" stroke-linecap="round"/>
+   <path d="M175 100 Q195 75 220 98 Q240 115 265 93" fill="none" stroke="#a878aa" stroke-width="3"/>
+   <text x="250" y="180" text-anchor="middle" fill="#66854e" font-size="13" font-weight="bold">MERKEZİ KOFUL</text>
+   <text x="250" y="335" text-anchor="middle" fill="#527a45" font-size="13" font-weight="bold">BİTKİ HÜCRESİ</text>
+  `;
+ }else{
+  drawing=`
+   <ellipse cx="250" cy="175" rx="195" ry="135" fill="#dcebd5" stroke="#71975f" stroke-width="5"/>
+   <ellipse cx="250" cy="175" rx="184" ry="124" fill="#edf5e7"/>
+   <circle cx="250" cy="165" r="38" fill="#a8b9d9" stroke="#6d83ad" stroke-width="3"/>
+   <circle cx="250" cy="165" r="12" fill="#687da9"/>
+   <ellipse cx="135" cy="130" rx="26" ry="15" fill="#e7a76c" stroke="#bd8050" stroke-width="2"/>
+   <ellipse cx="350" cy="205" rx="26" ry="15" fill="#e7a76c" stroke="#bd8050" stroke-width="2"/>
+   <ellipse cx="185" cy="250" rx="23" ry="13" fill="#e7a76c" stroke="#bd8050" stroke-width="2"/>
+   <path d="M155 95 Q180 65 205 95 Q230 120 255 90" fill="none" stroke="#a878aa" stroke-width="6" stroke-linecap="round"/>
+   <path d="M155 105 Q180 75 205 105 Q230 130 255 100" fill="none" stroke="#a878aa" stroke-width="3"/>
+   <circle cx="320" cy="105" r="12" fill="#d6a4d5"/>
+   <circle cx="340" cy="115" r="8" fill="#d6a4d5"/>
+   <circle cx="115" cy="205" r="12" fill="#e3b4a0"/>
+   <circle cx="380" cy="135" r="12" fill="#e3b4a0"/>
+   <text x="250" y="335" text-anchor="middle" fill="#527a45" font-size="13" font-weight="bold">HAYVAN HÜCRESİ</text>
+  `;
+ }
+
+ const positions=isPlant?{
+  membrane:[250,55],
+  cytoplasm:[290,155],
+  nucleus:[115,130],
+  mitochondria:[380,105],
+  ribosome:[185,250],
+  er:[220,90],
+  golgi:[335,275],
+  lysosome:[110,235],
+  vacuole:[250,175],
+  chloroplast:[380,225],
+  cellwall:[45,175]
+ }:{
+  membrane:[250,43],
+  cytoplasm:[290,260],
+  nucleus:[250,165],
+  mitochondria:[135,130],
+  ribosome:[185,250],
+  er:[205,95],
+  golgi:[330,105],
+  lysosome:[115,205],
+  vacuole:[380,135]
+ };
+
+ Object.keys(positions).forEach(key=>{
+  if(!bioOrganelles[key])return;
+  if(isPlant && key==="lysosome")return;
+  if(!isPlant && (key==="chloroplast"||key==="cellwall"))return;
+
+  const [x,y]=positions[key];
+  const selected=key===bioSelectedOrganelle;
+
+  drawing+=`
+   <g class="bio-cell-svg-item" data-bio-organelle="${key}">
+    <circle cx="${x}" cy="${y}" r="${selected?17:12}" fill="${selected?"#e99b52":"#ffffff"}" stroke="${selected?"#b86d39":"#71975f"}" stroke-width="3"/>
+    <circle cx="${x}" cy="${y}" r="4" fill="#527a45"/>
+   </g>
+  `;
+ });
+
+ svg.innerHTML=drawing;
+
+ svg.querySelectorAll("[data-bio-organelle]").forEach(item=>{
+  item.addEventListener("click",()=>{
+   selectBioOrganelle(item.getAttribute("data-bio-organelle"));
+  });
+ });
+
+ renderBioOrganelleButtons();
+ renderBioOrganelleInfo();
+}
+
+function renderBioOrganelleButtons(){
+ const area=document.getElementById("bioOrganelleList");
+ area.innerHTML="";
+
+ Object.keys(bioOrganelles).forEach(key=>{
+  if(bioCellType==="animal"&&(key==="chloroplast"||key==="cellwall"))return;
+  if(bioCellType==="plant"&&key==="lysosome")return;
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="bio-organelle-button"+(key===bioSelectedOrganelle?" active":"");
+  button.textContent=bioOrganelles[key].name;
+  button.onclick=()=>selectBioOrganelle(key);
+  area.appendChild(button);
+ });
+}
+
+function selectBioOrganelle(key){
+ bioSelectedOrganelle=key;
+ renderBioCell();
+}
+
+function renderBioOrganelleInfo(){
+ const organelle=bioOrganelles[bioSelectedOrganelle];
+ if(!organelle)return;
+
+ document.getElementById("bioOrganelleInfo").innerHTML=`
+  <h3>${organelle.name}</h3>
+  <p>${organelle.description}</p>
+  <p style="margin-top:10px"><strong>Bulunduğu hücreler:</strong> ${organelle.types}</p>
+ `;
+}
+
+/* AŞAMA 3 — TEST */
+
+const bioQuestions=[
+ {
+  question:"Hücrenin dış ortamla madde alışverişini düzenleyen yapı hangisidir?",
+  options:["Hücre zarı","Çekirdek","Ribozom","Mitokondri"],
+  answer:0,
+  explanation:"Hücre zarı seçici geçirgendir ve hücreye giren-çıkan maddeleri düzenler."
+ },
+ {
+  question:"Ökaryot hücrelerde DNA'nın büyük bölümünü barındıran organel hangisidir?",
+  options:["Golgi aygıtı","Çekirdek","Lizozom","Koful"],
+  answer:1,
+  explanation:"Ökaryot hücrelerde DNA'nın büyük bölümü çekirdekte bulunur."
+ },
+ {
+  question:"Hücresel solunumla ATP üretiminde görev alan organel hangisidir?",
+  options:["Kloroplast","Ribozom","Mitokondri","Golgi aygıtı"],
+  answer:2,
+  explanation:"Mitokondri hücresel solunumun önemli aşamalarının gerçekleştiği ve ATP üretiminin yoğun olduğu organeldir."
+ },
+ {
+  question:"Protein sentezinin gerçekleştiği yapı hangisidir?",
+  options:["Ribozom","Koful","Hücre duvarı","Lizozom"],
+  answer:0,
+  explanation:"Ribozomlar amino asitleri birleştirerek protein sentezler."
+ },
+ {
+  question:"Hücrede maddelerin işlenmesi, düzenlenmesi ve paketlenmesinde görevli organel hangisidir?",
+  options:["Çekirdek","Golgi aygıtı","Mitokondri","Kloroplast"],
+  answer:1,
+  explanation:"Golgi aygıtı bazı protein ve lipitleri işler, sınıflandırır ve paketler."
+ },
+ {
+  question:"Fotosentez hangi organelde gerçekleşir?",
+  options:["Lizozom","Ribozom","Kloroplast","Mitokondri"],
+  answer:2,
+  explanation:"Kloroplast, klorofil pigmenti sayesinde ışık enerjisinin kullanıldığı fotosentez sürecinde görev alır."
+ },
+ {
+  question:"Bitki hücresini hayvan hücresinden ayıran yapılardan biri hangisidir?",
+  options:["Hücre zarı","Sitoplazma","Mitokondri","Hücre duvarı"],
+  answer:3,
+  explanation:"Bitki hücrelerinde hücre duvarı bulunur. Hayvan hücrelerinde hücre duvarı bulunmaz."
+ },
+ {
+  question:"Bitki hücrelerinde genellikle büyük ve merkezi olan yapı hangisidir?",
+  options:["Koful","Ribozom","Lizozom","Çekirdek"],
+  answer:0,
+  explanation:"Bitki hücrelerinde büyük merkezi koful su ve çeşitli maddelerin depolanmasına yardımcı olur."
+ },
+ {
+  question:"Endoplazmik retikulumun temel görevlerinden biri hangisidir?",
+  options:["Hücreye şekil vermek","Hücre içinde madde üretimi ve taşınmasına katkı sağlamak","DNA'yı depolamak","Fotosentez yapmak"],
+  answer:1,
+  explanation:"Endoplazmik retikulum hücre içinde madde üretimi ve taşınmasında görev alır."
+ },
+ {
+  question:"Hücre içi sindirimde görevli enzimler içeren organel hangisidir?",
+  options:["Mitokondri","Golgi aygıtı","Lizozom","Kloroplast"],
+  answer:2,
+  explanation:"Lizozom, hücre içi sindirimde görev alan enzimleri içerir."
+ }
+];
+
+let bioCurrentQuestion=0;
+let bioAnswers=[];
+let bioSelectedAnswer=null;
+
+function resetBioQuiz(){
+ document.getElementById("bioQuizResults").style.display="none";
+ document.getElementById("bioQuiz").style.display="block";
+ bioCurrentQuestion=0;
+ bioAnswers=[];
+ bioSelectedAnswer=null;
+ renderBioQuestion();
+}
+
+function renderBioQuestion(){
+ const current=bioQuestions[bioCurrentQuestion];
+ if(!current)return;
+
+ document.getElementById("bioQuestion").textContent=
+  (bioCurrentQuestion+1)+". Soru: "+current.question;
+
+ document.getElementById("bioQuizCounter").textContent=
+  "Soru "+(bioCurrentQuestion+1)+" / "+bioQuestions.length;
+
+ document.getElementById("bioQuizScore").textContent=
+  "Cevaplanan: "+bioAnswers.length;
+
+ document.getElementById("bioQuizProgressFill").style.width=
+  (bioAnswers.length/bioQuestions.length*100)+"%";
+
+ const area=document.getElementById("bioQuizOptions");
+ area.innerHTML="";
+
+ current.options.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="bio-quiz-option";
+  button.textContent=option;
+
+  button.addEventListener("click",()=>{
+   bioSelectedAnswer=index;
+   area.querySelectorAll("button").forEach(item=>item.classList.remove("selected"));
+   button.classList.add("selected");
+  });
+
+  area.appendChild(button);
+ });
+
+ document.getElementById("bioQuizFeedback").textContent="";
+ document.getElementById("bioNextButton").textContent=
+  bioCurrentQuestion===bioQuestions.length-1?"Testi bitir":"Sonraki soru";
+}
+
+function nextBioQuestion(){
+ if(bioSelectedAnswer===null){
+  document.getElementById("bioQuizFeedback").textContent=
+   "Devam etmek için bir cevap seçmelisin.";
+  return;
+ }
+
+ bioAnswers.push({
+  questionIndex:bioCurrentQuestion,
+  selected:bioSelectedAnswer
+ });
+
+ bioSelectedAnswer=null;
+
+ if(bioCurrentQuestion<bioQuestions.length-1){
+  bioCurrentQuestion++;
+  renderBioQuestion();
+ }else{
+  showBioResults();
+ }
+}
+
+function showBioResults(){
+ document.getElementById("bioQuiz").style.display="none";
+ document.getElementById("bioQuizResults").style.display="block";
+
+ let correct=0;
+ const wrong=[];
+
+ bioAnswers.forEach(answer=>{
+  const question=bioQuestions[answer.questionIndex];
+  if(answer.selected===question.answer)correct++;
+  else wrong.push({question,selected:answer.selected});
+ });
+
+ document.getElementById("bioCorrectCount").textContent=correct;
+ document.getElementById("bioWrongCount").textContent=wrong.length;
+
+ document.getElementById("bioResultMessage").textContent=
+  "Toplam "+bioQuestions.length+" sorudan "+correct+
+  " tanesini doğru, "+wrong.length+" tanesini yanlış cevapladın.";
+
+ const explanations=document.getElementById("bioWrongExplanations");
+ explanations.innerHTML="";
+
+ if(wrong.length===0){
+  explanations.innerHTML="<p>Mükemmel! Bütün soruları doğru cevapladın.</p>";
+ }else{
+  wrong.forEach((item,index)=>{
+   const card=document.createElement("div");
+   card.className="bio-wrong-item";
+
+   const title=document.createElement("h4");
+   title.textContent="Yanlış cevaplanan soru "+(index+1);
+
+   const question=document.createElement("p");
+   question.textContent=item.question.question;
+
+   const selected=document.createElement("p");
+   selected.textContent="Senin cevabın: "+item.question.options[item.selected];
+
+   const correctAnswer=document.createElement("p");
+   correctAnswer.textContent="Doğru cevap: "+item.question.options[item.question.answer];
+
+   const explanation=document.createElement("p");
+   explanation.textContent=item.question.explanation;
+
+   card.append(title,question,selected,correctAnswer,explanation);
+   explanations.appendChild(card);
+  });
+ }
+
+ document.getElementById("bioQuizProgressFill").style.width="100%";
+}
+
+function restartBioQuiz(){
+ resetBioQuiz();
+}
+
+/* MEVCUT DERS AÇMA FONKSİYONUNA BİYOLOJİ DESTEĞİ */
+
+const originalOpenLesson = openLesson;
+
+openLesson = function(key,index){
+ originalOpenLesson(key,index);
+
+ const isBiology=key==="biology"&&index===0;
+
+ document.getElementById("biologyModule").style.display=
+  isBiology?"block":"none";
+
+ if(isBiology){
+  document.getElementById("lessonPlaceholder").style.display="none";
+  bioSceneIndex=0;
+  renderBioScene();
+  showBioStage(1);
+  setBioCellType("animal");
+ }
+};
+
+/* İLK AÇILIŞTA HAZIRLA */
+
+renderBioScene();
+renderBioCell();
+resetBioQuiz();
+  updatePhysicsLab();
 </script>
 </body>
 </html>
