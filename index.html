@@ -2257,12 +2257,8 @@ function renderTrigQuestion() {
       : "Sonraki soru";
 }
 
-function nextTrigQuestion() {
-  if (trigAnswers.length === 0 && trigCurrentQuestion === 0) {
-    renderTrigQuestion();
-    return;
-  }
 
+function nextTrigQuestion() {
   if (trigSelectedAnswer === null) {
     document.getElementById("trigQuizFeedback").textContent =
       "Devam etmek için bir cevap seçmelisin.";
