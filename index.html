@@ -1,4 +1,4 @@
-ff
+f
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -1909,21 +1909,157 @@ document.addEventListener("mousemove", function(event) {
   });
 });
 
-// ===== VISUALMIND TRİGONOMETRİ SİSTEMİ =====
 
-const trigAngle = document.getElementById("trigAngle");
+// ========================================
+// VISUALMIND - TRIGONOMETRİ SİSTEMİ
+// ========================================
+
+// AŞAMA GEÇİŞLERİ
+
+function showTrigStage(stageNumber) {
+  document.querySelectorAll(".trig-stage").forEach(stage => {
+    stage.classList.remove("active");
+  });
+
+  document.getElementById("trigStage" + stageNumber).classList.add("active");
+
+  for (let i = 1; i <= 3; i++) {
+    const progress = document.getElementById("trigProgress" + i);
+    progress.classList.remove("active", "completed");
+
+    if (i < stageNumber) progress.classList.add("completed");
+    if (i === stageNumber) progress.classList.add("active");
+  }
+
+  if (stageNumber === 2) updateTrigCircle();
+  if (stageNumber === 3) resetTrigQuiz();
+  
+  document.getElementById("trigModule").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+// ========================================
+// 1. AŞAMA: ANİMASYONLU ANLATIM
+// ========================================
+
+const trigScenes = [
+  {
+    title: "Açı ve çember",
+    caption: "Bir açının başlangıç kolu pozitif x eksenidir. Açıyı ölçerken başlangıç noktasından hareket ederiz.",
+    angle: 0
+  },
+  {
+    title: "Açının oluşumu",
+    caption: "Açı büyüdükçe ışın çember üzerinde saat yönünün tersine ilerler.",
+    angle: 45
+  },
+  {
+    title: "Birim çember",
+    caption: "Birim çemberin merkezi orijindir ve yarıçapı 1 birimdir.",
+    angle: 90
+  },
+  {
+    title: "Sinüs ve kosinüs",
+    caption: "Çember üzerindeki noktanın y koordinatı sinüsü, x koordinatı kosinüsü verir.",
+    angle: 135
+  },
+  {
+    title: "Tanjant ve kotanjant",
+    caption: "Tanjant sinüsün kosinüse, kotanjant ise kosinüsün sinüse oranıdır. Payda sıfır olduğunda ilgili değer tanımsızdır.",
+    angle: 180
+  }
+];
+
+let trigAnimationTimer = null;
+let trigAnimationIndex = 0;
+
+function playTrigScene(index) {
+  const scene = trigScenes[index];
+
+  const ray = document.getElementById("trigAnimatedRay");
+  const caption = document.getElementById("trigAnimationCaption");
+  const sceneNumber = document.getElementById("trigSceneNumber");
+
+  if (!ray || !caption || !sceneNumber) return;
+
+  ray.style.transform = "rotate(" + scene.angle + "deg)";
+  caption.textContent = scene.caption;
+  sceneNumber.textContent = scene.title;
+
+  const heading = document.querySelector(".trig-scene-heading span:first-child");
+  if (heading) heading.textContent = "SAHNE 0" + (index + 1);
+}
+
+function replayTrigAnimation() {
+  clearInterval(trigAnimationTimer);
+
+  trigAnimationIndex = 0;
+  playTrigScene(0);
+
+  trigAnimationTimer = setInterval(() => {
+    trigAnimationIndex++;
+
+    if (trigAnimationIndex >= trigScenes.length) {
+      clearInterval(trigAnimationTimer);
+      return;
+    }
+
+    playTrigScene(trigAnimationIndex);
+  }, 3500);
+}
+
+
+// ========================================
+// 2. AŞAMA: BİRİM ÇEMBER LABORATUVARI
+// ========================================
+
+const trigAngleInput = document.getElementById("trigAngle");
+const trigDegreeInput = document.getElementById("trigDegreeInput");
+
+function formatTrigValue(value) {
+  if (!Number.isFinite(value)) return "Tanımsız";
+
+  if (Math.abs(value) < 0.0000001) value = 0;
+
+  const rounded = Math.round(value * 1000) / 1000;
+  return String(rounded);
+}
 
 function updateTrigCircle() {
-  if (!trigAngle) return;
+  if (!trigAngleInput || !trigDegreeInput) return;
 
-  const angle = Number(trigAngle.value);
+  let angle = Number(trigDegreeInput.value);
+
+  if (!Number.isFinite(angle)) return;
+
+  angle = Math.max(0, Math.min(360, angle));
+
   const radians = angle * Math.PI / 180;
 
-  const x = 160 + 110 * Math.cos(radians);
-  const y = 160 - 110 * Math.sin(radians);
+  const sin = Math.sin(radians);
+  const cos = Math.cos(radians);
+
+  const tangent = Math.abs(cos) < 0.0000001
+    ? NaN
+    : sin / cos;
+
+  const cotangent = Math.abs(sin) < 0.0000001
+    ? NaN
+    : cos / sin;
+
+  const x = 160 + 110 * cos;
+  const y = 160 - 110 * sin;
+
+  trigAngleInput.value = angle;
+  trigDegreeInput.value = angle;
 
   const point = document.getElementById("trigPoint");
   const radius = document.getElementById("trigRadius");
+  const sinLine = document.getElementById("trigSinLine");
+  const cosLine = document.getElementById("trigCosLine");
 
   if (point) {
     point.setAttribute("cx", x);
@@ -1935,198 +2071,323 @@ function updateTrigCircle() {
     radius.setAttribute("y2", y);
   }
 
+  if (cosLine) {
+    cosLine.setAttribute("x2", x);
+    cosLine.setAttribute("y2", 160);
+  }
+
+  if (sinLine) {
+    sinLine.setAttribute("x1", x);
+    sinLine.setAttribute("y1", 160);
+    sinLine.setAttribute("x2", x);
+    sinLine.setAttribute("y2", y);
+  }
+
   document.getElementById("trigAngleValue").textContent = angle + "°";
-  document.getElementById("trigSinValue").textContent =
-    Math.sin(radians).toFixed(3);
-  document.getElementById("trigCosValue").textContent =
-    Math.cos(radians).toFixed(3);
-}
+  document.getElementById("trigSinValue").textContent = formatTrigValue(sin);
+  document.getElementById("trigCosValue").textContent = formatTrigValue(cos);
+  document.getElementById("trigTanValue").textContent = formatTrigValue(tangent);
+  document.getElementById("trigCotValue").textContent = formatTrigValue(cotangent);
 
-if (trigAngle) {
-  trigAngle.addEventListener("input", updateTrigCircle);
-  updateTrigCircle();
-}
+  const explanation = document.getElementById("trigMathExplanation");
 
-// ETKİNLİK CEVAP KONTROLÜ
-
-function checkTrigActivity(button) {
-  const buttons = document.querySelectorAll(".trig-options button");
-  const feedback = document.getElementById("trigActivityFeedback");
-
-  buttons.forEach(item => {
-    item.disabled = true;
-  });
-
-  if (button.dataset.correct === "true") {
-    button.classList.add("correct");
-    feedback.textContent = "Harika! Doğru cevap. sin(30°) = 1/2";
-    feedback.style.color = "#438766";
-  } else {
-    button.classList.add("wrong");
-    feedback.textContent = "Tekrar düşün! sin(30°) = 1/2 olmalı.";
-    feedback.style.color = "#b66c55";
+  if (explanation) {
+    explanation.textContent =
+      angle + "° için sinüs = " + formatTrigValue(sin) +
+      ", kosinüs = " + formatTrigValue(cos) +
+      ", tanjant = " + formatTrigValue(tangent) +
+      " ve kotanjant = " + formatTrigValue(cotangent) + ".";
   }
 }
 
-// MİNİ TEST
+function setTrigAngle(angle) {
+  trigDegreeInput.value = angle;
+  updateTrigCircle();
+}
+
+if (trigAngleInput && trigDegreeInput) {
+  trigAngleInput.addEventListener("input", () => {
+    trigDegreeInput.value = trigAngleInput.value;
+    updateTrigCircle();
+  });
+
+  trigDegreeInput.addEventListener("input", updateTrigCircle);
+
+  trigDegreeInput.addEventListener("change", () => {
+    if (trigDegreeInput.value === "") {
+      trigDegreeInput.value = 0;
+    }
+    updateTrigCircle();
+  });
+
+  updateTrigCircle();
+}
+
+
+// ========================================
+// 3. AŞAMA: TEST SİSTEMİ
+// ========================================
 
 const trigQuestions = [
   {
-    question: "sin(30°) kaçtır?",
+    question: "sin(30°) değeri kaçtır?",
     options: ["1/2", "√3/2", "1", "0"],
     answer: 0,
     explanation: "30° açısının sinüs değeri 1/2'dir."
   },
   {
-    question: "cos(60°) kaçtır?",
+    question: "cos(60°) değeri kaçtır?",
     options: ["√3/2", "1/2", "0", "1"],
     answer: 1,
-    explanation: "cos(60°) = 1/2'dir."
+    explanation: "60° açısının kosinüs değeri 1/2'dir."
   },
   {
-    question: "sin(90°) kaçtır?",
+    question: "tan(45°) değeri kaçtır?",
+    options: ["0", "√3", "1", "1/2"],
+    answer: 2,
+    explanation: "tan(45°) = sin(45°) / cos(45°) = 1'dir."
+  },
+  {
+    question: "sin(90°) değeri kaçtır?",
     options: ["0", "1/2", "1", "-1"],
     answer: 2,
     explanation: "90° açısında sinüs değeri 1 olur."
   },
   {
-    question: "cos(0°) kaçtır?",
-    options: ["0", "1", "-1", "1/2"],
-    answer: 1,
-    explanation: "cos(0°) = 1'dir."
-  },
-  {
-    question: "tan(45°) kaçtır?",
-    options: ["0", "√3", "1", "1/2"],
+    question: "cos(180°) değeri kaçtır?",
+    options: ["1", "0", "-1", "1/2"],
     answer: 2,
-    explanation: "tan(45°) = 1'dir."
+    explanation: "180° açısında kosinüs değeri -1'dir."
   },
   {
-    question: "sin(180°) kaçtır?",
-    options: ["1", "-1", "1/2", "0"],
+    question: "cot(45°) değeri kaçtır?",
+    options: ["0", "1", "√3", "Tanımsız"],
+    answer: 1,
+    explanation: "cot(45°) = cos(45°) / sin(45°) = 1'dir."
+  },
+  {
+    question: "tan(90°) için hangisi doğrudur?",
+    options: ["0", "1", "-1", "Tanımsız"],
     answer: 3,
-    explanation: "180° açısında sinüs sıfırdır."
+    explanation: "Tanjant sinüsün kosinüse oranıdır. 90°'de kosinüs sıfır olduğu için tanjant tanımsızdır."
   },
   {
-    question: "cos(180°) kaçtır?",
-    options: ["1", "0", "-1", "1/2"],
-    answer: 2,
-    explanation: "cos(180°) = -1'dir."
-  },
-  {
-    question: "sin(0°) kaçtır?",
-    options: ["0", "1", "-1", "1/2"],
-    answer: 0,
-    explanation: "sin(0°) = 0'dır."
-  },
-  {
-    question: "cos(90°) kaçtır?",
-    options: ["1", "0", "-1", "1/2"],
-    answer: 1,
-    explanation: "cos(90°) = 0'dır."
+    question: "cot(0°) için hangisi doğrudur?",
+    options: ["0", "1", "-1", "Tanımsız"],
+    answer: 3,
+    explanation: "Kotanjant kosinüsün sinüse oranıdır. 0°'de sinüs sıfır olduğu için kotanjant tanımsızdır."
   },
   {
     question: "Birim çemberin yarıçapı kaç birimdir?",
     options: ["2", "0", "1", "3"],
     answer: 2,
-    explanation: "Birim çemberin yarıçapı 1 birimdir."
+    explanation: "Birim çemberin yarıçapı tanım gereği 1 birimdir."
+  },
+  {
+    question: "cos(0°) değeri kaçtır?",
+    options: ["0", "1", "-1", "1/2"],
+    answer: 1,
+    explanation: "0° açısında çember üzerindeki nokta (1, 0) olduğundan kosinüs 1'dir."
   }
 ];
 
-let trigCurrentQuestion = -1;
-let trigScore = 0;
-let trigAnswered = false;
+let trigCurrentQuestion = 0;
+let trigAnswers = [];
+let trigSelectedAnswer = null;
 
-function nextTrigQuestion() {
-  const nextButton = document.getElementById("trigNextButton");
-  const question = document.getElementById("trigQuestion");
-  const optionsArea = document.getElementById("trigQuizOptions");
-  const feedback = document.getElementById("trigQuizFeedback");
+function resetTrigQuiz() {
+  const results = document.getElementById("trigQuizResults");
+  const quiz = document.getElementById("trigQuiz");
 
-  trigCurrentQuestion++;
+  if (results) results.style.display = "none";
+  if (quiz) quiz.style.display = "block";
 
-  if (trigCurrentQuestion >= trigQuestions.length) {
-    question.textContent =
-      "Test tamamlandı! " + trigScore + " / " +
-      trigQuestions.length + " doğru cevap.";
-    optionsArea.innerHTML = "";
-    feedback.textContent = "Başarını görmek için testi yeniden başlatabilirsin.";
-    nextButton.textContent = "Yeniden başla";
+  trigCurrentQuestion = 0;
+  trigAnswers = [];
+  trigSelectedAnswer = null;
 
-    trigCurrentQuestion = -1;
-    trigScore = 0;
-    return;
-  }
+  renderTrigQuestion();
+}
 
-  trigAnswered = false;
+function renderTrigQuestion() {
   const current = trigQuestions[trigCurrentQuestion];
 
-  question.textContent =
-    (trigCurrentQuestion + 1) + ". Soru — " + current.question;
+  if (!current) return;
 
-  feedback.textContent = "";
+  document.getElementById("trigQuestion").textContent =
+    (trigCurrentQuestion + 1) + ". Soru: " + current.question;
+
+  document.getElementById("trigQuizCounter").textContent =
+    "Soru " + (trigCurrentQuestion + 1) + " / " + trigQuestions.length;
+
+  document.getElementById("trigQuizScore").textContent =
+    "Cevaplanan: " + trigAnswers.length;
+
+  document.getElementById("trigQuizProgressFill").style.width =
+    (trigAnswers.length / trigQuestions.length * 100) + "%";
+
+  const optionsArea = document.getElementById("trigQuizOptions");
   optionsArea.innerHTML = "";
 
   current.options.forEach((option, index) => {
     const button = document.createElement("button");
-    button.textContent = option;
+
+    button.type = "button";
     button.className = "trig-quiz-option";
-    button.style.cssText =
-      "display:block;width:100%;padding:13px;margin:8px 0;" +
-      "border:1px solid #dce9e1;border-radius:12px;" +
-      "background:#f2f7f3;color:#315b50;cursor:pointer;";
+    button.textContent = option;
 
     button.addEventListener("click", () => {
-      if (trigAnswered) return;
-      trigAnswered = true;
+      trigSelectedAnswer = index;
 
-      if (index === current.answer) {
-        trigScore++;
-        button.style.background = "#dff2e5";
-        feedback.textContent = "Doğru cevap! " + current.explanation;
-        feedback.style.color = "#438766";
-      } else {
-        button.style.background = "#fae9e3";
-        feedback.textContent =
-          "Doğru cevap: " + current.options[current.answer] +
-          ". " + current.explanation;
-        feedback.style.color = "#b66c55";
-      }
+      optionsArea.querySelectorAll("button").forEach(item => {
+        item.classList.remove("selected");
+      });
 
-      nextButton.textContent =
-        trigCurrentQuestion === trigQuestions.length - 1
-          ? "Sonucu gör"
-          : "Sonraki soru";
+      button.classList.add("selected");
     });
 
     optionsArea.appendChild(button);
   });
 
-  nextButton.textContent = "Sonraki soru";
+  document.getElementById("trigQuizFeedback").textContent = "";
+
+  document.getElementById("trigNextButton").textContent =
+    trigCurrentQuestion === trigQuestions.length - 1
+      ? "Testi bitir"
+      : "Sonraki soru";
 }
 
-// DERS SAYFASINDA MODÜLÜ GÖSTERME
+function nextTrigQuestion() {
+  if (trigAnswers.length === 0 && trigCurrentQuestion === 0) {
+    renderTrigQuestion();
+    return;
+  }
 
-const originalOpenLesson = openLesson;
+  if (trigSelectedAnswer === null) {
+    document.getElementById("trigQuizFeedback").textContent =
+      "Devam etmek için bir cevap seçmelisin.";
+    return;
+  }
+
+  trigAnswers.push({
+    questionIndex: trigCurrentQuestion,
+    selected: trigSelectedAnswer
+  });
+
+  trigSelectedAnswer = null;
+
+  if (trigCurrentQuestion < trigQuestions.length - 1) {
+    trigCurrentQuestion++;
+    renderTrigQuestion();
+  } else {
+    showTrigResults();
+  }
+}
+
+function showTrigResults() {
+  document.getElementById("trigQuiz").style.display = "none";
+  document.getElementById("trigQuizResults").style.display = "block";
+
+  let correct = 0;
+  let wrong = [];
+
+  trigAnswers.forEach(answer => {
+    const question = trigQuestions[answer.questionIndex];
+
+    if (answer.selected === question.answer) {
+      correct++;
+    } else {
+      wrong.push({
+        question: question,
+        selected: answer.selected
+      });
+    }
+  });
+
+  document.getElementById("trigCorrectCount").textContent = correct;
+  document.getElementById("trigWrongCount").textContent = wrong.length;
+
+  document.getElementById("trigResultMessage").textContent =
+    "Toplam " + trigQuestions.length + " sorudan " + correct +
+    " tanesini doğru, " + wrong.length + " tanesini yanlış cevapladın.";
+
+  const explanations = document.getElementById("trigWrongExplanations");
+  explanations.innerHTML = "";
+
+  if (wrong.length === 0) {
+    explanations.innerHTML =
+      "<p>Mükemmel! Bütün soruları doğru cevapladın.</p>";
+  } else {
+    wrong.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "trig-wrong-item";
+
+      const title = document.createElement("h4");
+      title.textContent = "Yanlış cevaplanan soru " + (index + 1);
+
+      const questionText = document.createElement("p");
+      questionText.textContent = item.question.question;
+
+      const selectedText = document.createElement("p");
+      selectedText.textContent =
+        "Senin cevabın: " + item.question.options[item.selected];
+
+      const correctText = document.createElement("p");
+      correctText.textContent =
+        "Doğru cevap: " + item.question.options[item.question.answer];
+
+      const explanation = document.createElement("p");
+      explanation.textContent = item.question.explanation;
+
+      card.append(title, questionText, selectedText, correctText, explanation);
+      explanations.appendChild(card);
+    });
+  }
+
+  document.getElementById("trigReviewSuggestion").style.display =
+    wrong.length > 0 ? "block" : "none";
+
+  document.getElementById("trigQuizProgressFill").style.width = "100%";
+}
+
+function restartTrigQuiz() {
+  resetTrigQuiz();
+}
+
+
+// ========================================
+// DERS SAYFASI ENTEGRASYONU
+// ========================================
+
+const originalTrigOpenLesson = openLesson;
 
 openLesson = function(key, index) {
-  originalOpenLesson(key, index);
+  originalTrigOpenLesson(key, index);
 
   const module = document.getElementById("trigModule");
 
-  if (module) {
-    const isTrigonometry = key === "math" && index === 0;
-    module.style.display = isTrigonometry ? "block" : "none";
+  if (!module) return;
 
-    const placeholder = document.querySelector(
-      "#lessonPage .lesson-box p[data-tr]"
-    );
+  const isTrigonometry = key === "math" && index === 0;
 
-    if (placeholder) {
-      placeholder.style.display = isTrigonometry ? "none" : "";
-    }
+  module.style.display = isTrigonometry ? "block" : "none";
+
+  const placeholder = document.querySelector(
+    "#lessonPage .lesson-box p[data-tr]"
+  );
+
+  if (placeholder) {
+    placeholder.style.display = isTrigonometry ? "none" : "";
+  }
+
+  if (isTrigonometry) {
+    showTrigStage(1);
+    replayTrigAnimation();
+  } else {
+    clearInterval(trigAnimationTimer);
   }
 };
+
 
 </script>
 
