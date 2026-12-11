@@ -4,361 +4,986 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VISUALMIND | Learn Visually</title>
+<title>VisualMind | Learn Differently</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg: #101827;
-  --text: #f4f3ed;
-  --muted: #a5afbd;
+  --bg: #b9e5dc;
+  --bg-light: #e9f5ef;
+  --dark: #194e4a;
+  --text: #285e57;
+  --muted: #64877f;
+  --orange: #e99b52;
+  --white: #fffdf7;
 }
-* { box-sizing: border-box; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Arial, sans-serif;
-  min-height: 100vh;
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
-header {
-  height: 82px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 7%;
-  border-bottom: 1px solid #ffffff12;
-}
-.logo { font-size: 23px; font-weight: 800; letter-spacing: 4px; }
-.logo span { color: #83c9bc; }
-.header-note { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
-main {
-  min-height: calc(100vh - 82px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 45px 6%;
-}
-.stage {
-  width: min(1100px,100%);
-  display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr;
-  align-items: center;
-  gap: 22px;
-}
-.subjects { display: grid; gap: 22px; }
-.subject {
-  border: 1px solid #ffffff20;
-  border-radius: 19px;
-  padding: 25px 22px;
-  cursor: pointer;
-  background: #ffffff08;
-  transition: .3s;
-  min-height: 145px;
-}
-.subject:hover {
-  transform: translateY(-6px);
-  background: #ffffff14;
-  border-color: #83c9bc;
-}
-.subject .symbol { font-size: 30px; margin-bottom: 13px; }
-.subject h2 { font-size: 17px; letter-spacing: 2px; margin: 0 0 8px; }
-.subject p { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; }
-.math { border-top: 3px solid #829bf3; }
-.physics { border-top: 3px solid #65c9d2; }
-.chemistry { border-top: 3px solid #e6a16e; }
-.biology { border-top: 3px solid #80c48e; }
 
-.cat-area { text-align: center; }
-.cat {
-  position: relative;
-  width: 290px;
-  height: 370px;
-  margin: auto;
-  animation: float 4s ease-in-out infinite;
-}
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.ears {
-  position: absolute;
-  top: 15px;
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+/* NAVBAR */
+
+header {
   width: 100%;
+  padding: 22px 6%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 0 37px;
+  gap: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(185,229,220,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(25,78,74,.08);
 }
-.ear {
-  width: 75px;
-  height: 100px;
-  background: #d9d5ca;
-  clip-path: polygon(50% 0,100% 100%,0 100%);
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
 }
-.ear:after { content:""; }
-.head {
-  position: absolute;
-  top: 54px;
-  left: 30px;
-  width: 230px;
-  height: 185px;
-  border-radius: 48% 48% 44% 44%;
-  background: linear-gradient(145deg,#f0ece1,#b9b6b0);
-  box-shadow: inset -12px -12px 25px #77777730,0 20px 50px #0005;
-}
-.face {
-  position: absolute;
-  inset: 0;
-}
-.eyes {
+
+.logo span { color: #df8b49; }
+
+nav {
   display: flex;
-  justify-content: center;
-  gap: 52px;
-  position: absolute;
-  top: 65px;
-  width: 100%;
+  align-items: center;
+  gap: 30px;
 }
-.eye {
-  width: 30px;
-  height: 39px;
-  background: #f9f8ef;
-  border-radius: 50%;
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+nav a:hover { color: #d47b3b; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  width: 210px;
+  height: 42px;
+  border: 1px solid rgba(25,78,74,.18);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+  background: rgba(255,255,255,.48);
+}
+
+.search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dark);
+  font-size: 12px;
+}
+
+.search input::placeholder { color: #66877e; }
+
+.language {
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 15px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  padding: 65px 6% 45px;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   overflow: hidden;
 }
-.pupil {
-  position: absolute;
-  width: 15px;
-  height: 21px;
-  background: #243c39;
-  border-radius: 50%;
-  top: 9px;
-  left: 8px;
-}
-.pupil:after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: white;
-  border-radius: 50%;
-  top: 3px;
-  left: 3px;
-}
-.nose {
-  position: absolute;
-  top: 116px;
-  left: 108px;
-  width: 15px;
-  height: 11px;
-  background: #bd858b;
-  clip-path: polygon(0 0,100% 0,50% 100%);
-}
-.mouth {
-  position: absolute;
-  top: 128px;
-  left: 106px;
-  width: 18px;
-  height: 10px;
-  border-bottom: 2px solid #756b69;
-  border-radius: 50%;
-}
-.body-cat {
-  position: absolute;
-  top: 205px;
-  left: 55px;
-  width: 180px;
-  height: 150px;
-  border-radius: 48% 48% 35% 35%;
-  background: linear-gradient(120deg,#e9e5dc,#aaa9a4);
-  box-shadow: inset -15px -10px 25px #7775,0 20px 40px #0004;
-}
-.paws {
-  position: absolute;
-  top: 310px;
-  left: 72px;
-  display: flex;
-  gap: 42px;
-}
-.paw {
-  width: 65px;
-  height: 38px;
-  border-radius: 50%;
-  background: #e5e0d6;
-}
-.tail {
-  position: absolute;
-  top: 270px;
-  left: 205px;
-  width: 85px;
-  height: 95px;
-  border: 17px solid #c5c1b8;
-  border-left-color: transparent;
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  transform: rotate(25deg);
-}
-.cat-caption { color: var(--muted); letter-spacing: 3px; font-size: 10px; margin-top: 15px; }
 
-#topics {
+.hero::before {
+  content: "";
+  width: 540px;
+  height: 540px;
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(238,248,238,.43);
+}
+
+.hero-label {
+  position: relative;
+  z-index: 2;
+  color: #528078;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.1;
+  max-width: 850px;
+  letter-spacing: -2px;
+}
+
+.hero h1 span { color: #d78345; }
+
+.hero-description {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  color: #557a72;
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* CAT */
+
+.cat-stage {
+  position: relative;
+  z-index: 3;
+  width: min(390px, 85vw);
+  margin-top: 5px;
+  animation: catFloat 4s ease-in-out infinite;
+}
+
+.cat-stage svg {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 15px 12px rgba(83,100,70,.13));
+}
+
+@keyframes catFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.cat-eye {
+  transition: transform .08s linear;
+}
+
+/* SUBJECT CARDS */
+
+.subjects-section {
+  padding: 70px 6% 100px;
+  background: var(--bg-light);
+  border-radius: 65px 65px 0 0;
+  position: relative;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: #d4864c;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  margin-top: 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.subject-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.subject-card {
+  min-height: 230px;
+  padding: 25px 22px;
+  border: none;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: .3s ease;
+  color: #344e45;
+}
+
+.subject-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 20px 35px rgba(47,83,67,.13);
+}
+
+.subject-card.math {
+  background: #f1d39e;
+  border-radius: 40px 12px 40px 12px;
+}
+
+.subject-card.physics {
+  background: #b9d5eb;
+  border-radius: 12px 42px 12px 42px;
+}
+
+.subject-card.chemistry {
+  background: #edc5c8;
+  border-radius: 42px 12px 42px 12px;
+}
+
+.subject-card.biology {
+  background: #c8dba9;
+  border-radius: 12px 42px 12px 42px;
+}
+
+.card-number {
+  font-size: 11px;
+  opacity: .65;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.card-icon {
+  font-size: 39px;
+  margin: 24px 0 15px;
+  display: block;
+}
+
+.subject-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.subject-card p {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.card-arrow {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  font-size: 22px;
+  transition: .2s;
+}
+
+.subject-card:hover .card-arrow { transform: translate(4px,-4px); }
+
+/* ABOUT */
+
+.about {
+  padding: 100px 8%;
+  background: #dcefe5;
+  text-align: center;
+}
+
+.about .about-inner {
+  max-width: 750px;
+  margin: auto;
+}
+
+.about small {
+  color: #d4864c;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.about h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  margin: 18px 0;
+}
+
+.about p {
+  line-height: 1.9;
+  color: #628078;
+  font-size: 15px;
+}
+
+/* SUBJECT PAGE */
+
+#subjectPage {
   display: none;
-  min-height: 100vh;
-  padding: 45px 8%;
-  background: #101827;
+  min-height: 75vh;
+  padding: 65px 7% 100px;
+  background: var(--bg-light);
 }
-.back {
-  border: 1px solid #ffffff30;
-  color: white;
-  background: transparent;
+
+.back-button {
+  border: none;
+  background: #d6ebe0;
+  color: var(--dark);
   padding: 12px 20px;
-  border-radius: 10px;
-  cursor: pointer;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 35px;
 }
-#topicTitle { font-size: clamp(35px,6vw,65px); margin: 60px 0 10px; }
-#topicDescription { color: var(--muted); margin-bottom: 45px; }
+
+.subject-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  margin-bottom: 12px;
+}
+
+.subject-subtitle {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+  max-width: 1100px;
 }
-.topic {
-  padding: 25px;
-  border: 1px solid #ffffff20;
-  background: #ffffff08;
-  border-radius: 16px;
-  min-height: 110px;
-  transition: .25s;
+
+.topic-card {
+  border: 1px solid rgba(25,78,74,.1);
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: left;
+  color: var(--dark);
+  transition: .2s;
+  min-height: 120px;
 }
-.topic:hover { border-color: #83c9bc; transform: translateY(-4px); }
-.topic small { color: #83c9bc; }
-.topic h3 { margin-bottom: 0; }
-@media(max-width:760px) {
-  .stage { grid-template-columns: 1fr 1fr; }
-  .cat-area { grid-column: 1 / -1; grid-row: 1; }
-  .subjects { gap: 12px; }
-  .subject { padding: 17px 13px; min-height: 125px; }
-  .cat { transform: scale(.8); transform-origin: center; margin: -35px auto; }
-  .header-note { display: none; }
+
+.topic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(25,78,74,.08);
 }
-@media(max-width:390px) {
-  .cat { transform: scale(.68); margin: -55px auto; }
+
+.topic-card span {
+  font-size: 11px;
+  color: #d4864c;
+  font-weight: 800;
+}
+
+.topic-card h3 {
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+/* LESSON */
+
+#lessonPage {
+  display: none;
+  min-height: 75vh;
+  padding: 65px 8%;
+  background: var(--bg-light);
+}
+
+.lesson-box {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  border-radius: 28px;
+  padding: 40px;
+}
+
+.lesson-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.lesson-box p {
+  color: #668078;
+  line-height: 1.9;
+  margin: 15px 0;
+}
+
+/* SEARCH RESULTS */
+
+#searchResults {
+  display: none;
+  background: var(--bg-light);
+  padding: 35px 7% 60px;
+}
+
+#searchResults h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #194e4a;
+  color: #eaf5ed;
+  padding: 35px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer .logo { font-size: 24px; }
+footer p { font-size: 12px; opacity: .7; }
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .subject-grid { grid-template-columns: repeat(2,1fr); }
+  .topic-grid { grid-template-columns: repeat(2,1fr); }
+  nav { gap: 14px; }
+  .search { width: 160px; }
+}
+
+@media(max-width: 620px) {
+  header {
+    padding: 16px 5%;
+    flex-wrap: wrap;
+  }
+  .logo { font-size: 24px; }
+  nav { order: 3; width: 100%; justify-content: center; }
+  .header-right { margin-left: auto; }
+  .search { width: 135px; }
+  .hero { min-height: 560px; padding-top: 50px; }
+  .hero-description { font-size: 13px; }
+  .subjects-section { border-radius: 35px 35px 0 0; padding: 55px 5%; }
+  .subject-grid { gap: 12px; }
+  .subject-card { min-height: 195px; padding: 18px; }
+  .subject-card h3 { font-size: 20px; }
+  .card-icon { font-size: 32px; margin: 20px 0 12px; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .about { padding: 70px 7%; }
+  .about h2 { font-size: 34px; }
+  footer { flex-direction: column; text-align: center; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">VISUAL<span>MIND</span></div>
-  <div class="header-note">LEARN DIFFERENT. SEE EVERYTHING.</div>
+  <div class="logo">Visual<span>Mind.</span></div>
+
+  <nav>
+    <a href="#" onclick="goHome();return false" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+    <a href="#subjects" onclick="goSubjects()" data-tr="Dersler" data-en="Subjects">Dersler</a>
+    <a href="#about" onclick="goAbout()" data-tr="Biz kimiz?" data-en="About us">Biz kimiz?</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Bir konu ara..." data-placeholder-tr="Bir konu ara..." data-placeholder-en="Search a topic..." oninput="searchContent(this.value)">
+    </div>
+    <button class="language" onclick="toggleLanguage()" id="languageButton">TR / EN</button>
+  </div>
 </header>
 
-<main id="home">
-  <div class="stage">
-    <div class="subjects">
-      <div class="subject math" onclick="openSubject('Matematik')">
-        <div class="symbol">∑</div>
-        <h2>MATEMATİK</h2>
-        <p>Formüllerin ötesini keşfet.</p>
-      </div>
-      <div class="subject physics" onclick="openSubject('Fizik')">
-        <div class="symbol">⚛</div>
-        <h2>FİZİK</h2>
-        <p>Evrenin çalışma biçimini gör.</p>
-      </div>
-    </div>
+<main id="homePage">
 
-    <div class="cat-area">
-      <div class="cat" id="cat">
-        <div class="tail"></div>
-        <div class="ears"><div class="ear"></div><div class="ear"></div></div>
-        <div class="body-cat"></div>
-        <div class="paws"><div class="paw"></div><div class="paw"></div></div>
-        <div class="head">
-          <div class="face">
-            <div class="eyes">
-              <div class="eye"><div class="pupil"></div></div>
-              <div class="eye"><div class="pupil"></div></div>
-            </div>
-            <div class="nose"></div>
-            <div class="mouth"></div>
-          </div>
-        </div>
-      </div>
-      <div class="cat-caption">YOUR LEARNING COMPANION</div>
-    </div>
+<section class="hero">
+  <div class="hero-label" data-tr="KEŞFET · DENE · ÖĞREN" data-en="EXPLORE · EXPERIMENT · LEARN">KEŞFET · DENE · ÖĞREN</div>
 
-    <div class="subjects">
-      <div class="subject chemistry" onclick="openSubject('Kimya')">
-        <div class="symbol">⚗</div>
-        <h2>KİMYA</h2>
-        <p>Maddenin gizemini çöz.</p>
-      </div>
-      <div class="subject biology" onclick="openSubject('Biyoloji')">
-        <div class="symbol">♧</div>
-        <h2>BİYOLOJİ</h2>
-        <p>Yaşamın detaylarını keşfet.</p>
-      </div>
-    </div>
+  <h1 data-tr="Öğrenmenin başka bir <span>yolu.</span>" data-en="A different way to <span>learn.</span>">
+    Öğrenmenin başka bir <span>yolu.</span>
+  </h1>
+
+  <p class="hero-description"
+     data-tr="Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur."
+     data-en="Don't just read about knowledge. See it, explore it, experience it and create your own learning journey.">
+    Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur.
+  </p>
+
+  <div class="cat-stage">
+    <!-- HAND-DRAWN ORANGE CAT -->
+    <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffc27d"/>
+          <stop offset="55%" stop-color="#e99850"/>
+          <stop offset="100%" stop-color="#bd6637"/>
+        </linearGradient>
+        <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff0d5"/>
+          <stop offset="100%" stop-color="#eacba5"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Tail -->
+      <path d="M285 326 C355 350 355 260 325 250 C300 245 294 280 316 278"
+        fill="none" stroke="#c87942" stroke-width="31" stroke-linecap="round"/>
+      <path d="M285 326 C355 350 355 260 325 250"
+        fill="none" stroke="#f4b46d" stroke-width="23" stroke-linecap="round"/>
+
+      <!-- Body -->
+      <path d="M115 260
+        C105 200 133 173 200 175
+        C274 172 300 220 295 308
+        C292 375 263 401 200 401
+        C139 401 105 369 115 260Z"
+        fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
+
+      <!-- Belly -->
+      <path d="M155 270 C148 310 158 373 201 379
+        C244 375 257 316 246 270
+        C220 246 177 246 155 270Z"
+        fill="url(#cream)" opacity=".95"/>
+
+      <!-- Legs -->
+      <path d="M125 344 C105 370 112 403 147 403
+        L190 403 L191 378 C165 368 158 350 125 344Z"
+        fill="#e99d59" stroke="#a96137" stroke-width="3"/>
+      <path d="M209 380 L210 403 L260 403
+        C292 403 296 373 270 349
+        C249 363 237 374 209 380Z"
+        fill="#e99d59" stroke="#a96137" stroke-width="3"/>
+
+      <!-- Head -->
+      <path d="M91 165
+        C77 120 78 70 91 45
+        C111 47 139 68 151 83
+        C181 65 220 65 250 83
+        C268 65 293 47 314 45
+        C325 79 324 127 307 166
+        C329 227 292 272 201 278
+        C109 274 73 226 91 165Z"
+        fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
+
+      <!-- Ears -->
+      <path d="M100 112 L93 49 Q123 62 148 91Z" fill="#e99c57"/>
+      <path d="M288 91 Q310 62 312 49 L301 112Z" fill="#e99c57"/>
+      <path d="M108 91 L101 64 Q123 75 136 96Z" fill="#d77e68"/>
+      <path d="M297 91 L304 64 Q282 75 270 96Z" fill="#d77e68"/>
+
+      <!-- Face cheeks -->
+      <ellipse cx="144" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/>
+      <ellipse cx="257" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/>
+
+      <!-- Eyes -->
+      <ellipse cx="155" cy="157" rx="14" ry="20" fill="#49362b"/>
+      <ellipse cx="245" cy="157" rx="14" ry="20" fill="#49362b"/>
+      <g id="leftEye" class="cat-eye">
+        <ellipse cx="155" cy="157" rx="7" ry="12" fill="#182e29"/>
+        <circle cx="158" cy="150" r="4" fill="white"/>
+      </g>
+      <g id="rightEye" class="cat-eye">
+        <ellipse cx="245" cy="157" rx="7" ry="12" fill="#182e29"/>
+        <circle cx="248" cy="150" r="4" fill="white"/>
+      </g>
+
+      <!-- Nose and mouth -->
+      <path d="M193 190 Q200 184 207 190 Q201 201 193 190Z" fill="#9f5650"/>
+      <path d="M200 199 Q190 212 181 205 M200 199 Q210 212 219 205"
+        fill="none" stroke="#654536" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Whiskers -->
+      <g stroke="#8c5738" stroke-width="2" stroke-linecap="round" opacity=".8">
+        <path d="M130 197 L72 185 M132 207 L72 211 M269 197 L328 185 M268 207 L329 211"/>
+      </g>
+
+      <!-- Fur strokes on head -->
+      <g stroke="#ffd39a" stroke-width="3" stroke-linecap="round" opacity=".8">
+        <path d="M170 86 L177 101 M185 79 L190 96 M202 77 L203 94 M218 80 L215 96"/>
+        <path d="M95 135 L109 143 M91 151 L105 156 M298 135 L286 143 M304 151 L291 156"/>
+        <path d="M115 225 L126 232 M133 245 L143 249 M276 225 L265 232 M258 245 L248 249"/>
+        <path d="M125 290 L136 297 M144 311 L153 318 M266 290 L255 297 M247 311 L238 318"/>
+        <path d="M127 357 L138 365 M151 381 L161 387 M271 357 L260 365 M249 381 L239 387"/>
+      </g>
+
+      <!-- Fur detail -->
+      <g stroke="#b96e3e" stroke-width="2" stroke-linecap="round" opacity=".55">
+        <path d="M109 177 L118 182 M120 165 L129 170 M278 177 L269 182 M267 165 L258 170"/>
+        <path d="M155 111 L164 118 M174 104 L181 113 M236 104 L229 113 M255 111 L246 118"/>
+        <path d="M114 263 L125 269 M281 263 L270 269"/>
+        <path d="M139 331 L149 337 M260 331 L250 337"/>
+      </g>
+
+      <!-- Paws -->
+      <g fill="#f4c18b">
+        <ellipse cx="150" cy="395" rx="19" ry="8"/>
+        <ellipse cx="250" cy="395" rx="19" ry="8"/>
+      </g>
+    </svg>
   </div>
+</section>
+
+<section class="subjects-section" id="subjects">
+  <div class="section-heading">
+    <small data-tr="ÖĞRENME ALANLARI" data-en="LEARNING SPACES">ÖĞRENME ALANLARI</small>
+    <h2 data-tr="Merak ettiğin dünyayı keşfet." data-en="Explore the world you're curious about.">Merak ettiğin dünyayı keşfet.</h2>
+    <p data-tr="Dört farklı alan, sınırsız keşif." data-en="Four different fields, endless discoveries.">Dört farklı alan, sınırsız keşif.</p>
+  </div>
+
+  <div class="subject-grid">
+    <button class="subject-card math" onclick="openSubject('math')">
+      <span class="card-number">01 / DISCOVER</span>
+      <span class="card-icon">∑</span>
+      <h3 data-tr="Matematik" data-en="Mathematics">Matematik</h3>
+      <p data-tr="Sayıların ötesini keşfet." data-en="Explore beyond numbers.">Sayıların ötesini keşfet.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="subject-card physics" onclick="openSubject('physics')">
+      <span class="card-number">02 / EXPLORE</span>
+      <span class="card-icon">⚛</span>
+      <h3 data-tr="Fizik" data-en="Physics">Fizik</h3>
+      <p data-tr="Evrenin kurallarını keşfet." data-en="Discover the rules of the universe.">Evrenin kurallarını keşfet.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="subject-card chemistry" onclick="openSubject('chemistry')">
+      <span class="card-number">03 / EXPERIMENT</span>
+      <span class="card-icon">⚗</span>
+      <h3 data-tr="Kimya" data-en="Chemistry">Kimya</h3>
+      <p data-tr="Maddenin gizemini çöz." data-en="Uncover the mystery of matter.">Maddenin gizemini çöz.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="subject-card biology" onclick="openSubject('biology')">
+      <span class="card-number">04 / UNDERSTAND</span>
+      <span class="card-icon">❀</span>
+      <h3 data-tr="Biyoloji" data-en="Biology">Biyoloji</h3>
+      <p data-tr="Yaşamın ayrıntılarını öğren." data-en="Learn the details of life.">Yaşamın ayrıntılarını öğren.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <small data-tr="BİZ KİMİZ?" data-en="WHO ARE WE?">BİZ KİMİZ?</small>
+    <h2 data-tr="Öğrenmek daha fazlası olabilir." data-en="Learning can be so much more.">Öğrenmek daha fazlası olabilir.</h2>
+    <p data-tr="VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek."
+       data-en="VisualMind is a learning platform that brings together different fields of science through visual explanations, interactive experiences and discovery-based content. Our goal is to make complex topics understandable and explorable.">
+      VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek.
+    </p>
+  </div>
+</section>
+
 </main>
 
-<section id="topics">
-  <button class="back" onclick="goHome()">← Ana sayfaya dön</button>
-  <h1 id="topicTitle"></h1>
-  <p id="topicDescription">Keşfetmeye başla. Öğrenmenin görsel dünyasına hoş geldin.</p>
+<section id="searchResults">
+  <h2 data-tr="Arama sonuçları" data-en="Search results">Arama sonuçları</h2>
+  <div class="topic-grid" id="resultsGrid"></div>
+</section>
+
+<section id="subjectPage">
+  <button class="back-button" onclick="goHome()" data-tr="← Ana sayfaya dön" data-en="← Back to home">← Ana sayfaya dön</button>
+  <h1 class="subject-title" id="subjectTitle"></h1>
+  <p class="subject-subtitle" id="subjectSubtitle"></p>
   <div class="topic-grid" id="topicGrid"></div>
 </section>
 
+<section id="lessonPage">
+  <button class="back-button" onclick="goBackToSubject()" data-tr="← Konulara dön" data-en="← Back to topics">← Konulara dön</button>
+  <div class="lesson-box">
+    <span style="color:#d4864c;font-weight:800;font-size:12px" id="lessonSubject"></span>
+    <h2 id="lessonTitle"></h2>
+    <p id="lessonDescription"></p>
+    <p data-tr="Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!"
+       data-en="Visual explanations and interactive laboratory activities for this topic are being prepared. Your learning journey continues here on VisualMind!">
+       Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Visual<span>Mind.</span></div>
+  <p>© 2026 VisualMind · Learn visually, think differently.</p>
+</footer>
+
 <script>
+let currentLanguage = "tr";
+let currentSubject = "math";
+
 const subjects = {
-  Matematik: [
-    "Trigonometri","Limit ve Süreklilik","Türev","İntegral",
-    "Logaritma","Diziler","Olasılık","Karmaşık Sayılar",
-    "Analitik Geometri","Fonksiyonlar","Polinomlar","Vektörler"
-  ],
-  Fizik: [
-    "Vektörler ve Kuvvet","Newton'un Hareket Yasaları",
-    "İş, Güç ve Enerji","Atış Hareketleri","Momentum",
-    "Elektrik Alan","Manyetizma","Dalgalar","Optik","Modern Fizik"
-  ],
-  Kimya: [
-    "Atomun Kuantum Modeli","Gazlar","Çözeltiler",
-    "Kimyasal Tepkimelerde Enerji","Tepkime Hızı",
-    "Kimyasal Denge","Asitler ve Bazlar",
-    "Elektrokimya","Organik Kimya","Kimyasal Hesaplamalar"
-  ],
-  Biyoloji: [
-    "Hücre ve Organeller","Hücre Zarından Madde Geçişi",
-    "Enzimler","Fotosentez","Hücresel Solunum",
-    "DNA ve Genetik Şifre","Protein Sentezi",
-    "Ekosistem Ekolojisi","Evrim","Sinir Sistemi"
-  ]
+  math: {
+    tr: "Matematik", en: "Mathematics",
+    subtitleTr: "Matematiksel düşünmenin dünyasını keşfet.",
+    subtitleEn: "Explore the world of mathematical thinking.",
+    topics: [
+      ["Trigonometri","Trigonometry"],
+      ["Fonksiyonlar","Functions"],
+      ["Limit ve Süreklilik","Limits and Continuity"],
+      ["Türev","Derivatives"],
+      ["İntegral","Integrals"],
+      ["Logaritma","Logarithms"],
+      ["Diziler","Sequences"],
+      ["Olasılık","Probability"],
+      ["Analitik Geometri","Analytic Geometry"],
+      ["Karmaşık Sayılar","Complex Numbers"],
+      ["Polinomlar","Polynomials"],
+      ["Vektörler","Vectors"]
+    ]
+  },
+  physics: {
+    tr: "Fizik", en: "Physics",
+    subtitleTr: "Doğanın ve evrenin çalışma prensiplerini öğren.",
+    subtitleEn: "Discover how nature and the universe work.",
+    topics: [
+      ["Kuvvet ve Hareket","Force and Motion"],
+      ["Newton Yasaları","Newton's Laws"],
+      ["Elektrik Alan","Electric Field"],
+      ["Manyetizma","Magnetism"],
+      ["Dalgalar","Waves"],
+      ["Optik","Optics"],
+      ["Modern Fizik","Modern Physics"],
+      ["İtme ve Momentum","Impulse and Momentum"],
+      ["Enerji ve İş","Energy and Work"],
+      ["Dairesel Hareket","Circular Motion"],
+      ["Basınç","Pressure"],
+      ["Termodinamik","Thermodynamics"]
+    ]
+  },
+  chemistry: {
+    tr: "Kimya", en: "Chemistry",
+    subtitleTr: "Maddenin yapısını ve dönüşümlerini keşfet.",
+    subtitleEn: "Explore the structure and transformations of matter.",
+    topics: [
+      ["Atomun Yapısı","Atomic Structure"],
+      ["Periyodik Sistem","Periodic Table"],
+      ["Kimyasal Bağlar","Chemical Bonds"],
+      ["Kimyasal Tepkimeler","Chemical Reactions"],
+      ["Mol Kavramı","The Mole Concept"],
+      ["Asitler ve Bazlar","Acids and Bases"],
+      ["Kimyasal Denge","Chemical Equilibrium"],
+      ["Elektrokimya","Electrochemistry"],
+      ["Organik Kimya","Organic Chemistry"],
+      ["Gazlar","Gases"],
+      ["Çözeltiler","Solutions"],
+      ["Tepkime Hızı","Reaction Rates"]
+    ]
+  },
+  biology: {
+    tr: "Biyoloji", en: "Biology",
+    subtitleTr: "Canlılığın ve yaşamın sırlarını incele.",
+    subtitleEn: "Explore the secrets of life and living things.",
+    topics: [
+      ["Hücre ve Organeller","Cells and Organelles"],
+      ["DNA ve RNA","DNA and RNA"],
+      ["Protein Sentezi","Protein Synthesis"],
+      ["Fotosentez","Photosynthesis"],
+      ["Hücresel Solunum","Cellular Respiration"],
+      ["Genetik","Genetics"],
+      ["Evrim","Evolution"],
+      ["Ekosistemler","Ecosystems"],
+      ["Sinir Sistemi","Nervous System"],
+      ["Endokrin Sistem","Endocrine System"],
+      ["Bağışıklık Sistemi","Immune System"],
+      ["Mitoz ve Mayoz","Mitosis and Meiosis"]
+    ]
+  }
 };
 
-function openSubject(name) {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("topics").style.display = "block";
-  document.getElementById("topicTitle").textContent = name;
-  document.getElementById("topicGrid").innerHTML = subjects[name].map((topic,i) =>
-    `<div class="topic"><small>TOPIC 0${i+1}</small><h3>${topic}</h3></div>`
-  ).join("");
-  window.scrollTo(0,0);
-}
-function goHome() {
-  document.getElementById("topics").style.display = "none";
-  document.getElementById("home").style.display = "flex";
-  window.scrollTo(0,0);
+function translate(key) {
+  return subjects[key][currentLanguage];
 }
 
-document.addEventListener("mousemove", e => {
-  document.querySelectorAll(".pupil").forEach(pupil => {
-    const eye = pupil.parentElement.getBoundingClientRect();
-    const x = e.clientX - (eye.left + eye.width/2);
-    const y = e.clientY - (eye.top + eye.height/2);
-    const angle = Math.atan2(y,x);
-    const distance = Math.min(6,Math.hypot(x,y)/35);
-    pupil.style.transform =
-      `translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`;
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "tr" ? "en" : "tr";
+  document.documentElement.lang = currentLanguage;
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "tr" ? "TR / EN" : "EN / TR";
+
+  document.querySelectorAll("[data-tr]").forEach(el => {
+    const value = el.getAttribute("data-" + currentLanguage);
+    if (value !== null) {
+      if (el.tagName === "INPUT") {
+        el.placeholder = value;
+      } else {
+        el.innerHTML = value;
+      }
+    }
+  });
+
+  document.getElementById("searchInput").placeholder =
+    currentLanguage === "tr" ? "Bir konu ara..." : "Search a topic...";
+
+  if (document.getElementById("subjectPage").style.display === "block") {
+    openSubject(currentSubject);
+  }
+}
+
+function hideAll() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("subjectPage").style.display = "none";
+  document.getElementById("lessonPage").style.display = "none";
+  document.getElementById("searchResults").style.display = "none";
+}
+
+function goHome() {
+  hideAll();
+  document.getElementById("homePage").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goSubjects() {
+  goHome();
+  setTimeout(() => {
+    document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
+  }, 50);
+}
+
+function goAbout() {
+  goHome();
+  setTimeout(() => {
+    document.getElementById("about").scrollIntoView({behavior:"smooth"});
+  }, 50);
+}
+
+function openSubject(key) {
+  currentSubject = key;
+  hideAll();
+
+  const subject = subjects[key];
+  document.getElementById("subjectPage").style.display = "block";
+  document.getElementById("subjectTitle").textContent = subject[currentLanguage];
+  document.getElementById("subjectSubtitle").textContent =
+    currentLanguage === "tr" ? subject.subtitleTr : subject.subtitleEn;
+
+  const grid = document.getElementById("topicGrid");
+  grid.innerHTML = "";
+
+  subject.topics.forEach((topic, index) => {
+    const name = topic[currentLanguage === "tr" ? 0 : 1];
+    const card = document.createElement("button");
+    card.className = "topic-card";
+    card.innerHTML = `<span>TOPIC ${String(index+1).padStart(2,"0")}</span><h3></h3>`;
+    card.querySelector("h3").textContent = name;
+    card.onclick = () => openLesson(key,index);
+    grid.appendChild(card);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openLesson(key,index) {
+  hideAll();
+  document.getElementById("lessonPage").style.display = "block";
+  document.getElementById("lessonSubject").textContent = subjects[key][currentLanguage];
+  document.getElementById("lessonTitle").textContent =
+    subjects[key].topics[index][currentLanguage === "tr" ? 0 : 1];
+
+  document.getElementById("lessonDescription").textContent =
+    currentLanguage === "tr"
+    ? "Bu konuyu adım adım keşfetmeye hazır mısın?"
+    : "Are you ready to explore this topic step by step?";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goBackToSubject() {
+  openSubject(currentSubject);
+}
+
+function searchContent(value) {
+  const query = value.trim().toLocaleLowerCase(
+    currentLanguage === "tr" ? "tr-TR" : "en-US"
+  );
+
+  if (!query) {
+    document.getElementById("searchResults").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("subjectPage").style.display = "none";
+    document.getElementById("lessonPage").style.display = "none";
+    return;
+  }
+
+  hideAll();
+  const section = document.getElementById("searchResults");
+  section.style.display = "block";
+  const grid = document.getElementById("resultsGrid");
+  grid.innerHTML = "";
+
+  let count = 0;
+
+  Object.keys(subjects).forEach(key => {
+    subjects[key].topics.forEach((topic,index) => {
+      const topicName = topic[currentLanguage === "tr" ? 0 : 1];
+      const subjectName = subjects[key][currentLanguage];
+
+      if ((topicName + " " + subjectName).toLocaleLowerCase(
+        currentLanguage === "tr" ? "tr-TR" : "en-US"
+      ).includes(query)) {
+        const card = document.createElement("button");
+        card.className = "topic-card";
+        card.innerHTML = `<span></span><h3></h3>`;
+        card.querySelector("span").textContent = subjectName;
+        card.querySelector("h3").textContent = topicName;
+        card.onclick = () => openLesson(key,index);
+        grid.appendChild(card);
+        count++;
+      }
+    });
+  });
+
+  if (count === 0) {
+    const message = document.createElement("p");
+    message.textContent = currentLanguage === "tr"
+      ? "Aradığın konu henüz bulunamadı."
+      : "No matching topic was found.";
+    grid.appendChild(message);
+  }
+}
+
+/* Cat eyes follow the mouse */
+document.addEventListener("mousemove", function(event) {
+  const cat = document.querySelector(".cat-stage");
+  if (!cat) return;
+
+  const rect = cat.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height * .36;
+
+  const dx = event.clientX - centerX;
+  const dy = event.clientY - centerY;
+
+  const angle = Math.atan2(dy,dx);
+  const x = Math.cos(angle) * 4;
+  const y = Math.sin(angle) * 4;
+
+  document.querySelectorAll(".cat-eye").forEach(eye => {
+    eye.setAttribute("transform", `translate(${x} ${y})`);
   });
 });
 </script>
+
 </body>
 </html>
