@@ -2654,107 +2654,179 @@ const chemQuestions=[
 {q:"In a simplified Bohr model, how many electrons can the first shell hold?",a:["2","4","8","18"],c:0,e:"The first energy level can hold a maximum of 2 electrons."}
 ];
 
-let chemQuestionIndex=0;
-let chemCorrectAnswers=0;
-let chemAnswered=false;
 
-function chemRenderQuestion(){
-let chemLastIndex=-1;
+let chemQuestionIndex = 0;
+let chemCorrectAnswers = 0;
+let chemAnswered = false;
+let chemLastIndex = -1;
 
-function chemRenderQuestion(){
- const q=chemQuestions[chemQuestionIndex];
- const tq=chemIsTR()?chemQuestionsTR[chemQuestionIndex]:q;
- chemAnswered=false;
- document.getElementById("chemQuestionNumber").textContent=`${chemL("Soru","Question")} ${chemQuestionIndex+1} / ${chemQuestions.length}`;
- document.getElementById("chemScore").textContent=`${chemL("Puan","Score")}: ${chemCorrectAnswers}`;
- document.getElementById("chemQuizProgress").style.width=((chemQuestionIndex+1)/chemQuestions.length*100)+"%";
- document.getElementById("chemQuestion").textContent=tq.q;
- document.getElementById("chemFeedback").style.display="none";
- document.getElementById("chemQuizNext").disabled=true;
- document.getElementById("chemQuizNext").textContent=chemL("Sonraki Soru →","Next Question →");
- document.getElementById("chemOptions").innerHTML="";
- tq.a.forEach((answer,index)=>{
-  const button=document.createElement("button");
-  button.className="chem-option";
-  button.textContent=answer;
-  button.onclick=()=>chemSelectAnswer(index);
-  document.getElementById("chemOptions").appendChild(button);
- });
+function chemRenderQuestion() {
+    const q = chemQuestions[chemQuestionIndex];
+    const tq = chemIsTR() ? chemQuestionsTR[chemQuestionIndex] : q;
+
+    chemAnswered = false;
+
+    document.getElementById("chemQuestionNumber").textContent =
+        `${chemL("Soru", "Question")} ${chemQuestionIndex + 1} / ${chemQuestions.length}`;
+
+    document.getElementById("chemScore").textContent =
+        `${chemL("Puan", "Score")}: ${chemCorrectAnswers}`;
+
+    document.getElementById("chemQuizProgress").style.width =
+        ((chemQuestionIndex + 1) / chemQuestions.length * 100) + "%";
+
+    document.getElementById("chemQuestion").textContent = tq.q;
+    document.getElementById("chemFeedback").style.display = "none";
+    document.getElementById("chemQuizNext").disabled = true;
+
+    document.getElementById("chemQuizNext").textContent =
+        chemL("Sonraki Soru →", "Next Question →");
+
+    document.getElementById("chemOptions").innerHTML = "";
+
+    tq.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "chem-option";
+        button.textContent = answer;
+        button.onclick = () => chemSelectAnswer(index);
+
+        document.getElementById("chemOptions").appendChild(button);
+    });
 }
 
-function chemSelectAnswer(index,replay){
- if(chemAnswered)return;
- chemAnswered=true;
- chemLastIndex=index;
- const q=chemQuestions[chemQuestionIndex];
- const tq=chemIsTR()?chemQuestionsTR[chemQuestionIndex]:q;
- const buttons=document.querySelectorAll("#chemOptions .chem-option");
- buttons.forEach((button,i)=>{
-  button.disabled=true;
-  if(i===q.c)button.classList.add("correct");
-  if(i===index&&index!==q.c)button.classList.add("wrong");
- });
- const feedback=document.getElementById("chemFeedback");
- feedback.style.display="block";
- if(index===q.c){
-  if(!replay)chemCorrectAnswers++;
-  feedback.innerHTML=`<strong>${chemL("✓ Doğru!","✓ Correct!")}</strong><br>${tq.e}`;
- }else{
-  feedback.innerHTML=`<strong>${chemL("Tam olmadı!","Not quite!")}</strong><br>${chemL("Doğru cevap:","Correct answer:")} <strong>${tq.a[q.c]}</strong><br>${tq.e}`;
- }
- document.getElementById("chemScore").textContent=`${chemL("Puan","Score")}: ${chemCorrectAnswers}`;
- document.getElementById("chemQuizNext").disabled=false;
- document.getElementById("chemQuizNext").textContent=chemQuestionIndex===chemQuestions.length-1?chemL("Sonuçları Gör →","See Results →"):chemL("Sonraki Soru →","Next Question →");
+function chemSelectAnswer(index, replay) {
+    if (chemAnswered) return;
+
+    chemAnswered = true;
+    chemLastIndex = index;
+
+    const q = chemQuestions[chemQuestionIndex];
+    const tq = chemIsTR() ? chemQuestionsTR[chemQuestionIndex] : q;
+
+    const buttons = document.querySelectorAll("#chemOptions .chem-option");
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === q.c) button.classList.add("correct");
+        if (i === index && index !== q.c) button.classList.add("wrong");
+    });
+
+    const feedback = document.getElementById("chemFeedback");
+    feedback.style.display = "block";
+
+    if (index === q.c) {
+        if (!replay) chemCorrectAnswers++;
+
+        feedback.innerHTML =
+            `<strong>${chemL("✓ Doğru!", "✓ Correct!")}</strong><br>${tq.e}`;
+    } else {
+        feedback.innerHTML =
+            `<strong>${chemL("Tam olmadı!", "Not quite!")}</strong><br>` +
+            `${chemL("Doğru cevap:", "Correct answer:")} ` +
+            `<strong>${tq.a[q.c]}</strong><br>${tq.e}`;
+    }
+
+    document.getElementById("chemScore").textContent =
+        `${chemL("Puan", "Score")}: ${chemCorrectAnswers}`;
+
+    document.getElementById("chemQuizNext").disabled = false;
+
+    document.getElementById("chemQuizNext").textContent =
+        chemQuestionIndex === chemQuestions.length - 1
+            ? chemL("Sonuçları Gör →", "See Results →")
+            : chemL("Sonraki Soru →", "Next Question →");
 }
 
-function chemShowFinal(){
- document.getElementById("chemQuizArea").style.display="none";
- document.getElementById("chemQuizResult").style.display="block";
- document.getElementById("chemFinalScore").textContent=chemCorrectAnswers+"/10";
- const c=chemCorrectAnswers;
- document.getElementById("chemFinalMessage").textContent=
-  c>=9?chemL("Harika iş! Atomun yapısını çok iyi anlamışsın.","Excellent work! You have a strong understanding of atomic structure."):
-  c>=7?chemL("Güzel iş! Atomun yapısına alışmaya başladın.","Great job! You are getting familiar with the structure of atoms."):
-  c>=5?chemL("İyi bir çaba! Açıklamaları gözden geçirip tekrar dene.","Good effort! Review the explanations and try again."):
-  chemL("Keşfetmeye devam et! Dersi tekrar incele ve testi yeniden dene.","Keep exploring! Review the lesson and give the quiz another try.");
+function chemShowFinal() {
+    document.getElementById("chemQuizArea").style.display = "none";
+    document.getElementById("chemQuizResult").style.display = "block";
+
+    document.getElementById("chemFinalScore").textContent =
+        chemCorrectAnswers + "/10";
+
+    const c = chemCorrectAnswers;
+
+    document.getElementById("chemFinalMessage").textContent =
+        c >= 9
+            ? chemL(
+                "Harika iş! Atomun yapısını çok iyi anlamışsın.",
+                "Excellent work! You have a strong understanding of atomic structure."
+            )
+            : c >= 7
+            ? chemL(
+                "Güzel iş! Atomun yapısına alışmaya başladın.",
+                "Great job! You are getting familiar with the structure of atoms."
+            )
+            : c >= 5
+            ? chemL(
+                "İyi bir çaba! Açıklamaları gözden geçirip tekrar dene.",
+                "Good effort! Review the explanations and try again."
+            )
+            : chemL(
+                "Keşfetmeye devam et! Dersi tekrar incele ve testi yeniden dene.",
+                "Keep exploring! Review the lesson and give the quiz another try."
+            );
 }
 
-function document.getElementById("chemNext").textContent=chemCurrentScene===chemScenes.length-1?chemL("Bitir ✓","Finish ✓"):chemL("Sonraki →","Next →");
- if(!chemAnswered)return;
- chemQuestionIndex++;
- if(chemQuestionIndex>=chemQuestions.length){chemShowFinal();return;}
- chemRenderQuestion();
+function chemNextQuestion() {
+    if (!chemAnswered) return;
+
+    chemQuestionIndex++;
+
+    if (chemQuestionIndex >= chemQuestions.length) {
+        chemShowFinal();
+        return;
+    }
+
+    chemRenderQuestion();
 }
 
-function chemRestartQuiz(){
- chemQuestionIndex=0;
- chemCorrectAnswers=0;
- chemAnswered=false;
- document.getElementById("chemQuizArea").style.display="block";
- document.getElementById("chemQuizResult").style.display="none";
- chemRenderQuestion();
+function chemRestartQuiz() {
+    chemQuestionIndex = 0;
+    chemCorrectAnswers = 0;
+    chemAnswered = false;
+    chemLastIndex = -1;
+
+    document.getElementById("chemQuizArea").style.display = "block";
+    document.getElementById("chemQuizResult").style.display = "none";
+
+    chemRenderQuestion();
 }
 
-function chemRefresh(){
- chemRenderScene();
- chemBuildAtom();
- if(document.getElementById("chemQuizResult").style.display==="block"){chemShowFinal();return;}
- const wasAnswered=chemAnswered,idx=chemLastIndex;
- chemRenderQuestion();
- if(wasAnswered)chemSelectAnswer(idx,true);
-}
-function chemSetStage(stage){
- [1,2,3].forEach(number=>{
-  document.getElementById("chemStage"+number).style.display=number===stage?"block":"none";
-  document.querySelector(`#chemistryModule .chem-stage-button[data-stage="${number}"]`).classList.toggle("active",number===stage);
- });
- if(stage===2)chemBuildAtom();
- if(stage===3)chemRestartQuiz();
+function chemRefresh() {
+    chemRenderScene();
+    chemBuildAtom();
+
+    if (document.getElementById("chemQuizResult").style.display === "block") {
+        chemShowFinal();
+        return;
+    }
+
+    const wasAnswered = chemAnswered;
+    const idx = chemLastIndex;
+
+    chemRenderQuestion();
+
+    if (wasAnswered) {
+        chemSelectAnswer(idx, true);
+    }
 }
 
-chemRenderScene();
-chemBuildAtom();
-chemRenderQuestion();
+function chemSetStage(stage) {
+    [1, 2, 3].forEach(number => {
+        document.getElementById("chemStage" + number).style.display =
+            number === stage ? "block" : "none";
+
+        document.querySelector(
+            `#chemistryModule .chem-stage-button[data-stage="${number}"]`
+        ).classList.toggle("active", number === stage);
+    });
+
+    if (stage === 2) chemBuildAtom();
+    if (stage === 3) chemRestartQuiz();
+}
+
 </script>
 </body>
 </html>
