@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,2468 +6,373 @@
 <title>VisualMind | Learn Differently</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg: #b9e5dc;
-  --bg-light: #e9f5ef;
-  --dark: #194e4a;
-  --text: #285e57;
-  --muted: #64877f;
-  --orange: #e99b52;
-  --white: #fffdf7;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-button, input { font: inherit; }
-button { cursor: pointer; }
-
-/* NAVBAR */
-
-header {
-  width: 100%;
-  padding: 22px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(185,229,220,.92);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(25,78,74,.08);
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  white-space: nowrap;
-}
-
-.logo span { color: #df8b49; }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--dark);
-  font-size: 14px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-nav a:hover { color: #d47b3b; }
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.search {
-  width: 210px;
-  height: 42px;
-  border: 1px solid rgba(25,78,74,.18);
-  border-radius: 30px;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  gap: 8px;
-  background: rgba(255,255,255,.48);
-}
-
-.search input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--dark);
-  font-size: 12px;
-}
-
-.search input::placeholder { color: #66877e; }
-
-.language {
-  background: var(--dark);
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 11px 15px;
-  font-weight: 700;
-  font-size: 12px;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 650px;
-  padding: 65px 6% 45px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  width: 540px;
-  height: 540px;
-  position: absolute;
-  top: 120px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: rgba(238,248,238,.43);
-}
-
-.hero-label {
-  position: relative;
-  z-index: 2;
-  color: #528078;
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  position: relative;
-  z-index: 2;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.1;
-  max-width: 850px;
-  letter-spacing: -2px;
-}
-
-.hero h1 span { color: #d78345; }
-
-.hero-description {
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
-  color: #557a72;
-  font-size: 16px;
-  max-width: 520px;
-  line-height: 1.8;
-}
-
-/* CAT */
-
-.cat-stage {
-  position: relative;
-  z-index: 3;
-  width: min(390px, 85vw);
-  margin-top: 5px;
-  animation: catFloat 4s ease-in-out infinite;
-}
-
-.cat-stage svg {
-  width: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 15px 12px rgba(83,100,70,.13));
-}
-
-@keyframes catFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-.cat-eye {
-  transition: transform .08s linear;
-}
-
-/* SUBJECT CARDS */
-
-.subjects-section {
-  padding: 70px 6% 100px;
-  background: var(--bg-light);
-  border-radius: 65px 65px 0 0;
-  position: relative;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-heading small {
-  color: #d4864c;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 4vw, 48px);
-  margin-top: 10px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.subject-grid {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.subject-card {
-  min-height: 230px;
-  padding: 25px 22px;
-  border: none;
-  text-align: left;
-  position: relative;
-  overflow: hidden;
-  transition: .3s ease;
-  color: #344e45;
-}
-
-.subject-card:hover {
-  transform: translateY(-10px) rotate(-1deg);
-  box-shadow: 0 20px 35px rgba(47,83,67,.13);
-}
-
-.subject-card.math {
-  background: #f1d39e;
-  border-radius: 40px 12px 40px 12px;
-}
-
-.subject-card.physics {
-  background: #b9d5eb;
-  border-radius: 12px 42px 12px 42px;
-}
-
-.subject-card.chemistry {
-  background: #edc5c8;
-  border-radius: 42px 12px 42px 12px;
-}
-
-.subject-card.biology {
-  background: #c8dba9;
-  border-radius: 12px 42px 12px 42px;
-}
-
-.card-number {
-  font-size: 11px;
-  opacity: .65;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.card-icon {
-  font-size: 39px;
-  margin: 24px 0 15px;
-  display: block;
-}
-
-.subject-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-}
-
-.subject-card p {
-  margin-top: 8px;
-  font-size: 12px;
-  opacity: .75;
-}
-
-.card-arrow {
-  position: absolute;
-  bottom: 22px;
-  right: 22px;
-  font-size: 22px;
-  transition: .2s;
-}
-
-.subject-card:hover .card-arrow { transform: translate(4px,-4px); }
-
-/* ABOUT */
-
-.about {
-  padding: 100px 8%;
-  background: #dcefe5;
-  text-align: center;
-}
-
-.about .about-inner {
-  max-width: 750px;
-  margin: auto;
-}
-
-.about small {
-  color: #d4864c;
-  letter-spacing: 3px;
-  font-weight: 800;
-}
-
-.about h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 43px;
-  margin: 18px 0;
-}
-
-.about p {
-  line-height: 1.9;
-  color: #628078;
-  font-size: 15px;
-}
-
-/* SUBJECT PAGE */
-
-#subjectPage {
-  display: none;
-  min-height: 75vh;
-  padding: 65px 7% 100px;
-  background: var(--bg-light);
-}
-
-.back-button {
-  border: none;
-  background: #d6ebe0;
-  color: var(--dark);
-  padding: 12px 20px;
-  border-radius: 30px;
-  font-weight: 700;
-  margin-bottom: 35px;
-}
-
-.subject-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 5vw, 58px);
-  margin-bottom: 12px;
-}
-
-.subject-subtitle {
-  color: var(--muted);
-  margin-bottom: 35px;
-}
-
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 17px;
-  max-width: 1100px;
-}
-
-.topic-card {
-  border: 1px solid rgba(25,78,74,.1);
-  background: white;
-  border-radius: 20px;
-  padding: 24px;
-  text-align: left;
-  color: var(--dark);
-  transition: .2s;
-  min-height: 120px;
-}
-
-.topic-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(25,78,74,.08);
-}
-
-.topic-card span {
-  font-size: 11px;
-  color: #d4864c;
-  font-weight: 800;
-}
-
-.topic-card h3 {
-  font-size: 17px;
-  margin-top: 12px;
-}
-
-/* LESSON */
-
-#lessonPage {
-  display: none;
-  min-height: 75vh;
-  padding: 65px 8%;
-  background: var(--bg-light);
-}
-
-.lesson-box {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  border-radius: 28px;
-  padding: 40px;
-}
-
-.lesson-box h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  margin: 15px 0;
-}
-
-.lesson-box p {
-  color: #668078;
-  line-height: 1.9;
-  margin: 15px 0;
-}
-
-/* SEARCH RESULTS */
-
-#searchResults {
-  display: none;
-  background: var(--bg-light);
-  padding: 35px 7% 60px;
-}
-
-#searchResults h2 {
-  font-family: 'Playfair Display', serif;
-  margin-bottom: 20px;
-}
-
-/* FOOTER */
-
-footer {
-  background: #194e4a;
-  color: #eaf5ed;
-  padding: 35px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-footer .logo { font-size: 24px; }
-footer p { font-size: 12px; opacity: .7; }
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-  .subject-grid { grid-template-columns: repeat(2,1fr); }
-  .topic-grid { grid-template-columns: repeat(2,1fr); }
-  nav { gap: 14px; }
-  .search { width: 160px; }
-}
-
-@media(max-width: 620px) {
-  header {
-    padding: 16px 5%;
-    flex-wrap: wrap;
-  }
-  .logo { font-size: 24px; }
-  nav { order: 3; width: 100%; justify-content: center; }
-  .header-right { margin-left: auto; }
-  .search { width: 135px; }
-  .hero { min-height: 560px; padding-top: 50px; }
-  .hero-description { font-size: 13px; }
-  .subjects-section { border-radius: 35px 35px 0 0; padding: 55px 5%; }
-  .subject-grid { gap: 12px; }
-  .subject-card { min-height: 195px; padding: 18px; }
-  .subject-card h3 { font-size: 20px; }
-  .card-icon { font-size: 32px; margin: 20px 0 12px; }
-  .topic-grid { grid-template-columns: 1fr; }
-  .about { padding: 70px 7%; }
-  .about h2 { font-size: 34px; }
-  footer { flex-direction: column; text-align: center; }
-}
-/* ===== VISUALMIND TRIGONOMETRİ ===== */
-
-#trigModule {
-  width: 100%;
-  margin-top: 32px;
-  animation: trigAppear .6s ease;
-}
-
-@keyframes trigAppear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.trig-intro {
-  padding: 34px;
-  margin-bottom: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #e4f3ed, #f5eee3);
-}
-
-.trig-label,
-.trig-step {
-  display: inline-block;
-  color: #56877a;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.trig-intro h2 {
-  margin: 14px 0;
-  color: #214d45;
-  font-size: clamp(25px, 4vw, 36px);
-}
-
-.trig-intro p {
-  color: #61766e;
-  line-height: 1.8;
-}
-
-.trig-card {
-  padding: 28px;
-  margin-bottom: 22px;
-  border: 1px solid #e5eee9;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(40, 80, 65, .06);
-}
-
-.trig-card h3 {
-  margin: 12px 0;
-  color: #28564c;
-  font-size: 22px;
-}
-
-.trig-card p {
-  color: #687b73;
-  line-height: 1.8;
-}
-
-.trig-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 20px auto;
-  padding: 12px;
-  max-width: 360px;
-  border-radius: 20px;
-  background: #f3f8f5;
-}
-
-.trig-visual svg {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-}
-
-#trigRadius,
-#trigPoint {
-  transition: all .15s ease;
-}
-
-#trigAngle {
-  display: block;
-  width: 100%;
-  margin: 16px 0;
-  accent-color: #df8b49;
-  cursor: pointer;
-}
-
-.trig-values {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.trig-values div {
-  padding: 16px 8px;
-  text-align: center;
-  border-radius: 14px;
-  background: #edf5f0;
-}
-
-.trig-values small {
-  display: block;
-  margin-bottom: 7px;
-  color: #71877c;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.trig-values strong {
-  color: #28564c;
-  font-size: 20px;
-}
-
-.trig-hint {
-  padding: 12px 15px;
-  border-left: 3px solid #dfaa73;
-  border-radius: 8px;
-  background: #faf5ed;
-}
-
-.trig-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.trig-options button,
-#trigNextButton {
-  padding: 14px 18px;
-  border: 1px solid #dce9e1;
-  border-radius: 12px;
-  background: #f2f7f3;
-  color: #315b50;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.trig-options button:hover,
-#trigNextButton:hover {
-  background: #dceee4;
-  transform: translateY(-2px);
-}
-
-.trig-options button:disabled {
-  cursor: default;
-  opacity: .8;
-}
-
-.trig-options button.correct {
-  border-color: #65a989;
-  background: #e1f3e8;
-}
-
-.trig-options button.wrong {
-  border-color: #d99b86;
-  background: #fae9e3;
-}
-
-#trigActivityFeedback,
-#trigQuizFeedback {
-  min-height: 24px;
-  margin-top: 15px;
-  font-weight: 700;
-}
-
-#trigNextButton {
-  margin-top: 12px;
-  background: #285c50;
-  color: white;
-}
-
-@media (max-width: 600px) {
-  .trig-intro,
-  .trig-card {
-    padding: 20px;
-  }
-
-  .trig-options {
-    grid-template-columns: 1fr;
-  }
-
-  .trig-values {
-    gap: 7px;
-  }
-
-  .trig-values strong {
-    font-size: 16px;
-  }
-}
-
-/* =====================================
-   VISUALMIND - TRIGONOMETRİ LABORATUVARI
-===================================== */
-
-#trigModule {
-  width: 100%;
-  margin: 30px auto;
-  animation: trigFadeIn .7s ease;
-}
-
-@keyframes trigFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* AŞAMA GÖSTERGESİ */
-
-.trig-progress {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.trig-progress-item {
-  padding: 14px 8px;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #81958b;
-  background: #edf3ef;
-  transition: .3s ease;
-}
-
-.trig-progress-item.active {
-  background: #28594e;
-  color: white;
-}
-
-.trig-progress-item.completed {
-  background: #dcefe3;
-  color: #28594e;
-}
-
-/* AŞAMALAR */
-
-.trig-stage {
-  display: none;
-  animation: trigStageIn .5s ease;
-}
-
-.trig-stage.active {
-  display: block;
-}
-
-@keyframes trigStageIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* GİRİŞ ALANI */
-
-.trig-intro {
-  padding: 36px;
-  margin-bottom: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #e3f2e9, #f8eee2);
-}
-
-.trig-label,
-.trig-step {
-  display: inline-block;
-  color: #56877a;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.trig-intro h2 {
-  margin: 14px 0;
-  color: #214d45;
-  font-size: clamp(25px, 4vw, 36px);
-}
-
-.trig-intro p {
-  color: #61766e;
-  line-height: 1.8;
-}
-
-/* KARTLAR */
-
-.trig-card {
-  padding: 30px;
-  margin-bottom: 22px;
-  border: 1px solid #e5eee9;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(40, 80, 65, .06);
-}
-
-.trig-card h2,
-.trig-card h3 {
-  color: #28564c;
-}
-
-.trig-card h2 {
-  font-size: 27px;
-  margin: 14px 0;
-}
-
-.trig-card h3 {
-  margin: 12px 0;
-  font-size: 21px;
-}
-
-.trig-card p {
-  color: #687b73;
-  line-height: 1.8;
-}
-
-/* ANİMASYON SAHNESİ */
-
-.trig-animation-scene {
-  overflow: hidden;
-  margin: 24px 0;
-  border-radius: 20px;
-  background: #f2f7f3;
-}
-
-.trig-scene-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 17px 20px;
-  color: #477467;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-#trigLessonAnimation {
-  display: block;
-  width: 100%;
-  max-height: 390px;
-}
-
-#trigAnimatedRay {
-  transform-origin: 250px 170px;
-}
-
-.trig-animation-caption {
-  min-height: 65px;
-  padding: 16px 20px;
-  color: #315b50;
-  line-height: 1.7;
-  background: #e8f1eb;
-}
-
-.trig-scene-controls {
-  padding: 14px 20px;
-}
-
-#trigReplayButton {
-  padding: 10px 16px;
-  border: 1px solid #d5e5da;
-  border-radius: 10px;
-  background: white;
-  color: #315b50;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.trig-explanation {
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 15px;
-  background: #faf6ee;
-}
-
-.trig-explanation p {
-  margin: 8px 0;
-}
-
-/* BUTONLAR */
-
-.trig-main-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  padding: 16px 20px;
-  margin-top: 24px;
-  border: none;
-  border-radius: 13px;
-  background: #28594e;
-  color: white;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-.trig-main-button:hover {
-  background: #397567;
-  transform: translateY(-2px);
-}
-
-/* AÇI GİRİŞİ */
-
-.trig-angle-input {
-  padding: 22px;
-  margin: 22px 0;
-  border-radius: 17px;
-  background: #f2f7f3;
-}
-
-.trig-angle-input label {
-  display: block;
-  margin-bottom: 12px;
-  color: #315b50;
-  font-weight: 800;
-}
-
-.trig-input-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#trigDegreeInput {
-  width: 100%;
-  padding: 13px 16px;
-  border: 1px solid #d4e4d9;
-  border-radius: 11px;
-  background: white;
-  color: #28594e;
-  font-size: 20px;
-  font-weight: 800;
-  outline-color: #76a994;
-}
-
-.trig-input-row span {
-  color: #28594e;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-#trigAngle {
-  width: 100%;
-  margin: 20px 0;
-  accent-color: #df8b49;
-  cursor: pointer;
-}
-
-.trig-angle-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.trig-angle-shortcuts button {
-  padding: 9px 13px;
-  border: 1px solid #d7e7dc;
-  border-radius: 9px;
-  background: white;
-  color: #315b50;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* BİRİM ÇEMBER */
-
-.trig-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 390px;
-  margin: 25px auto;
-  padding: 15px;
-  border-radius: 20px;
-  background: #f2f7f3;
-}
-
-.trig-visual svg {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-}
-
-#trigRadius,
-#trigPoint,
-#trigSinLine,
-#trigCosLine {
-  transition: all .15s ease;
-}
-
-/* DEĞERLER */
-
-.trig-values {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.trig-values div {
-  padding: 18px 8px;
-  text-align: center;
-  border-radius: 14px;
-  background: #edf5f0;
-}
-
-.trig-values small {
-  display: block;
-  margin-bottom: 8px;
-  color: #71877c;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.trig-values strong {
-  color: #28564c;
-  font-size: 20px;
-}
-
-.trig-hint {
-  padding: 16px;
-  margin-top: 20px;
-  border-left: 3px solid #dfaa73;
-  border-radius: 8px;
-  background: #faf5ed;
-}
-
-/* TEST ALANI */
-
-.trig-quiz-progress {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 22px 0 12px;
-  color: #668176;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.trig-quiz-progress-bar {
-  height: 8px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #e8f0ea;
-}
-
-#trigQuizProgressFill {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: #6eaa8b;
-  transition: width .3s ease;
-}
-
-.trig-quiz-option {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: 1px solid #dce9e1;
-  border-radius: 12px;
-  background: #f5f8f5;
-  color: #315b50;
-  text-align: left;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.trig-quiz-option:hover {
-  border-color: #8db9a0;
-  background: #eaf3ec;
-}
-
-.trig-quiz-option.selected {
-  border: 2px solid #568b72;
-  background: #e1f0e5;
-}
-
-/* SONUÇ RAPORU */
-
-.trig-result-summary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin: 22px 0;
-}
-
-.trig-result-summary div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px;
-  border-radius: 16px;
-  background: #edf5f0;
-}
-
-.trig-result-summary strong {
-  color: #28594e;
-  font-size: 34px;
-}
-
-.trig-result-summary span {
-  color: #71877c;
-  font-weight: 700;
-}
-
-.trig-result-message {
-  padding: 18px;
-  margin: 18px 0;
-  border-radius: 14px;
-  background: #f8f3e9;
-  color: #6d634c;
-  line-height: 1.8;
-}
-
-.trig-wrong-item {
-  padding: 18px;
-  margin: 13px 0;
-  border: 1px solid #f0dfd7;
-  border-radius: 14px;
-  background: #fff8f4;
-}
-
-.trig-wrong-item h4 {
-  margin: 0 0 10px;
-  color: #a45f4d;
-}
-
-.trig-wrong-item p {
-  margin: 7px 0;
-}
-
-#trigReviewSuggestion {
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 16px;
-  background: #f5f1e7;
-}
-
-/* MOBİL UYUMLULUK */
-
-@media (max-width: 600px) {
-  .trig-card,
-  .trig-intro {
-    padding: 20px;
-  }
-
-  .trig-progress {
-    gap: 5px;
-  }
-
-  .trig-progress-item {
-    padding: 11px 4px;
-    font-size: 9px;
-  }
-
-  .trig-values {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .trig-values strong {
-    font-size: 17px;
-  }
-
-  .trig-angle-shortcuts button {
-    flex: 1 1 25%;
-  }
-
-  .trig-quiz-progress {
-    font-size: 10px;
-  }
-}
-
+:root{--bg:#b9e5dc;--bg-light:#e9f5ef;--dark:#194e4a;--text:#285e57;--muted:#64877f;--orange:#e99b52;--white:#fffdf7}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+header{width:100%;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;gap:25px;position:sticky;top:0;z-index:20;background:rgba(185,229,220,.92);backdrop-filter:blur(15px);border-bottom:1px solid rgba(25,78,74,.08)}
+.logo{font-family:'Playfair Display',serif;font-size:29px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap}.logo span{color:#df8b49}
+nav{display:flex;align-items:center;gap:30px}nav a{text-decoration:none;color:var(--dark);font-size:14px;font-weight:700;transition:.2s}nav a:hover{color:#d47b3b}
+.header-right{display:flex;align-items:center;gap:12px}.search{width:210px;height:42px;border:1px solid rgba(25,78,74,.18);border-radius:30px;display:flex;align-items:center;padding:0 14px;gap:8px;background:rgba(255,255,255,.48)}
+.search input{width:100%;border:0;outline:0;background:transparent;color:var(--dark);font-size:12px}.search input::placeholder{color:#66877e}
+.language{background:var(--dark);color:white;border:0;border-radius:30px;padding:11px 15px;font-weight:700;font-size:12px}
+.hero{min-height:650px;padding:65px 6% 45px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.hero:before{content:"";width:540px;height:540px;position:absolute;top:120px;left:50%;transform:translateX(-50%);border-radius:50%;background:rgba(238,248,238,.43)}
+.hero-label{position:relative;z-index:2;color:#528078;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:4px;margin-bottom:18px}
+.hero h1{position:relative;z-index:2;font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,76px);line-height:1.1;max-width:850px;letter-spacing:-2px}.hero h1 span{color:#d78345}
+.hero-description{position:relative;z-index:2;margin-top:18px;color:#557a72;font-size:16px;max-width:520px;line-height:1.8}
+.cat-stage{position:relative;z-index:3;width:min(390px,85vw);margin-top:5px;animation:catFloat 4s ease-in-out infinite}
+.cat-stage svg{width:100%;overflow:visible;filter:drop-shadow(0 15px 12px rgba(83,100,70,.13))}@keyframes catFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.cat-eye{transition:transform .08s linear}
+.subjects-section{padding:70px 6% 100px;background:var(--bg-light);border-radius:65px 65px 0 0;position:relative}
+.section-heading{text-align:center;margin-bottom:45px}.section-heading small{color:#d4864c;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:11px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);margin-top:10px}.section-heading p{color:var(--muted);margin-top:10px;font-size:14px}
+.subject-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.subject-card{min-height:230px;padding:25px 22px;border:0;text-align:left;position:relative;overflow:hidden;transition:.3s ease;color:#344e45}
+.subject-card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 20px 35px rgba(47,83,67,.13)}
+.subject-card.math{background:#f1d39e;border-radius:40px 12px 40px 12px}.subject-card.physics{background:#b9d5eb;border-radius:12px 42px 12px 42px}
+.subject-card.chemistry{background:#edc5c8;border-radius:42px 12px 42px 12px}.subject-card.biology{background:#c8dba9;border-radius:12px 42px 12px 42px}
+.card-number{font-size:11px;opacity:.65;font-weight:800;letter-spacing:2px}.card-icon{font-size:39px;margin:24px 0 15px;display:block}
+.subject-card h3{font-family:'Playfair Display',serif;font-size:24px}.subject-card p{margin-top:8px;font-size:12px;opacity:.75}
+.card-arrow{position:absolute;bottom:22px;right:22px;font-size:22px;transition:.2s}.subject-card:hover .card-arrow{transform:translate(4px,-4px)}
+.about{padding:100px 8%;background:#dcefe5;text-align:center}.about-inner{max-width:750px;margin:auto}.about small{color:#d4864c;letter-spacing:3px;font-weight:800}
+.about h2{font-family:'Playfair Display',serif;font-size:43px;margin:18px 0}.about p{line-height:1.9;color:#628078;font-size:15px}
+#subjectPage,#lessonPage{display:none;min-height:75vh;padding:65px 7% 100px;background:var(--bg-light)}
+.back-button{border:0;background:#d6ebe0;color:var(--dark);padding:12px 20px;border-radius:30px;font-weight:700;margin-bottom:35px}
+.subject-title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,58px);margin-bottom:12px}.subject-subtitle{color:var(--muted);margin-bottom:35px}
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;max-width:1100px}
+.topic-card{border:1px solid rgba(25,78,74,.1);background:white;border-radius:20px;padding:24px;text-align:left;color:var(--dark);transition:.2s;min-height:120px}
+.topic-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(25,78,74,.08)}.topic-card span{font-size:11px;color:#d4864c;font-weight:800}.topic-card h3{font-size:17px;margin-top:12px}
+.lesson-box{max-width:850px;margin:auto;background:white;border-radius:28px;padding:40px}.lesson-box h2{font-family:'Playfair Display',serif;font-size:34px;margin:15px 0}
+.lesson-box>p{color:#668078;line-height:1.9;margin:15px 0}
+#searchResults{display:none;background:var(--bg-light);padding:35px 7% 60px}#searchResults h2{font-family:'Playfair Display',serif;margin-bottom:20px}
+footer{background:#194e4a;color:#eaf5ed;padding:35px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer .logo{font-size:24px}footer p{font-size:12px;opacity:.7}
+#trigModule{width:100%;margin:30px auto;animation:trigFadeIn .7s ease}@keyframes trigFadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.trig-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.trig-progress-item{padding:14px 8px;border-radius:12px;text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;color:#81958b;background:#edf3ef;transition:.3s}
+.trig-progress-item.active{background:#28594e;color:white}.trig-progress-item.completed{background:#dcefe3;color:#28594e}
+.trig-stage{display:none;animation:trigStageIn .5s ease}.trig-stage.active{display:block}
+@keyframes trigStageIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.trig-intro{padding:36px;margin-bottom:24px;border-radius:24px;background:linear-gradient(135deg,#e3f2e9,#f8eee2)}
+.trig-label,.trig-step{display:inline-block;color:#56877a;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.trig-intro h2{margin:14px 0;color:#214d45;font-size:clamp(25px,4vw,36px)}.trig-intro p{color:#61766e;line-height:1.8}
+.trig-card{padding:30px;margin-bottom:22px;border:1px solid #e5eee9;border-radius:22px;background:#fff;box-shadow:0 8px 28px rgba(40,80,65,.06)}
+.trig-card h2,.trig-card h3{color:#28564c}.trig-card h2{font-size:27px;margin:14px 0}.trig-card h3{margin:12px 0;font-size:21px}.trig-card p{color:#687b73;line-height:1.8}
+.trig-animation-scene{overflow:hidden;margin:24px 0;border-radius:20px;background:#f2f7f3}
+.trig-scene-heading{display:flex;justify-content:space-between;gap:10px;padding:17px 20px;color:#477467;font-size:11px;font-weight:800;letter-spacing:1px}
+#trigLessonAnimation{display:block;width:100%;max-height:390px}#trigAnimatedRay{transform-origin:250px 170px;transition:transform .55s ease}
+.trig-animation-caption{min-height:65px;padding:16px 20px;color:#315b50;line-height:1.7;background:#e8f1eb}
+.trig-scene-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px 20px}
+.trig-scene-controls button{padding:11px 16px;border:1px solid #d5e5da;border-radius:10px;background:white;color:#315b50;font-weight:700;cursor:pointer;transition:.2s}
+.trig-scene-controls button:hover{background:#dceee4;transform:translateY(-2px)}.trig-scene-controls button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.trig-keyboard-hint{padding:0 20px 17px;color:#81958b;font-size:11px;text-align:center}
+.trig-explanation{padding:20px;margin:20px 0;border-radius:15px;background:#faf6ee}.trig-explanation p{margin:8px 0}
+.trig-main-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 20px;margin-top:24px;border:0;border-radius:13px;background:#28594e;color:white;font-size:15px;font-weight:800;cursor:pointer;transition:.25s}
+.trig-main-button:hover{background:#397567;transform:translateY(-2px)}
+.trig-angle-input{padding:22px;margin:22px 0;border-radius:17px;background:#f2f7f3}.trig-angle-input label{display:block;margin-bottom:12px;color:#315b50;font-weight:800}
+.trig-input-row{display:flex;align-items:center;gap:10px}#trigDegreeInput{width:100%;padding:13px 16px;border:1px solid #d4e4d9;border-radius:11px;background:white;color:#28594e;font-size:20px;font-weight:800;outline-color:#76a994}
+.trig-input-row span{color:#28594e;font-size:22px;font-weight:800}#trigAngle{width:100%;margin:20px 0;accent-color:#df8b49;cursor:pointer}
+.trig-angle-shortcuts{display:flex;flex-wrap:wrap;gap:8px}.trig-angle-shortcuts button{padding:9px 13px;border:1px solid #d7e7dc;border-radius:9px;background:white;color:#315b50;font-weight:700;cursor:pointer}
+.trig-visual{display:flex;justify-content:center;align-items:center;max-width:390px;margin:25px auto;padding:15px;border-radius:20px;background:#f2f7f3}
+.trig-visual svg{display:block;width:100%;max-width:320px}#trigRadius,#trigPoint,#trigSinLine,#trigCosLine{transition:all .15s ease}
+.trig-values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.trig-values div{padding:18px 8px;text-align:center;border-radius:14px;background:#edf5f0}
+.trig-values small{display:block;margin-bottom:8px;color:#71877c;font-size:10px;font-weight:800;letter-spacing:1px}.trig-values strong{color:#28564c;font-size:20px}
+.trig-hint{padding:16px;margin-top:20px;border-left:3px solid #dfaa73;border-radius:8px;background:#faf5ed}
+.trig-quiz-progress{display:flex;justify-content:space-between;gap:10px;margin:22px 0 12px;color:#668176;font-size:12px;font-weight:800}
+.trig-quiz-progress-bar{height:8px;overflow:hidden;border-radius:20px;background:#e8f0ea}#trigQuizProgressFill{width:0%;height:100%;border-radius:20px;background:#6eaa8b;transition:width .3s}
+.trig-quiz-option{display:block;width:100%;padding:15px;margin:10px 0;border:1px solid #dce9e1;border-radius:12px;background:#f5f8f5;color:#315b50;text-align:left;font-size:15px;cursor:pointer;transition:.2s}
+.trig-quiz-option:hover{border-color:#8db9a0;background:#eaf3ec}.trig-quiz-option.selected{border:2px solid #568b72;background:#e1f0e5}
+#trigQuizFeedback{min-height:24px;margin-top:15px;font-weight:700}
+#trigNextButton{padding:14px 18px;border:0;border-radius:12px;background:#28594e;color:white;font-weight:700;margin-top:12px}
+.trig-result-summary{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.trig-result-summary div{display:flex;flex-direction:column;align-items:center;padding:24px;border-radius:16px;background:#edf5f0}
+.trig-result-summary strong{color:#28594e;font-size:34px}.trig-result-summary span{color:#71877c;font-weight:700}
+.trig-result-message{padding:18px;margin:18px 0;border-radius:14px;background:#f8f3e9;color:#6d634c;line-height:1.8}
+.trig-wrong-item{padding:18px;margin:13px 0;border:1px solid #f0dfd7;border-radius:14px;background:#fff8f4}
+.trig-wrong-item h4{margin:0 0 10px;color:#a45f4d}.trig-wrong-item p{margin:7px 0}
+#trigReviewSuggestion{padding:20px;margin:20px 0;border-radius:16px;background:#f5f1e7}
+@media(max-width:900px){.subject-grid{grid-template-columns:repeat(2,1fr)}.topic-grid{grid-template-columns:repeat(2,1fr)}nav{gap:14px}.search{width:160px}}
+@media(max-width:620px){header{padding:16px 5%;flex-wrap:wrap}.logo{font-size:24px}nav{order:3;width:100%;justify-content:center}.header-right{margin-left:auto}.search{width:135px}.hero{min-height:560px;padding-top:50px}.hero-description{font-size:13px}.subjects-section{border-radius:35px 35px 0 0;padding:55px 5%}.subject-grid{gap:12px}.subject-card{min-height:195px;padding:18px}.subject-card h3{font-size:20px}.card-icon{font-size:32px;margin:20px 0 12px}.topic-grid{grid-template-columns:1fr}.about{padding:70px 7%}.about h2{font-size:34px}footer{flex-direction:column;text-align:center}.lesson-box{padding:22px}.trig-card,.trig-intro{padding:20px}.trig-progress{gap:5px}.trig-progress-item{padding:11px 4px;font-size:9px}.trig-values{grid-template-columns:repeat(2,1fr)}.trig-values strong{font-size:17px}.trig-angle-shortcuts button{flex:1 1 25%}.trig-quiz-progress{font-size:10px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">Visual<span>Mind.</span></div>
-
   <nav>
     <a href="#" onclick="goHome();return false" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
     <a href="#subjects" onclick="goSubjects()" data-tr="Dersler" data-en="Subjects">Dersler</a>
     <a href="#about" onclick="goAbout()" data-tr="Biz kimiz?" data-en="About us">Biz kimiz?</a>
   </nav>
-
   <div class="header-right">
-    <div class="search">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Bir konu ara..." data-placeholder-tr="Bir konu ara..." data-placeholder-en="Search a topic..." oninput="searchContent(this.value)">
-    </div>
+    <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Bir konu ara..." data-placeholder-tr="Bir konu ara..." data-placeholder-en="Search a topic..." oninput="searchContent(this.value)"></div>
     <button class="language" onclick="toggleLanguage()" id="languageButton">TR / EN</button>
   </div>
 </header>
 
 <main id="homePage">
-
 <section class="hero">
   <div class="hero-label" data-tr="KEŞFET · DENE · ÖĞREN" data-en="EXPLORE · EXPERIMENT · LEARN">KEŞFET · DENE · ÖĞREN</div>
-
-  <h1 data-tr="Öğrenmenin başka bir <span>yolu.</span>" data-en="A different way to <span>learn.</span>">
-    Öğrenmenin başka bir <span>yolu.</span>
-  </h1>
-
-  <p class="hero-description"
-     data-tr="Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur."
-     data-en="Don't just read about knowledge. See it, explore it, experience it and create your own learning journey.">
-    Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur.
-  </p>
-
+  <h1 data-tr="Öğrenmenin başka bir <span>yolu.</span>" data-en="A different way to <span>learn.</span>">Öğrenmenin başka bir <span>yolu.</span></h1>
+  <p class="hero-description" data-tr="Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur." data-en="Don't just read about knowledge. See it, explore it, experience it and create your own learning journey.">Bilgiyi yalnızca okumakla kalma. Gör, keşfet, deneyimle ve kendi öğrenme yolculuğunu oluştur.</p>
   <div class="cat-stage">
-    <!-- HAND-DRAWN ORANGE CAT -->
     <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
-
-      <defs>
-        <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffc27d"/>
-          <stop offset="55%" stop-color="#e99850"/>
-          <stop offset="100%" stop-color="#bd6637"/>
-        </linearGradient>
-        <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff0d5"/>
-          <stop offset="100%" stop-color="#eacba5"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Tail -->
-      <path d="M285 326 C355 350 355 260 325 250 C300 245 294 280 316 278"
-        fill="none" stroke="#c87942" stroke-width="31" stroke-linecap="round"/>
-      <path d="M285 326 C355 350 355 260 325 250"
-        fill="none" stroke="#f4b46d" stroke-width="23" stroke-linecap="round"/>
-
-      <!-- Body -->
-      <path d="M115 260
-        C105 200 133 173 200 175
-        C274 172 300 220 295 308
-        C292 375 263 401 200 401
-        C139 401 105 369 115 260Z"
-        fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
-
-      <!-- Belly -->
-      <path d="M155 270 C148 310 158 373 201 379
-        C244 375 257 316 246 270
-        C220 246 177 246 155 270Z"
-        fill="url(#cream)" opacity=".95"/>
-
-      <!-- Legs -->
-      <path d="M125 344 C105 370 112 403 147 403
-        L190 403 L191 378 C165 368 158 350 125 344Z"
-        fill="#e99d59" stroke="#a96137" stroke-width="3"/>
-      <path d="M209 380 L210 403 L260 403
-        C292 403 296 373 270 349
-        C249 363 237 374 209 380Z"
-        fill="#e99d59" stroke="#a96137" stroke-width="3"/>
-
-      <!-- Head -->
-      <path d="M91 165
-        C77 120 78 70 91 45
-        C111 47 139 68 151 83
-        C181 65 220 65 250 83
-        C268 65 293 47 314 45
-        C325 79 324 127 307 166
-        C329 227 292 272 201 278
-        C109 274 73 226 91 165Z"
-        fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
-
-      <!-- Ears -->
-      <path d="M100 112 L93 49 Q123 62 148 91Z" fill="#e99c57"/>
-      <path d="M288 91 Q310 62 312 49 L301 112Z" fill="#e99c57"/>
-      <path d="M108 91 L101 64 Q123 75 136 96Z" fill="#d77e68"/>
-      <path d="M297 91 L304 64 Q282 75 270 96Z" fill="#d77e68"/>
-
-      <!-- Face cheeks -->
-      <ellipse cx="144" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/>
-      <ellipse cx="257" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/>
-
-      <!-- Eyes -->
-      <ellipse cx="155" cy="157" rx="14" ry="20" fill="#49362b"/>
-      <ellipse cx="245" cy="157" rx="14" ry="20" fill="#49362b"/>
-      <g id="leftEye" class="cat-eye">
-        <ellipse cx="155" cy="157" rx="7" ry="12" fill="#182e29"/>
-        <circle cx="158" cy="150" r="4" fill="white"/>
-      </g>
-      <g id="rightEye" class="cat-eye">
-        <ellipse cx="245" cy="157" rx="7" ry="12" fill="#182e29"/>
-        <circle cx="248" cy="150" r="4" fill="white"/>
-      </g>
-
-      <!-- Nose and mouth -->
-      <path d="M193 190 Q200 184 207 190 Q201 201 193 190Z" fill="#9f5650"/>
-      <path d="M200 199 Q190 212 181 205 M200 199 Q210 212 219 205"
-        fill="none" stroke="#654536" stroke-width="2.5" stroke-linecap="round"/>
-
-      <!-- Whiskers -->
-      <g stroke="#8c5738" stroke-width="2" stroke-linecap="round" opacity=".8">
-        <path d="M130 197 L72 185 M132 207 L72 211 M269 197 L328 185 M268 207 L329 211"/>
-      </g>
-
-      <!-- Fur strokes on head -->
-      <g stroke="#ffd39a" stroke-width="3" stroke-linecap="round" opacity=".8">
-        <path d="M170 86 L177 101 M185 79 L190 96 M202 77 L203 94 M218 80 L215 96"/>
-        <path d="M95 135 L109 143 M91 151 L105 156 M298 135 L286 143 M304 151 L291 156"/>
-        <path d="M115 225 L126 232 M133 245 L143 249 M276 225 L265 232 M258 245 L248 249"/>
-        <path d="M125 290 L136 297 M144 311 L153 318 M266 290 L255 297 M247 311 L238 318"/>
-        <path d="M127 357 L138 365 M151 381 L161 387 M271 357 L260 365 M249 381 L239 387"/>
-      </g>
-
-      <!-- Fur detail -->
-      <g stroke="#b96e3e" stroke-width="2" stroke-linecap="round" opacity=".55">
-        <path d="M109 177 L118 182 M120 165 L129 170 M278 177 L269 182 M267 165 L258 170"/>
-        <path d="M155 111 L164 118 M174 104 L181 113 M236 104 L229 113 M255 111 L246 118"/>
-        <path d="M114 263 L125 269 M281 263 L270 269"/>
-        <path d="M139 331 L149 337 M260 331 L250 337"/>
-      </g>
-
-      <!-- Paws -->
-      <g fill="#f4c18b">
-        <ellipse cx="150" cy="395" rx="19" ry="8"/>
-        <ellipse cx="250" cy="395" rx="19" ry="8"/>
-      </g>
+      <defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffc27d"/><stop offset="55%" stop-color="#e99850"/><stop offset="100%" stop-color="#bd6637"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0d5"/><stop offset="100%" stop-color="#eacba5"/></linearGradient></defs>
+      <path d="M285 326 C355 350 355 260 325 250 C300 245 294 280 316 278" fill="none" stroke="#c87942" stroke-width="31" stroke-linecap="round"/><path d="M285 326 C355 350 355 260 325 250" fill="none" stroke="#f4b46d" stroke-width="23" stroke-linecap="round"/>
+      <path d="M115 260 C105 200 133 173 200 175 C274 172 300 220 295 308 C292 375 263 401 200 401 C139 401 105 369 115 260Z" fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
+      <path d="M155 270 C148 310 158 373 201 379 C244 375 257 316 246 270 C220 246 177 246 155 270Z" fill="url(#cream)" opacity=".95"/>
+      <path d="M125 344 C105 370 112 403 147 403 L190 403 L191 378 C165 368 158 350 125 344Z" fill="#e99d59" stroke="#a96137" stroke-width="3"/><path d="M209 380 L210 403 L260 403 C292 403 296 373 270 349 C249 363 237 374 209 380Z" fill="#e99d59" stroke="#a96137" stroke-width="3"/>
+      <path d="M91 165 C77 120 78 70 91 45 C111 47 139 68 151 83 C181 65 220 65 250 83 C268 65 293 47 314 45 C325 79 324 127 307 166 C329 227 292 272 201 278 C109 274 73 226 91 165Z" fill="url(#fur)" stroke="#a96137" stroke-width="3"/>
+      <path d="M100 112 L93 49 Q123 62 148 91Z" fill="#e99c57"/><path d="M288 91 Q310 62 312 49 L301 112Z" fill="#e99c57"/><path d="M108 91 L101 64 Q123 75 136 96Z" fill="#d77e68"/><path d="M297 91 L304 64 Q282 75 270 96Z" fill="#d77e68"/>
+      <ellipse cx="144" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/><ellipse cx="257" cy="192" rx="42" ry="34" fill="#f8c78f" opacity=".8"/>
+      <ellipse cx="155" cy="157" rx="14" ry="20" fill="#49362b"/><ellipse cx="245" cy="157" rx="14" ry="20" fill="#49362b"/>
+      <g id="leftEye" class="cat-eye"><ellipse cx="155" cy="157" rx="7" ry="12" fill="#182e29"/><circle cx="158" cy="150" r="4" fill="white"/></g><g id="rightEye" class="cat-eye"><ellipse cx="245" cy="157" rx="7" ry="12" fill="#182e29"/><circle cx="248" cy="150" r="4" fill="white"/></g>
+      <path d="M193 190 Q200 184 207 190 Q201 201 193 190Z" fill="#9f5650"/><path d="M200 199 Q190 212 181 205 M200 199 Q210 212 219 205" fill="none" stroke="#654536" stroke-width="2.5" stroke-linecap="round"/>
+      <g stroke="#8c5738" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M130 197 L72 185 M132 207 L72 211 M269 197 L328 185 M268 207 L329 211"/></g>
+      <g stroke="#ffd39a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M170 86 L177 101 M185 79 L190 96 M202 77 L203 94 M218 80 L215 96 M95 135 L109 143 M91 151 L105 156 M298 135 L286 143 M304 151 L291 156 M115 225 L126 232 M133 245 L143 249 M276 225 L265 232 M258 245 L248 249 M125 290 L136 297 M144 311 L153 318 M266 290 L255 297 M247 311 L238 318 M127 357 L138 365 M151 381 L161 387 M271 357 L260 365 M249 381 L239 387"/></g>
+      <g stroke="#b96e3e" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M109 177 L118 182 M120 165 L129 170 M278 177 L269 182 M267 165 L258 170 M155 111 L164 118 M174 104 L181 113 M236 104 L229 113 M255 111 L246 118 M114 263 L125 269 M281 263 L270 269 M139 331 L149 337 M260 331 L250 337"/></g>
+      <g fill="#f4c18b"><ellipse cx="150" cy="395" rx="19" ry="8"/><ellipse cx="250" cy="395" rx="19" ry="8"/></g>
     </svg>
   </div>
 </section>
 
 <section class="subjects-section" id="subjects">
-  <div class="section-heading">
-    <small data-tr="ÖĞRENME ALANLARI" data-en="LEARNING SPACES">ÖĞRENME ALANLARI</small>
-    <h2 data-tr="Merak ettiğin dünyayı keşfet." data-en="Explore the world you're curious about.">Merak ettiğin dünyayı keşfet.</h2>
-    <p data-tr="Dört farklı alan, sınırsız keşif." data-en="Four different fields, endless discoveries.">Dört farklı alan, sınırsız keşif.</p>
-  </div>
-
+  <div class="section-heading"><small data-tr="ÖĞRENME ALANLARI" data-en="LEARNING SPACES">ÖĞRENME ALANLARI</small><h2 data-tr="Merak ettiğin dünyayı keşfet." data-en="Explore the world you're curious about.">Merak ettiğin dünyayı keşfet.</h2><p data-tr="Dört farklı alan, sınırsız keşif." data-en="Four different fields, endless discoveries.">Dört farklı alan, sınırsız keşif.</p></div>
   <div class="subject-grid">
-    <button class="subject-card math" onclick="openSubject('math')">
-      <span class="card-number">01 / DISCOVER</span>
-      <span class="card-icon">∑</span>
-      <h3 data-tr="Matematik" data-en="Mathematics">Matematik</h3>
-      <p data-tr="Sayıların ötesini keşfet." data-en="Explore beyond numbers.">Sayıların ötesini keşfet.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="subject-card physics" onclick="openSubject('physics')">
-      <span class="card-number">02 / EXPLORE</span>
-      <span class="card-icon">⚛</span>
-      <h3 data-tr="Fizik" data-en="Physics">Fizik</h3>
-      <p data-tr="Evrenin kurallarını keşfet." data-en="Discover the rules of the universe.">Evrenin kurallarını keşfet.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="subject-card chemistry" onclick="openSubject('chemistry')">
-      <span class="card-number">03 / EXPERIMENT</span>
-      <span class="card-icon">⚗</span>
-      <h3 data-tr="Kimya" data-en="Chemistry">Kimya</h3>
-      <p data-tr="Maddenin gizemini çöz." data-en="Uncover the mystery of matter.">Maddenin gizemini çöz.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="subject-card biology" onclick="openSubject('biology')">
-      <span class="card-number">04 / UNDERSTAND</span>
-      <span class="card-icon">❀</span>
-      <h3 data-tr="Biyoloji" data-en="Biology">Biyoloji</h3>
-      <p data-tr="Yaşamın ayrıntılarını öğren." data-en="Learn the details of life.">Yaşamın ayrıntılarını öğren.</p>
-      <span class="card-arrow">↗</span>
-    </button>
+    <button class="subject-card math" onclick="openSubject('math')"><span class="card-number">01 / DISCOVER</span><span class="card-icon">∑</span><h3 data-tr="Matematik" data-en="Mathematics">Matematik</h3><p data-tr="Sayıların ötesini keşfet." data-en="Explore beyond numbers.">Sayıların ötesini keşfet.</p><span class="card-arrow">↗</span></button>
+    <button class="subject-card physics" onclick="openSubject('physics')"><span class="card-number">02 / EXPLORE</span><span class="card-icon">⚛</span><h3 data-tr="Fizik" data-en="Physics">Fizik</h3><p data-tr="Evrenin kurallarını keşfet." data-en="Discover the rules of the universe.">Evrenin kurallarını keşfet.</p><span class="card-arrow">↗</span></button>
+    <button class="subject-card chemistry" onclick="openSubject('chemistry')"><span class="card-number">03 / EXPERIMENT</span><span class="card-icon">⚗</span><h3 data-tr="Kimya" data-en="Chemistry">Kimya</h3><p data-tr="Maddenin gizemini çöz." data-en="Uncover the mystery of matter.">Maddenin gizemini çöz.</p><span class="card-arrow">↗</span></button>
+    <button class="subject-card biology" onclick="openSubject('biology')"><span class="card-number">04 / UNDERSTAND</span><span class="card-icon">❀</span><h3 data-tr="Biyoloji" data-en="Biology">Biyoloji</h3><p data-tr="Yaşamın ayrıntılarını öğren." data-en="Learn the details of life.">Yaşamın ayrıntılarını öğren.</p><span class="card-arrow">↗</span></button>
   </div>
 </section>
-
-<section class="about" id="about">
-  <div class="about-inner">
-    <small data-tr="BİZ KİMİZ?" data-en="WHO ARE WE?">BİZ KİMİZ?</small>
-    <h2 data-tr="Öğrenmek daha fazlası olabilir." data-en="Learning can be so much more.">Öğrenmek daha fazlası olabilir.</h2>
-    <p data-tr="VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek."
-       data-en="VisualMind is a learning platform that brings together different fields of science through visual explanations, interactive experiences and discovery-based content. Our goal is to make complex topics understandable and explorable.">
-      VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek.
-    </p>
-  </div>
-</section>
-
+<section class="about" id="about"><div class="about-inner"><small data-tr="BİZ KİMİZ?" data-en="WHO ARE WE?">BİZ KİMİZ?</small><h2 data-tr="Öğrenmek daha fazlası olabilir." data-en="Learning can be so much more.">Öğrenmek daha fazlası olabilir.</h2><p data-tr="VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek." data-en="VisualMind is a learning platform that brings together different fields of science through visual explanations, interactive experiences and discovery-based content. Our goal is to make complex topics understandable and explorable.">VisualMind, matematikten biyolojiye kadar farklı bilim alanlarını görsel anlatımlar, etkileşimli deneyimler ve keşif odaklı içeriklerle buluşturan bir öğrenme platformudur. Amacımız, karmaşık konuları anlaşılır ve keşfedilebilir hale getirmek.</p></div></section>
 </main>
 
-<section id="searchResults">
-  <h2 data-tr="Arama sonuçları" data-en="Search results">Arama sonuçları</h2>
-  <div class="topic-grid" id="resultsGrid"></div>
-</section>
-
-<section id="subjectPage">
-  <button class="back-button" onclick="goHome()" data-tr="← Ana sayfaya dön" data-en="← Back to home">← Ana sayfaya dön</button>
-  <h1 class="subject-title" id="subjectTitle"></h1>
-  <p class="subject-subtitle" id="subjectSubtitle"></p>
-  <div class="topic-grid" id="topicGrid"></div>
-</section>
-
+<section id="searchResults"><h2 data-tr="Arama sonuçları" data-en="Search results">Arama sonuçları</h2><div class="topic-grid" id="resultsGrid"></div></section>
+<section id="subjectPage"><button class="back-button" onclick="goHome()" data-tr="← Ana sayfaya dön" data-en="← Back to home">← Ana sayfaya dön</button><h1 class="subject-title" id="subjectTitle"></h1><p class="subject-subtitle" id="subjectSubtitle"></p><div class="topic-grid" id="topicGrid"></div></section>
 <section id="lessonPage">
   <button class="back-button" onclick="goBackToSubject()" data-tr="← Konulara dön" data-en="← Back to topics">← Konulara dön</button>
   <div class="lesson-box">
-    <span style="color:#d4864c;font-weight:800;font-size:12px" id="lessonSubject"></span>
-    <h2 id="lessonTitle"></h2>
-    <p id="lessonDescription"></p>
-    <p data-tr="Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!"
-       data-en="Visual explanations and interactive laboratory activities for this topic are being prepared. Your learning journey continues here on VisualMind!">
-       Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!
-    </p>
-    
+    <span style="color:#d4864c;font-weight:800;font-size:12px" id="lessonSubject"></span><h2 id="lessonTitle"></h2><p id="lessonDescription"></p>
+    <p id="lessonPlaceholder" data-tr="Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!" data-en="Visual explanations and interactive laboratory activities for this topic are being prepared. Your learning journey continues here on VisualMind!">Bu konu için görsel anlatım ve interaktif laboratuvar içerikleri hazırlanıyor. VisualMind'da öğrenme yolculuğun burada devam edecek!</p>
 
-<div id="trigModule" style="display:none">
-
-  <!-- AŞAMA GÖSTERGESİ -->
-  <div class="trig-progress">
-    <div class="trig-progress-item active" id="trigProgress1">01 · ANLATIM</div>
-    <div class="trig-progress-item" id="trigProgress2">02 · LABORATUVAR</div>
-    <div class="trig-progress-item" id="trigProgress3">03 · TEST</div>
-  </div>
-
-  <!-- AŞAMA 1: ANİMASYONLU ANLATIM -->
-  <section class="trig-stage active" id="trigStage1">
-
-    <div class="trig-intro">
-      <span class="trig-label">VISUALMIND · MATEMATİK</span>
-      <h2>Trigonometriyi keşfet.</h2>
-      <p>Açıların, çemberlerin ve trigonometrik oranların arkasındaki matematiği keşfetmeye hazır mısın?</p>
-    </div>
-
-    <div class="trig-card">
-      <span class="trig-step">01 — ANİMASYONLU KONU ANLATIMI</span>
-      <h3>Birim çemberin dünyasına hoş geldin.</h3>
-      <p>Bir açının nasıl oluştuğunu ve çember üzerinde nasıl hareket ettiğini izleyelim.</p>
-
-      <div class="trig-animation-scene" id="trigAnimationScene">
-
-        <div class="trig-scene-heading">
-          <span>SAHNE 01</span>
-          <span id="trigSceneNumber">Açı ve çember</span>
-        </div>
-
-        <svg id="trigLessonAnimation" viewBox="0 0 500 340" role="img" aria-label="Hareketli birim çember anlatımı">
-
-          <defs>
-            <linearGradient id="trigSceneGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e4f2eb"/>
-              <stop offset="100%" stop-color="#f8eee1"/>
-            </linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="500" height="340" rx="20" fill="url(#trigSceneGradient)"/>
-
-          <g stroke="#a9c2b5" stroke-width="1.5">
-            <line x1="55" y1="170" x2="445" y2="170"/>
-            <line x1="250" y1="30" x2="250" y2="310"/>
-          </g>
-
-          <circle cx="250" cy="170" r="112" fill="none" stroke="#6f9c88" stroke-width="2.5"/>
-
-          <path d="M250 170 L362 170" stroke="#df965c" stroke-width="3" stroke-linecap="round"/>
-
-          <g id="trigAnimatedRay">
-            <line x1="250" y1="170" x2="250" y2="58" stroke="#d98443" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="250" cy="58" r="8" fill="#d98443"/>
-          </g>
-
-          <circle cx="250" cy="170" r="5" fill="#28584d"/>
-
-          <path d="M290 170 A40 40 0 0 0 250 130" fill="none" stroke="#d98443" stroke-width="2.5"/>
-
-          <text x="370" y="160" fill="#28584d" font-size="13">x</text>
-          <text x="260" y="42" fill="#28584d" font-size="13">y</text>
-          <text x="263" y="190" fill="#28584d" font-size="12">O</text>
-          <text x="295" y="143" fill="#b86d39" font-size="13">θ</text>
-
-        </svg>
-
-        <div class="trig-animation-caption">
-          <span id="trigAnimationCaption">Bir açının başlangıç kolu pozitif x eksenidir.</span>
-        </div>
-
-         <div class="trig-scene-controls">
-  <button type="button" id="trigPrevButton" onclick="changeTrigScene(-1)">
-    ← Önceki
-  </button>
-.trig-scene-controls {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 16px 20px;
-}
-
-.trig-scene-controls button {
-  padding: 11px 16px;
-  border: 1px solid #d5e5da;
-  border-radius: 10px;
-  background: white;
-  color: #315b50;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.trig-scene-controls button:hover {
-  background: #dceee4;
-  transform: translateY(-2px);
-}
-
-.trig-scene-controls button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.trig-keyboard-hint {
-  padding: 0 20px 17px;
-  color: #81958b;
-  font-size: 11px;
-  text-align: center;
-}
+    <div id="trigModule" style="display:none">
+      <div class="trig-progress"><div class="trig-progress-item active" id="trigProgress1">01 · ANLATIM</div><div class="trig-progress-item" id="trigProgress2">02 · LABORATUVAR</div><div class="trig-progress-item" id="trigProgress3">03 · TEST</div></div>
+      <section class="trig-stage active" id="trigStage1">
+        <div class="trig-intro"><span class="trig-label">VISUALMIND · MATEMATİK</span><h2>Trigonometriyi keşfet.</h2><p>Açıların, çemberlerin ve trigonometrik oranların arkasındaki matematiği keşfetmeye hazır mısın?</p></div>
+        <div class="trig-card">
+          <span class="trig-step">01 — ANİMASYONLU KONU ANLATIMI</span><h3>Birim çemberin dünyasına hoş geldin.</h3><p>Bir açının nasıl oluştuğunu ve çember üzerinde nasıl hareket ettiğini izleyelim.</p>
+          <div class="trig-animation-scene">
+            <div class="trig-scene-heading"><span>SAHNE 01</span><span id="trigSceneNumber">Açı ve çember</span></div>
+            <svg id="trigLessonAnimation" viewBox="0 0 500 340" role="img" aria-label="Birim çember anlatımı">
+              <defs><linearGradient id="trigSceneGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e4f2eb"/><stop offset="100%" stop-color="#f8eee1"/></linearGradient></defs>
+              <rect width="500" height="340" rx="20" fill="url(#trigSceneGradient)"/>
+              <g stroke="#a9c2b5" stroke-width="1.5"><line x1="55" y1="170" x2="445" y2="170"/><line x1="250" y1="30" x2="250" y2="310"/></g>
+              <circle cx="250" cy="170" r="112" fill="none" stroke="#6f9c88" stroke-width="2.5"/>
+              <g id="trigAnimatedRay"><line x1="250" y1="170" x2="362" y2="170" stroke="#d98443" stroke-width="4" stroke-linecap="round"/><circle cx="362" cy="170" r="8" fill="#d98443"/></g>
+              <circle cx="250" cy="170" r="5" fill="#28584d"/>
+              <path d="M290 170 A40 40 0 0 0 250 130" fill="none" stroke="#d98443" stroke-width="2.5"/>
+              <text x="370" y="160" fill="#28584d" font-size="13">x</text><text x="260" y="42" fill="#28584d" font-size="13">y</text><text x="263" y="190" fill="#28584d" font-size="12">O</text><text x="295" y="143" fill="#b86d39" font-size="13">θ</text>
+            </svg>
+            <div class="trig-animation-caption"><span id="trigAnimationCaption">Bir açının başlangıç kolu pozitif x eksenidir.</span></div>
+            <div class="trig-scene-controls">
+              <button type="button" id="trigPrevButton" onclick="changeTrigScene(-1)">← Önceki</button>
+              <button type="button" id="trigReplayButton" onclick="replayTrigAnimation()">↻ Baştan başlat</button>
+              <button type="button" id="trigNextSceneButton" onclick="changeTrigScene(1)">Sonraki →</button>
+            </div>
+            <p class="trig-keyboard-hint">İpucu: Sonraki sahneye geçmek için boşluk tuşunu kullanabilirsin.</p>
           </div>
-<button type="button" id="trigReplayButton" onclick="replayTrigAnimation()">
-    ↻ Baştan başlat
-  </button>
-
-  <button type="button" id="trigNextSceneButton" onclick="changeTrigScene(1)">
-    Sonraki →
-  </button>
-</div>
-
-<p class="trig-keyboard-hint">
-  İpucu: Sonraki sahneye geçmek için boşluk tuşunu kullanabilirsin.
-</p>
+          <div class="trig-explanation"><h3>Bu anlatımda neler öğreneceksin?</h3><p>• Birim çemberin ne olduğunu</p><p>• Sinüs ve kosinüsün koordinatlarla ilişkisini</p><p>• Tanjant ve kotanjantın nasıl oluştuğunu</p><p>• Açıların trigonometrik değerleri nasıl değiştirdiğini</p></div>
+          <button type="button" class="trig-main-button" onclick="showTrigStage(2)">Laboratuvara geç <span>→</span></button>
         </div>
+      </section>
 
-      </div>
+      <section class="trig-stage" id="trigStage2">
+        <div class="trig-card"><span class="trig-step">02 — İNTERAKTİF LABORATUVAR</span><h2>Birim çemberi kendin yönet.</h2><p>Bir açı gir ve çember üzerindeki değişimi gözlemle. Değerleri keşfetmek için farklı açılar dene.</p>
+          <div class="trig-angle-input"><label for="trigDegreeInput">Açı değerini gir (derece)</label><div class="trig-input-row"><input type="number" id="trigDegreeInput" min="0" max="360" step="1" value="0"><span>°</span></div><input type="range" id="trigAngle" min="0" max="360" value="0"><div class="trig-angle-shortcuts"><button type="button" onclick="setTrigAngle(0)">0°</button><button type="button" onclick="setTrigAngle(30)">30°</button><button type="button" onclick="setTrigAngle(45)">45°</button><button type="button" onclick="setTrigAngle(60)">60°</button><button type="button" onclick="setTrigAngle(90)">90°</button><button type="button" onclick="setTrigAngle(180)">180°</button></div></div>
+          <div class="trig-visual"><svg id="trigCircle" viewBox="0 0 320 320"><line x1="20" y1="160" x2="300" y2="160" stroke="#8ba9a0" stroke-width="1.5"/><line x1="160" y1="20" x2="160" y2="300" stroke="#8ba9a0" stroke-width="1.5"/><circle cx="160" cy="160" r="110" fill="none" stroke="#8ba9a0" stroke-width="2"/><line id="trigRadius" x1="160" y1="160" x2="270" y2="160" stroke="#df8b49" stroke-width="3"/><line id="trigCosLine" x1="160" y1="160" x2="270" y2="160" stroke="#5c9d83" stroke-width="2" stroke-dasharray="5 4"/><line id="trigSinLine" x1="270" y1="160" x2="270" y2="160" stroke="#d78a55" stroke-width="2" stroke-dasharray="5 4"/><circle cx="160" cy="160" r="4" fill="#194e4a"/><circle id="trigPoint" cx="270" cy="160" r="7" fill="#df8b49"/><text x="285" y="151" fill="#194e4a" font-size="12">x</text><text x="170" y="25" fill="#194e4a" font-size="12">y</text></svg></div>
+          <div class="trig-values"><div><small>AÇI</small><strong id="trigAngleValue">0°</strong></div><div><small>SİNÜS</small><strong id="trigSinValue">0</strong></div><div><small>KOSİNÜS</small><strong id="trigCosValue">1</strong></div><div><small>TANJANT</small><strong id="trigTanValue">0</strong></div><div><small>KOTANJANT</small><strong id="trigCotValue">Tanımsız</strong></div></div>
+          <div class="trig-hint" id="trigMathExplanation">0° açısında sinüs 0, kosinüs 1 değerindedir.</div>
+          <button type="button" class="trig-main-button" onclick="showTrigStage(3)">Bilgimi test et <span>→</span></button>
+        </div>
+      </section>
 
-      <div class="trig-explanation">
-        <h3>Bu anlatımda neler öğreneceksin?</h3>
-        <p>• Birim çemberin ne olduğunu</p>
-        <p>• Sinüs ve kosinüsün koordinatlarla ilişkisini</p>
-        <p>• Tanjant ve kotanjantın nasıl oluştuğunu</p>
-        <p>• Açıların trigonometrik değerleri nasıl değiştirdiğini</p>
-      </div>
-
-      <button type="button" class="trig-main-button" onclick="showTrigStage(2)">
-        Laboratuvara geç <span>→</span>
-      </button>
-
+      <section class="trig-stage" id="trigStage3">
+        <div class="trig-card"><span class="trig-step">03 — BİLGİNİ ÖLÇ</span><h2>Trigonometri mini sınavı</h2><p>Soruları dikkatlice cevapla. Test bitene kadar doğru veya yanlış cevapların açıklanmayacak.</p>
+          <div class="trig-quiz-progress"><span id="trigQuizCounter">Soru 1 / 10</span><span id="trigQuizScore">Cevaplanan: 0</span></div>
+          <div class="trig-quiz-progress-bar"><div id="trigQuizProgressFill"></div></div>
+          <div id="trigQuiz"><h3 id="trigQuestion">Teste hazır mısın?</h3><div id="trigQuizOptions"></div><p id="trigQuizFeedback" aria-live="polite"></p><button type="button" id="trigNextButton" onclick="nextTrigQuestion()">Teste başla</button></div>
+          <div id="trigQuizResults" style="display:none"><h2>Öğrenme raporun</h2><div class="trig-result-summary"><div><strong id="trigCorrectCount">0</strong><span>Doğru</span></div><div><strong id="trigWrongCount">0</strong><span>Yanlış</span></div></div><div class="trig-result-message" id="trigResultMessage"></div><h3>Yanlış cevaplarının açıklamaları</h3><div id="trigWrongExplanations"></div><div id="trigReviewSuggestion" style="display:none"><p>Bu konularda biraz daha çalışmanı öneriyoruz. Animasyonlu anlatımı yeniden izleyerek konuyu pekiştirebilirsin.</p><button type="button" class="trig-main-button" onclick="showTrigStage(1)">↻ Animasyonu tekrar izle</button></div><button type="button" class="trig-main-button" onclick="restartTrigQuiz()">Testi yeniden çöz</button></div>
+        </div>
+      </section>
     </div>
-  </section>
-
-
-  <!-- AŞAMA 2: İNTERAKTİF LABORATUVAR -->
-  <section class="trig-stage" id="trigStage2">
-
-    <div class="trig-card">
-      <span class="trig-step">02 — İNTERAKTİF LABORATUVAR</span>
-      <h2>Birim çemberi kendin yönet.</h2>
-      <p>Bir açı gir ve çember üzerindeki değişimi gözlemle. Değerleri keşfetmek için farklı açılar dene.</p>
-
-      <div class="trig-angle-input">
-        <label for="trigDegreeInput">Açı değerini gir (derece)</label>
-        <div class="trig-input-row">
-          <input type="number" id="trigDegreeInput" min="0" max="360" step="1" value="0">
-          <span>°</span>
-        </div>
-        <input type="range" id="trigAngle" min="0" max="360" value="0">
-        <div class="trig-angle-shortcuts">
-          <button type="button" onclick="setTrigAngle(0)">0°</button>
-          <button type="button" onclick="setTrigAngle(30)">30°</button>
-          <button type="button" onclick="setTrigAngle(45)">45°</button>
-          <button type="button" onclick="setTrigAngle(60)">60°</button>
-          <button type="button" onclick="setTrigAngle(90)">90°</button>
-          <button type="button" onclick="setTrigAngle(180)">180°</button>
-        </div>
-      </div>
-
-      <div class="trig-visual">
-        <svg id="trigCircle" viewBox="0 0 320 320">
-
-          <line x1="20" y1="160" x2="300" y2="160" stroke="#8ba9a0" stroke-width="1.5"/>
-          <line x1="160" y1="20" x2="160" y2="300" stroke="#8ba9a0" stroke-width="1.5"/>
-
-          <circle cx="160" cy="160" r="110" fill="none" stroke="#8ba9a0" stroke-width="2"/>
-
-          <line id="trigRadius" x1="160" y1="160" x2="270" y2="160" stroke="#df8b49" stroke-width="3"/>
-
-          <line id="trigCosLine" x1="160" y1="160" x2="270" y2="160" stroke="#5c9d83" stroke-width="2" stroke-dasharray="5 4"/>
-
-          <line id="trigSinLine" x1="270" y1="160" x2="270" y2="160" stroke="#d78a55" stroke-width="2" stroke-dasharray="5 4"/>
-
-          <circle cx="160" cy="160" r="4" fill="#194e4a"/>
-          <circle id="trigPoint" cx="270" cy="160" r="7" fill="#df8b49"/>
-
-          <text x="285" y="151" fill="#194e4a" font-size="12">x</text>
-          <text x="170" y="25" fill="#194e4a" font-size="12">y</text>
-        </svg>
-      </div>
-
-      <div class="trig-values">
-        <div><small>AÇI</small><strong id="trigAngleValue">0°</strong></div>
-        <div><small>SİNÜS</small><strong id="trigSinValue">0</strong></div>
-        <div><small>KOSİNÜS</small><strong id="trigCosValue">1</strong></div>
-        <div><small>TANJANT</small><strong id="trigTanValue">0</strong></div>
-        <div><small>KOTANJANT</small><strong id="trigCotValue">Tanımsız</strong></div>
-      </div>
-
-      <div class="trig-hint" id="trigMathExplanation">
-        0° açısında sinüs 0, kosinüs 1 değerindedir.
-      </div>
-
-      <button type="button" class="trig-main-button" onclick="showTrigStage(3)">
-        Bilgimi test et <span>→</span>
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- AŞAMA 3: TEST -->
-  <section class="trig-stage" id="trigStage3">
-
-    <div class="trig-card">
-      <span class="trig-step">03 — BİLGİNİ ÖLÇ</span>
-      <h2>Trigonometri mini sınavı</h2>
-      <p>Soruları dikkatlice cevapla. Test bitene kadar doğru veya yanlış cevapların açıklanmayacak.</p>
-
-      <div class="trig-quiz-progress">
-        <span id="trigQuizCounter">Soru 1 / 10</span>
-        <span id="trigQuizScore">Cevaplanan: 0</span>
-      </div>
-
-      <div class="trig-quiz-progress-bar">
-        <div id="trigQuizProgressFill"></div>
-      </div>
-
-      <div id="trigQuiz">
-        <h3 id="trigQuestion">Teste hazır mısın?</h3>
-        <div id="trigQuizOptions"></div>
-        <p id="trigQuizFeedback" aria-live="polite"></p>
-        <button type="button" id="trigNextButton" class="trig-main-button" onclick="nextTrigQuestion()">
-          Teste başla
-        </button>
-      </div>
-
-      <!-- TEST SONUÇ RAPORU -->
-      <div id="trigQuizResults" style="display:none">
-
-        <h2>Öğrenme raporun</h2>
-
-        <div class="trig-result-summary">
-          <div>
-            <strong id="trigCorrectCount">0</strong>
-            <span>Doğru</span>
-          </div>
-          <div>
-            <strong id="trigWrongCount">0</strong>
-            <span>Yanlış</span>
-          </div>
-        </div>
-
-        <div class="trig-result-message" id="trigResultMessage"></div>
-
-        <h3>Yanlış cevaplarının açıklamaları</h3>
-        <div id="trigWrongExplanations"></div>
-
-        <div id="trigReviewSuggestion" style="display:none">
-          <p>Bu konularda biraz daha çalışmanı öneriyoruz. Animasyonlu anlatımı yeniden izleyerek konuyu pekiştirebilirsin.</p>
-          <button type="button" class="trig-main-button" onclick="showTrigStage(1)">
-            <span>↻</span> Animasyonu tekrar izle
-          </button>
-        </div>
-
-        <button type="button" class="trig-main-button" onclick="restartTrigQuiz()">
-          Testi yeniden çöz
-        </button>
-
-      </div>
-
-    </div>
-  </section>
-
-</div>
-
   </div>
 </section>
 
-<footer>
-  <div class="logo">Visual<span>Mind.</span></div>
-  <p>© 2026 VisualMind · Learn visually, think differently.</p>
-</footer>
+<footer><div class="logo">Visual<span>Mind.</span></div><p>© 2026 VisualMind · Learn visually, think differently.</p></footer>
 
 <script>
-let currentLanguage = "tr";
-let currentSubject = "math";
-
-const subjects = {
-  math: {
-    tr: "Matematik", en: "Mathematics",
-    subtitleTr: "Matematiksel düşünmenin dünyasını keşfet.",
-    subtitleEn: "Explore the world of mathematical thinking.",
-    topics: [
-      ["Trigonometri","Trigonometry"],
-      ["Fonksiyonlar","Functions"],
-      ["Limit ve Süreklilik","Limits and Continuity"],
-      ["Türev","Derivatives"],
-      ["İntegral","Integrals"],
-      ["Logaritma","Logarithms"],
-      ["Diziler","Sequences"],
-      ["Olasılık","Probability"],
-      ["Analitik Geometri","Analytic Geometry"],
-      ["Karmaşık Sayılar","Complex Numbers"],
-      ["Polinomlar","Polynomials"],
-      ["Vektörler","Vectors"]
-    ]
-  },
-  physics: {
-    tr: "Fizik", en: "Physics",
-    subtitleTr: "Doğanın ve evrenin çalışma prensiplerini öğren.",
-    subtitleEn: "Discover how nature and the universe work.",
-    topics: [
-      ["Kuvvet ve Hareket","Force and Motion"],
-      ["Newton Yasaları","Newton's Laws"],
-      ["Elektrik Alan","Electric Field"],
-      ["Manyetizma","Magnetism"],
-      ["Dalgalar","Waves"],
-      ["Optik","Optics"],
-      ["Modern Fizik","Modern Physics"],
-      ["İtme ve Momentum","Impulse and Momentum"],
-      ["Enerji ve İş","Energy and Work"],
-      ["Dairesel Hareket","Circular Motion"],
-      ["Basınç","Pressure"],
-      ["Termodinamik","Thermodynamics"]
-    ]
-  },
-  chemistry: {
-    tr: "Kimya", en: "Chemistry",
-    subtitleTr: "Maddenin yapısını ve dönüşümlerini keşfet.",
-    subtitleEn: "Explore the structure and transformations of matter.",
-    topics: [
-      ["Atomun Yapısı","Atomic Structure"],
-      ["Periyodik Sistem","Periodic Table"],
-      ["Kimyasal Bağlar","Chemical Bonds"],
-      ["Kimyasal Tepkimeler","Chemical Reactions"],
-      ["Mol Kavramı","The Mole Concept"],
-      ["Asitler ve Bazlar","Acids and Bases"],
-      ["Kimyasal Denge","Chemical Equilibrium"],
-      ["Elektrokimya","Electrochemistry"],
-      ["Organik Kimya","Organic Chemistry"],
-      ["Gazlar","Gases"],
-      ["Çözeltiler","Solutions"],
-      ["Tepkime Hızı","Reaction Rates"]
-    ]
-  },
-  biology: {
-    tr: "Biyoloji", en: "Biology",
-    subtitleTr: "Canlılığın ve yaşamın sırlarını incele.",
-    subtitleEn: "Explore the secrets of life and living things.",
-    topics: [
-      ["Hücre ve Organeller","Cells and Organelles"],
-      ["DNA ve RNA","DNA and RNA"],
-      ["Protein Sentezi","Protein Synthesis"],
-      ["Fotosentez","Photosynthesis"],
-      ["Hücresel Solunum","Cellular Respiration"],
-      ["Genetik","Genetics"],
-      ["Evrim","Evolution"],
-      ["Ekosistemler","Ecosystems"],
-      ["Sinir Sistemi","Nervous System"],
-      ["Endokrin Sistem","Endocrine System"],
-      ["Bağışıklık Sistemi","Immune System"],
-      ["Mitoz ve Mayoz","Mitosis and Meiosis"]
-    ]
-  }
+let currentLanguage="tr";
+let currentSubject="math";
+const subjects={
+ math:{tr:"Matematik",en:"Mathematics",subtitleTr:"Matematiksel düşünmenin dünyasını keşfet.",subtitleEn:"Explore the world of mathematical thinking.",topics:[["Trigonometri","Trigonometry"],["Fonksiyonlar","Functions"],["Limit ve Süreklilik","Limits and Continuity"],["Türev","Derivatives"],["İntegral","Integrals"],["Logaritma","Logarithms"],["Diziler","Sequences"],["Olasılık","Probability"],["Analitik Geometri","Analytic Geometry"],["Karmaşık Sayılar","Complex Numbers"],["Polinomlar","Polynomials"],["Vektörler","Vectors"]]},
+ physics:{tr:"Fizik",en:"Physics",subtitleTr:"Doğanın ve evrenin çalışma prensiplerini öğren.",subtitleEn:"Discover how nature and the universe work.",topics:[["Kuvvet ve Hareket","Force and Motion"],["Newton Yasaları","Newton's Laws"],["Elektrik Alan","Electric Field"],["Manyetizma","Magnetism"],["Dalgalar","Waves"],["Optik","Optics"],["Modern Fizik","Modern Physics"],["İtme ve Momentum","Impulse and Momentum"],["Enerji ve İş","Energy and Work"],["Dairesel Hareket","Circular Motion"],["Basınç","Pressure"],["Termodinamik","Thermodynamics"]]},
+ chemistry:{tr:"Kimya",en:"Chemistry",subtitleTr:"Maddenin yapısını ve dönüşümlerini keşfet.",subtitleEn:"Explore the structure and transformations of matter.",topics:[["Atomun Yapısı","Atomic Structure"],["Periyodik Sistem","Periodic Table"],["Kimyasal Bağlar","Chemical Bonds"],["Kimyasal Tepkimeler","Chemical Reactions"],["Mol Kavramı","The Mole Concept"],["Asitler ve Bazlar","Acids and Bases"],["Kimyasal Denge","Chemical Equilibrium"],["Elektrokimya","Electrochemistry"],["Organik Kimya","Organic Chemistry"],["Gazlar","Gases"],["Çözeltiler","Solutions"],["Tepkime Hızı","Reaction Rates"]]},
+ biology:{tr:"Biyoloji",en:"Biology",subtitleTr:"Canlılığın ve yaşamın sırlarını incele.",subtitleEn:"Explore the secrets of life and living things.",topics:[["Hücre ve Organeller","Cells and Organelles"],["DNA ve RNA","DNA and RNA"],["Protein Sentezi","Protein Synthesis"],["Fotosentez","Photosynthesis"],["Hücresel Solunum","Cellular Respiration"],["Genetik","Genetics"],["Evrim","Evolution"],["Ekosistemler","Ecosystems"],["Sinir Sistemi","Nervous System"],["Endokrin Sistem","Endocrine System"],["Bağışıklık Sistemi","Immune System"],["Mitoz ve Mayoz","Mitosis and Meiosis"]]}
 };
-
-function translate(key) {
-  return subjects[key][currentLanguage];
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="tr"?"en":"tr";document.documentElement.lang=currentLanguage;
+ document.getElementById("languageButton").textContent=currentLanguage==="tr"?"TR / EN":"EN / TR";
+ document.querySelectorAll("[data-tr]").forEach(el=>{const value=el.getAttribute("data-"+currentLanguage);if(value!==null){if(el.tagName==="INPUT")el.placeholder=value;else el.innerHTML=value;}});
+ document.getElementById("searchInput").placeholder=currentLanguage==="tr"?"Bir konu ara...":"Search a topic...";
+ if(document.getElementById("subjectPage").style.display==="block")openSubject(currentSubject);
 }
-
-function toggleLanguage() {
-  currentLanguage = currentLanguage === "tr" ? "en" : "tr";
-  document.documentElement.lang = currentLanguage;
-  document.getElementById("languageButton").textContent =
-    currentLanguage === "tr" ? "TR / EN" : "EN / TR";
-
-  document.querySelectorAll("[data-tr]").forEach(el => {
-    const value = el.getAttribute("data-" + currentLanguage);
-    if (value !== null) {
-      if (el.tagName === "INPUT") {
-        el.placeholder = value;
-      } else {
-        el.innerHTML = value;
-      }
-    }
-  });
-
-  document.getElementById("searchInput").placeholder =
-    currentLanguage === "tr" ? "Bir konu ara..." : "Search a topic...";
-
-  if (document.getElementById("subjectPage").style.display === "block") {
-    openSubject(currentSubject);
-  }
+function hideAll(){["homePage","subjectPage","lessonPage","searchResults"].forEach(id=>document.getElementById(id).style.display="none");}
+function goHome(){hideAll();document.getElementById("homePage").style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
+function goSubjects(){goHome();setTimeout(()=>document.getElementById("subjects").scrollIntoView({behavior:"smooth"}),50);}
+function goAbout(){goHome();setTimeout(()=>document.getElementById("about").scrollIntoView({behavior:"smooth"}),50);}
+function openSubject(key){
+ currentSubject=key;hideAll();const subject=subjects[key];document.getElementById("subjectPage").style.display="block";
+ document.getElementById("subjectTitle").textContent=subject[currentLanguage];document.getElementById("subjectSubtitle").textContent=currentLanguage==="tr"?subject.subtitleTr:subject.subtitleEn;
+ const grid=document.getElementById("topicGrid");grid.innerHTML="";
+ subject.topics.forEach((topic,index)=>{const name=topic[currentLanguage==="tr"?0:1];const card=document.createElement("button");card.className="topic-card";card.innerHTML=`<span>TOPIC ${String(index+1).padStart(2,"0")}</span><h3></h3>`;card.querySelector("h3").textContent=name;card.onclick=()=>openLesson(key,index);grid.appendChild(card);});
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function hideAll() {
-  document.getElementById("homePage").style.display = "none";
-  document.getElementById("subjectPage").style.display = "none";
-  document.getElementById("lessonPage").style.display = "none";
-  document.getElementById("searchResults").style.display = "none";
+function openLesson(key,index){
+ hideAll();document.getElementById("lessonPage").style.display="block";
+ document.getElementById("lessonSubject").textContent=subjects[key][currentLanguage];
+ document.getElementById("lessonTitle").textContent=subjects[key].topics[index][currentLanguage==="tr"?0:1];
+ document.getElementById("lessonDescription").textContent=currentLanguage==="tr"?"Bu konuyu adım adım keşfetmeye hazır mısın?":"Are you ready to explore this topic step by step?";
+ const isTrig=key==="math"&&index===0;document.getElementById("trigModule").style.display=isTrig?"block":"none";
+ document.getElementById("lessonPlaceholder").style.display=isTrig?"none":"";
+ if(isTrig){showTrigStage(1);playTrigScene(0);}
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function goHome() {
-  hideAll();
-  document.getElementById("homePage").style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
+function goBackToSubject(){openSubject(currentSubject);}
+function searchContent(value){
+ const query=value.trim().toLocaleLowerCase(currentLanguage==="tr"?"tr-TR":"en-US");
+ if(!query){document.getElementById("searchResults").style.display="none";document.getElementById("homePage").style.display="block";document.getElementById("subjectPage").style.display="none";document.getElementById("lessonPage").style.display="none";return;}
+ hideAll();document.getElementById("searchResults").style.display="block";const grid=document.getElementById("resultsGrid");grid.innerHTML="";let count=0;
+ Object.keys(subjects).forEach(key=>subjects[key].topics.forEach((topic,index)=>{const topicName=topic[currentLanguage==="tr"?0:1],subjectName=subjects[key][currentLanguage];if((topicName+" "+subjectName).toLocaleLowerCase(currentLanguage==="tr"?"tr-TR":"en-US").includes(query)){const card=document.createElement("button");card.className="topic-card";card.innerHTML="<span></span><h3></h3>";card.querySelector("span").textContent=subjectName;card.querySelector("h3").textContent=topicName;card.onclick=()=>openLesson(key,index);grid.appendChild(card);count++;}}));
+ if(!count){const message=document.createElement("p");message.textContent=currentLanguage==="tr"?"Aradığın konu henüz bulunamadı.":"No matching topic was found.";grid.appendChild(message);}
 }
-
-function goSubjects() {
-  goHome();
-  setTimeout(() => {
-    document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
-  }, 50);
-}
-
-function goAbout() {
-  goHome();
-  setTimeout(() => {
-    document.getElementById("about").scrollIntoView({behavior:"smooth"});
-  }, 50);
-}
-
-function openSubject(key) {
-  currentSubject = key;
-  hideAll();
-
-  const subject = subjects[key];
-  document.getElementById("subjectPage").style.display = "block";
-  document.getElementById("subjectTitle").textContent = subject[currentLanguage];
-  document.getElementById("subjectSubtitle").textContent =
-    currentLanguage === "tr" ? subject.subtitleTr : subject.subtitleEn;
-
-  const grid = document.getElementById("topicGrid");
-  grid.innerHTML = "";
-
-  subject.topics.forEach((topic, index) => {
-    const name = topic[currentLanguage === "tr" ? 0 : 1];
-    const card = document.createElement("button");
-    card.className = "topic-card";
-    card.innerHTML = `<span>TOPIC ${String(index+1).padStart(2,"0")}</span><h3></h3>`;
-    card.querySelector("h3").textContent = name;
-    card.onclick = () => openLesson(key,index);
-    grid.appendChild(card);
-  });
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function openLesson(key,index) {
-  hideAll();
-  document.getElementById("lessonPage").style.display = "block";
-  document.getElementById("lessonSubject").textContent = subjects[key][currentLanguage];
-  document.getElementById("lessonTitle").textContent =
-    subjects[key].topics[index][currentLanguage === "tr" ? 0 : 1];
-
-  document.getElementById("lessonDescription").textContent =
-    currentLanguage === "tr"
-    ? "Bu konuyu adım adım keşfetmeye hazır mısın?"
-    : "Are you ready to explore this topic step by step?";
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function goBackToSubject() {
-  openSubject(currentSubject);
-}
-
-function searchContent(value) {
-  const query = value.trim().toLocaleLowerCase(
-    currentLanguage === "tr" ? "tr-TR" : "en-US"
-  );
-
-  if (!query) {
-    document.getElementById("searchResults").style.display = "none";
-    document.getElementById("homePage").style.display = "block";
-    document.getElementById("subjectPage").style.display = "none";
-    document.getElementById("lessonPage").style.display = "none";
-    return;
-  }
-
-  hideAll();
-  const section = document.getElementById("searchResults");
-  section.style.display = "block";
-  const grid = document.getElementById("resultsGrid");
-  grid.innerHTML = "";
-
-  let count = 0;
-
-  Object.keys(subjects).forEach(key => {
-    subjects[key].topics.forEach((topic,index) => {
-      const topicName = topic[currentLanguage === "tr" ? 0 : 1];
-      const subjectName = subjects[key][currentLanguage];
-
-      if ((topicName + " " + subjectName).toLocaleLowerCase(
-        currentLanguage === "tr" ? "tr-TR" : "en-US"
-      ).includes(query)) {
-        const card = document.createElement("button");
-        card.className = "topic-card";
-        card.innerHTML = `<span></span><h3></h3>`;
-        card.querySelector("span").textContent = subjectName;
-        card.querySelector("h3").textContent = topicName;
-        card.onclick = () => openLesson(key,index);
-        grid.appendChild(card);
-        count++;
-      }
-    });
-  });
-
-  if (count === 0) {
-    const message = document.createElement("p");
-    message.textContent = currentLanguage === "tr"
-      ? "Aradığın konu henüz bulunamadı."
-      : "No matching topic was found.";
-    grid.appendChild(message);
-  }
-}
-
-/* Cat eyes follow the mouse */
-document.addEventListener("mousemove", function(event) {
-  const cat = document.querySelector(".cat-stage");
-  if (!cat) return;
-
-  const rect = cat.getBoundingClientRect();
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height * .36;
-
-  const dx = event.clientX - centerX;
-  const dy = event.clientY - centerY;
-
-  const angle = Math.atan2(dy,dx);
-  const x = Math.cos(angle) * 4;
-  const y = Math.sin(angle) * 4;
-
-  document.querySelectorAll(".cat-eye").forEach(eye => {
-    eye.setAttribute("transform", `translate(${x} ${y})`);
-  });
+document.addEventListener("mousemove",event=>{
+ const cat=document.querySelector(".cat-stage");if(!cat)return;const rect=cat.getBoundingClientRect();const dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height*.36),angle=Math.atan2(dy,dx),x=Math.cos(angle)*4,y=Math.sin(angle)*4;
+ document.querySelectorAll(".cat-eye").forEach(eye=>eye.setAttribute("transform",`translate(${x} ${y})`));
 });
 
-
-// ========================================
-// VISUALMIND - TRIGONOMETRİ SİSTEMİ
-// ========================================
-
-// AŞAMA GEÇİŞLERİ
-
-function showTrigStage(stageNumber) {
-  document.querySelectorAll(".trig-stage").forEach(stage => {
-    stage.classList.remove("active");
-  });
-
-  document.getElementById("trigStage" + stageNumber).classList.add("active");
-
-  for (let i = 1; i <= 3; i++) {
-    const progress = document.getElementById("trigProgress" + i);
-    progress.classList.remove("active", "completed");
-
-    if (i < stageNumber) progress.classList.add("completed");
-    if (i === stageNumber) progress.classList.add("active");
-  }
-
-  if (stageNumber === 2) updateTrigCircle();
-  if (stageNumber === 3) resetTrigQuiz();
-  
-  document.getElementById("trigModule").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+/* TRIGONOMETRİ - AŞAMA GEÇİŞLERİ */
+function showTrigStage(stageNumber){
+ document.querySelectorAll(".trig-stage").forEach(stage=>stage.classList.remove("active"));
+ document.getElementById("trigStage"+stageNumber).classList.add("active");
+ for(let i=1;i<=3;i++){const progress=document.getElementById("trigProgress"+i);progress.classList.remove("active","completed");if(i<stageNumber)progress.classList.add("completed");if(i===stageNumber)progress.classList.add("active");}
+ if(stageNumber===2)updateTrigCircle();if(stageNumber===3)resetTrigQuiz();
+ document.getElementById("trigModule").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-// ========================================
-// 1. AŞAMA: KONTROLLÜ ANİMASYON
-// ========================================
-
-const trigScenes = [
-  {
-    title: "Açı ve çember",
-    caption: "Bir açının başlangıç kolu pozitif x eksenidir. Açımızı bu eksenden başlayarak ölçeriz.",
-    angle: 0
-  },
-  {
-    title: "Açının oluşumu",
-    caption: "Işını saat yönünün tersine döndürdüğümüzde açımız büyür. Örneğin burada 45 derecelik bir açı görüyoruz.",
-    angle: 45
-  },
-  {
-    title: "Birim çember",
-    caption: "Birim çemberin merkezi koordinat sisteminin başlangıç noktasıdır. Yarıçapı tam olarak 1 birimdir.",
-    angle: 90
-  },
-  {
-    title: "Sinüs ve kosinüs",
-    caption: "Çember üzerindeki noktanın x koordinatı kosinüsü, y koordinatı ise sinüsü verir.",
-    angle: 135
-  },
-  {
-    title: "Tanjant ve kotanjant",
-    caption: "Tanjant sinüsün kosinüse, kotanjant ise kosinüsün sinüse oranıdır. Payda sıfır olduğunda değer tanımsızdır.",
-    angle: 180
-  }
+/* 1. AŞAMA - MANUEL ANİMASYON */
+const trigScenes=[
+ {title:"Açı ve çember",caption:"Bir açının başlangıç kolu pozitif x eksenidir. Açımızı bu eksenden başlayarak ölçeriz.",angle:0},
+ {title:"Açının oluşumu",caption:"Işını saat yönünün tersine döndürdüğümüzde açımız büyür. Örneğin burada 45 derecelik bir açı görüyoruz.",angle:45},
+ {title:"Birim çember",caption:"Birim çemberin merkezi koordinat sisteminin başlangıç noktasıdır. Yarıçapı tam olarak 1 birimdir.",angle:90},
+ {title:"Sinüs ve kosinüs",caption:"Çember üzerindeki noktanın x koordinatı kosinüsü, y koordinatı ise sinüsü verir.",angle:135},
+ {title:"Tanjant ve kotanjant",caption:"Tanjant sinüsün kosinüse, kotanjant ise kosinüsün sinüse oranıdır. Payda sıfır olduğunda değer tanımsızdır.",angle:180}
 ];
-
-let trigAnimationIndex = 0;
-
-function playTrigScene(index) {
-  if (index < 0 || index >= trigScenes.length) return;
-
-  trigAnimationIndex = index;
-
-  const scene = trigScenes[index];
-
-  const ray = document.getElementById("trigAnimatedRay");
-  const caption = document.getElementById("trigAnimationCaption");
-  const sceneNumber = document.getElementById("trigSceneNumber");
-
-  if (!ray || !caption || !sceneNumber) return;
-
-  ray.style.transform = `rotate(${scene.angle}deg)`;
-
-  caption.textContent = scene.caption;
-  sceneNumber.textContent = scene.title;
-
-  const heading = document.querySelector(
-    ".trig-scene-heading span:first-child"
-  );
-
-  if (heading) {
-    heading.textContent = "SAHNE 0" + (index + 1);
-  }
-
-  const previousButton = document.getElementById("trigPrevButton");
-  const nextButton = document.getElementById("trigNextSceneButton");
-
-  if (previousButton) {
-    previousButton.disabled = index === 0;
-  }
-
-  if (nextButton) {
-    nextButton.disabled = index === trigScenes.length - 1;
-  }
+let trigAnimationIndex=0;
+function playTrigScene(index){
+ if(index<0||index>=trigScenes.length)return;trigAnimationIndex=index;const scene=trigScenes[index];
+ const ray=document.getElementById("trigAnimatedRay"),caption=document.getElementById("trigAnimationCaption"),sceneNumber=document.getElementById("trigSceneNumber");if(!ray||!caption||!sceneNumber)return;
+ ray.style.transform=`rotate(${scene.angle}deg)`;caption.textContent=scene.caption;sceneNumber.textContent=scene.title;
+ const heading=document.querySelector(".trig-scene-heading span:first-child");if(heading)heading.textContent="SAHNE 0"+(index+1);
+ const prev=document.getElementById("trigPrevButton"),next=document.getElementById("trigNextSceneButton");if(prev)prev.disabled=index===0;if(next)next.disabled=index===trigScenes.length-1;
 }
-
-function changeTrigScene(direction) {
-  const nextIndex = trigAnimationIndex + direction;
-
-  if (nextIndex < 0 || nextIndex >= trigScenes.length) return;
-
-  playTrigScene(nextIndex);
-}
-
-function replayTrigAnimation() {
-  playTrigScene(0);
-}
-
-// Boşluk tuşuyla sonraki sahneye geç
-document.addEventListener("keydown", function(event) {
-  if (event.code !== "Space") return;
-
-  const module = document.getElementById("trigModule");
-
-  if (!module || module.style.display === "none") return;
-
-  const stage = document.getElementById("trigStage1");
-
-  if (!stage || !stage.classList.contains("active")) return;
-
-  const target = event.target;
-
-  if (
-    target.tagName === "INPUT" ||
-    target.tagName === "TEXTAREA" ||
-    target.tagName === "BUTTON"
-  ) return;
-
-  event.preventDefault();
-  changeTrigScene(1);
+function changeTrigScene(direction){const next=trigAnimationIndex+direction;if(next<0||next>=trigScenes.length)return;playTrigScene(next);}
+function replayTrigAnimation(){playTrigScene(0);}
+document.addEventListener("keydown",event=>{
+ if(event.code!=="Space")return;const module=document.getElementById("trigModule"),stage=document.getElementById("trigStage1");
+ if(!module||module.style.display==="none"||!stage||!stage.classList.contains("active"))return;
+ const target=event.target;if(target.tagName==="INPUT"||target.tagName==="TEXTAREA"||target.tagName==="BUTTON")return;
+ event.preventDefault();changeTrigScene(1);
 });
 
-// Animasyon başlangıç sahnesi
-playTrigScene(0);
-
-// ========================================
-// 2. AŞAMA: BİRİM ÇEMBER LABORATUVARI
-// ========================================
-
-const trigAngleInput = document.getElementById("trigAngle");
-const trigDegreeInput = document.getElementById("trigDegreeInput");
-
-function formatTrigValue(value) {
-  if (!Number.isFinite(value)) return "Tanımsız";
-
-  if (Math.abs(value) < 0.0000001) value = 0;
-
-  return String(Math.round(value * 1000) / 1000);
+/* 2. AŞAMA - BİRİM ÇEMBER */
+const trigAngleInput=document.getElementById("trigAngle");
+const trigDegreeInput=document.getElementById("trigDegreeInput");
+function formatTrigValue(value){if(!Number.isFinite(value))return "Tanımsız";if(Math.abs(value)<0.0000001)value=0;return String(Math.round(value*1000)/1000);}
+function exactTrigValue(type,angle,decimalValue){
+ const values={
+ sin:{0:"0",30:"1/2",45:"√2/2",60:"√3/2",90:"1",120:"√3/2",135:"√2/2",150:"1/2",180:"0",210:"-1/2",225:"-√2/2",240:"-√3/2",270:"-1",300:"-√3/2",315:"-√2/2",330:"-1/2",360:"0"},
+ cos:{0:"1",30:"√3/2",45:"√2/2",60:"1/2",90:"0",120:"-1/2",135:"-√2/2",150:"-√3/2",180:"-1",210:"-√3/2",225:"-√2/2",240:"-1/2",270:"0",300:"1/2",315:"√2/2",330:"√3/2",360:"1"},
+ tan:{0:"0",30:"√3/3",45:"1",60:"√3",90:"Tanımsız",120:"-√3",135:"-1",150:"-√3/3",180:"0",210:"√3/3",225:"1",240:"√3",270:"Tanımsız",300:"-√3",315:"-1",330:"-√3/3",360:"0"},
+ cot:{0:"Tanımsız",30:"√3",45:"1",60:"√3/3",90:"0",120:"-√3/3",135:"-1",150:"-√3",180:"Tanımsız",210:"√3",225:"1",240:"√3/3",270:"0",300:"-√3/3",315:"-1",330:"-√3",360:"Tanımsız"}
+ };
+ const special=values[type][angle];return special!==undefined?special:formatTrigValue(decimalValue);
+}
+function updateTrigCircle(){
+ if(!trigAngleInput||!trigDegreeInput)return;let angle=Number(trigDegreeInput.value);if(!Number.isFinite(angle))return;angle=Math.max(0,Math.min(360,angle));
+ const radians=angle*Math.PI/180,sin=Math.sin(radians),cos=Math.cos(radians),tangent=Math.abs(cos)<0.0000001?NaN:sin/cos,cotangent=Math.abs(sin)<0.0000001?NaN:cos/sin;
+ const x=160+110*cos,y=160-110*sin;trigAngleInput.value=angle;trigDegreeInput.value=angle;
+ const point=document.getElementById("trigPoint"),radius=document.getElementById("trigRadius"),sinLine=document.getElementById("trigSinLine"),cosLine=document.getElementById("trigCosLine");
+ if(point){point.setAttribute("cx",x);point.setAttribute("cy",y);}if(radius){radius.setAttribute("x2",x);radius.setAttribute("y2",y);}
+ if(cosLine){cosLine.setAttribute("x2",x);cosLine.setAttribute("y2",160);}if(sinLine){sinLine.setAttribute("x1",x);sinLine.setAttribute("y1",160);sinLine.setAttribute("x2",x);sinLine.setAttribute("y2",y);}
+ document.getElementById("trigAngleValue").textContent=angle+"°";
+ document.getElementById("trigSinValue").textContent=exactTrigValue("sin",angle,sin);
+ document.getElementById("trigCosValue").textContent=exactTrigValue("cos",angle,cos);
+ document.getElementById("trigTanValue").textContent=exactTrigValue("tan",angle,tangent);
+ document.getElementById("trigCotValue").textContent=exactTrigValue("cot",angle,cotangent);
+ const explanation=document.getElementById("trigMathExplanation");if(explanation)explanation.textContent=angle+"° için sinüs = "+exactTrigValue("sin",angle,sin)+", kosinüs = "+exactTrigValue("cos",angle,cos)+", tanjant = "+exactTrigValue("tan",angle,tangent)+" ve kotanjant = "+exactTrigValue("cot",angle,cotangent)+".";
+}
+function setTrigAngle(angle){trigDegreeInput.value=angle;updateTrigCircle();}
+if(trigAngleInput&&trigDegreeInput){
+ trigAngleInput.addEventListener("input",()=>{trigDegreeInput.value=trigAngleInput.value;updateTrigCircle();});
+ trigDegreeInput.addEventListener("input",()=>{let value=Number(trigDegreeInput.value);if(Number.isFinite(value)){value=Math.max(0,Math.min(360,value));trigAngleInput.value=value;updateTrigCircle();}});
+ trigDegreeInput.addEventListener("change",()=>{if(trigDegreeInput.value==="")trigDegreeInput.value=0;updateTrigCircle();});
+ updateTrigCircle();
 }
 
-// Özel açıların tam değerleri
-function exactTrigValue(type, angle, decimalValue) {
-  const values = {
-    sin: {
-      0: "0",
-      30: "1/2",
-      45: "√2/2",
-      60: "√3/2",
-      90: "1",
-      120: "√3/2",
-      135: "√2/2",
-      150: "1/2",
-      180: "0",
-      210: "-1/2",
-      225: "-√2/2",
-      240: "-√3/2",
-      270: "-1",
-      300: "-√3/2",
-      315: "-√2/2",
-      330: "-1/2",
-      360: "0"
-    },
-
-    cos: {
-      0: "1",
-      30: "√3/2",
-      45: "√2/2",
-      60: "1/2",
-      90: "0",
-      120: "-1/2",
-      135: "-√2/2",
-      150: "-√3/2",
-      180: "-1",
-      210: "-√3/2",
-      225: "-√2/2",
-      240: "-1/2",
-      270: "0",
-      300: "1/2",
-      315: "√2/2",
-      330: "√3/2",
-      360: "1"
-    },
-
-    tan: {
-      0: "0",
-      30: "√3/3",
-      45: "1",
-      60: "√3",
-      90: "Tanımsız",
-      120: "-√3",
-      135: "-1",
-      150: "-√3/3",
-      180: "0",
-      210: "√3/3",
-      225: "1",
-      240: "√3",
-      270: "Tanımsız",
-      300: "-√3",
-      315: "-1",
-      330: "-√3/3",
-      360: "0"
-    },
-
-    cot: {
-      0: "Tanımsız",
-      30: "√3",
-      45: "1",
-      60: "√3/3",
-      90: "0",
-      120: "-√3/3",
-      135: "-1",
-      150: "-√3",
-      180: "Tanımsız",
-      210: "√3",
-      225: "1",
-      240: "√3/3",
-      270: "0",
-      300: "-√3/3",
-      315: "-1",
-      330: "-√3",
-      360: "Tanımsız"
-    }
-  };
-
-  const special = values[type][angle];
-
-  if (special !== undefined) return special;
-
-  return formatTrigValue(decimalValue);
-}
-// ========================================
-// 3. AŞAMA: TEST SİSTEMİ
-// ========================================
-
-const trigQuestions = [
-  {
-    question: "sin(30°) değeri kaçtır?",
-    options: ["1/2", "√3/2", "1", "0"],
-    answer: 0,
-    explanation: "30° açısının sinüs değeri 1/2'dir."
-  },
-  {
-    question: "cos(60°) değeri kaçtır?",
-    options: ["√3/2", "1/2", "0", "1"],
-    answer: 1,
-    explanation: "60° açısının kosinüs değeri 1/2'dir."
-  },
-  {
-    question: "tan(45°) değeri kaçtır?",
-    options: ["0", "√3", "1", "1/2"],
-    answer: 2,
-    explanation: "tan(45°) = sin(45°) / cos(45°) = 1'dir."
-  },
-  {
-    question: "sin(90°) değeri kaçtır?",
-    options: ["0", "1/2", "1", "-1"],
-    answer: 2,
-    explanation: "90° açısında sinüs değeri 1 olur."
-  },
-  {
-    question: "cos(180°) değeri kaçtır?",
-    options: ["1", "0", "-1", "1/2"],
-    answer: 2,
-    explanation: "180° açısında kosinüs değeri -1'dir."
-  },
-  {
-    question: "cot(45°) değeri kaçtır?",
-    options: ["0", "1", "√3", "Tanımsız"],
-    answer: 1,
-    explanation: "cot(45°) = cos(45°) / sin(45°) = 1'dir."
-  },
-  {
-    question: "tan(90°) için hangisi doğrudur?",
-    options: ["0", "1", "-1", "Tanımsız"],
-    answer: 3,
-    explanation: "Tanjant sinüsün kosinüse oranıdır. 90°'de kosinüs sıfır olduğu için tanjant tanımsızdır."
-  },
-  {
-    question: "cot(0°) için hangisi doğrudur?",
-    options: ["0", "1", "-1", "Tanımsız"],
-    answer: 3,
-    explanation: "Kotanjant kosinüsün sinüse oranıdır. 0°'de sinüs sıfır olduğu için kotanjant tanımsızdır."
-  },
-  {
-    question: "Birim çemberin yarıçapı kaç birimdir?",
-    options: ["2", "0", "1", "3"],
-    answer: 2,
-    explanation: "Birim çemberin yarıçapı tanım gereği 1 birimdir."
-  },
-  {
-    question: "cos(0°) değeri kaçtır?",
-    options: ["0", "1", "-1", "1/2"],
-    answer: 1,
-    explanation: "0° açısında çember üzerindeki nokta (1, 0) olduğundan kosinüs 1'dir."
-  }
+/* 3. AŞAMA - TEST */
+const trigQuestions=[
+ {question:"sin(30°) değeri kaçtır?",options:["1/2","√3/2","1","0"],answer:0,explanation:"30° açısının sinüs değeri 1/2'dir."},
+ {question:"cos(60°) değeri kaçtır?",options:["√3/2","1/2","0","1"],answer:1,explanation:"60° açısının kosinüs değeri 1/2'dir."},
+ {question:"tan(45°) değeri kaçtır?",options:["0","√3","1","1/2"],answer:2,explanation:"tan(45°) = sin(45°) / cos(45°) = 1'dir."},
+ {question:"sin(90°) değeri kaçtır?",options:["0","1/2","1","-1"],answer:2,explanation:"90° açısında sinüs değeri 1 olur."},
+ {question:"cos(180°) değeri kaçtır?",options:["1","0","-1","1/2"],answer:2,explanation:"180° açısında kosinüs değeri -1'dir."},
+ {question:"cot(45°) değeri kaçtır?",options:["0","1","√3","Tanımsız"],answer:1,explanation:"cot(45°) = cos(45°) / sin(45°) = 1'dir."},
+ {question:"tan(90°) için hangisi doğrudur?",options:["0","1","-1","Tanımsız"],answer:3,explanation:"90°'de kosinüs sıfır olduğu için tanjant tanımsızdır."},
+ {question:"cot(0°) için hangisi doğrudur?",options:["0","1","-1","Tanımsız"],answer:3,explanation:"0°'de sinüs sıfır olduğu için kotanjant tanımsızdır."},
+ {question:"Birim çemberin yarıçapı kaç birimdir?",options:["2","0","1","3"],answer:2,explanation:"Birim çemberin yarıçapı tanım gereği 1 birimdir."},
+ {question:"cos(0°) değeri kaçtır?",options:["0","1","-1","1/2"],answer:1,explanation:"0° açısında çember üzerindeki nokta (1, 0) olduğundan kosinüs 1'dir."}
 ];
-
-let trigCurrentQuestion = 0;
-let trigAnswers = [];
-let trigSelectedAnswer = null;
-
-function resetTrigQuiz() {
-  const results = document.getElementById("trigQuizResults");
-  const quiz = document.getElementById("trigQuiz");
-
-  if (results) results.style.display = "none";
-  if (quiz) quiz.style.display = "block";
-
-  trigCurrentQuestion = 0;
-  trigAnswers = [];
-  trigSelectedAnswer = null;
-
-  renderTrigQuestion();
+let trigCurrentQuestion=0,trigAnswers=[],trigSelectedAnswer=null;
+function resetTrigQuiz(){document.getElementById("trigQuizResults").style.display="none";document.getElementById("trigQuiz").style.display="block";trigCurrentQuestion=0;trigAnswers=[];trigSelectedAnswer=null;renderTrigQuestion();}
+function renderTrigQuestion(){
+ const current=trigQuestions[trigCurrentQuestion];if(!current)return;
+ document.getElementById("trigQuestion").textContent=(trigCurrentQuestion+1)+". Soru: "+current.question;
+ document.getElementById("trigQuizCounter").textContent="Soru "+(trigCurrentQuestion+1)+" / "+trigQuestions.length;
+ document.getElementById("trigQuizScore").textContent="Cevaplanan: "+trigAnswers.length;
+ document.getElementById("trigQuizProgressFill").style.width=(trigAnswers.length/trigQuestions.length*100)+"%";
+ const area=document.getElementById("trigQuizOptions");area.innerHTML="";
+ current.options.forEach((option,index)=>{const button=document.createElement("button");button.type="button";button.className="trig-quiz-option";button.textContent=option;button.addEventListener("click",()=>{trigSelectedAnswer=index;area.querySelectorAll("button").forEach(item=>item.classList.remove("selected"));button.classList.add("selected");});area.appendChild(button);});
+ document.getElementById("trigQuizFeedback").textContent="";
+ document.getElementById("trigNextButton").textContent=trigCurrentQuestion===trigQuestions.length-1?"Testi bitir":"Sonraki soru";
 }
-
-function renderTrigQuestion() {
-  const current = trigQuestions[trigCurrentQuestion];
-
-  if (!current) return;
-
-  document.getElementById("trigQuestion").textContent =
-    (trigCurrentQuestion + 1) + ". Soru: " + current.question;
-
-  document.getElementById("trigQuizCounter").textContent =
-    "Soru " + (trigCurrentQuestion + 1) + " / " + trigQuestions.length;
-
-  document.getElementById("trigQuizScore").textContent =
-    "Cevaplanan: " + trigAnswers.length;
-
-  document.getElementById("trigQuizProgressFill").style.width =
-    (trigAnswers.length / trigQuestions.length * 100) + "%";
-
-  const optionsArea = document.getElementById("trigQuizOptions");
-  optionsArea.innerHTML = "";
-
-  current.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "trig-quiz-option";
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      trigSelectedAnswer = index;
-
-      optionsArea.querySelectorAll("button").forEach(item => {
-        item.classList.remove("selected");
-      });
-
-      button.classList.add("selected");
-    });
-
-    optionsArea.appendChild(button);
-  });
-
-  document.getElementById("trigQuizFeedback").textContent = "";
-
-  document.getElementById("trigNextButton").textContent =
-    trigCurrentQuestion === trigQuestions.length - 1
-      ? "Testi bitir"
-      : "Sonraki soru";
+function nextTrigQuestion(){
+ if(trigSelectedAnswer===null){document.getElementById("trigQuizFeedback").textContent="Devam etmek için bir cevap seçmelisin.";return;}
+ trigAnswers.push({questionIndex:trigCurrentQuestion,selected:trigSelectedAnswer});trigSelectedAnswer=null;
+ if(trigCurrentQuestion<trigQuestions.length-1){trigCurrentQuestion++;renderTrigQuestion();}else showTrigResults();
 }
-
-
-function nextTrigQuestion() {
-  if (trigSelectedAnswer === null) {
-    document.getElementById("trigQuizFeedback").textContent =
-      "Devam etmek için bir cevap seçmelisin.";
-    return;
-  }
-
-  trigAnswers.push({
-    questionIndex: trigCurrentQuestion,
-    selected: trigSelectedAnswer
-  });
-
-  trigSelectedAnswer = null;
-
-  if (trigCurrentQuestion < trigQuestions.length - 1) {
-    trigCurrentQuestion++;
-    renderTrigQuestion();
-  } else {
-    showTrigResults();
-  }
+function showTrigResults(){
+ document.getElementById("trigQuiz").style.display="none";document.getElementById("trigQuizResults").style.display="block";
+ let correct=0,wrong=[];trigAnswers.forEach(answer=>{const question=trigQuestions[answer.questionIndex];if(answer.selected===question.answer)correct++;else wrong.push({question,selected:answer.selected});});
+ document.getElementById("trigCorrectCount").textContent=correct;document.getElementById("trigWrongCount").textContent=wrong.length;
+ document.getElementById("trigResultMessage").textContent="Toplam "+trigQuestions.length+" sorudan "+correct+" tanesini doğru, "+wrong.length+" tanesini yanlış cevapladın.";
+ const explanations=document.getElementById("trigWrongExplanations");explanations.innerHTML="";
+ if(wrong.length===0){explanations.innerHTML="<p>Mükemmel! Bütün soruları doğru cevapladın.</p>";}
+ else{wrong.forEach((item,index)=>{const card=document.createElement("div");card.className="trig-wrong-item";const title=document.createElement("h4");title.textContent="Yanlış cevaplanan soru "+(index+1);const q=document.createElement("p");q.textContent=item.question.question;const selected=document.createElement("p");selected.textContent="Senin cevabın: "+item.question.options[item.selected];const correctAnswer=document.createElement("p");correctAnswer.textContent="Doğru cevap: "+item.question.options[item.question.answer];const explanation=document.createElement("p");explanation.textContent=item.question.explanation;card.append(title,q,selected,correctAnswer,explanation);explanations.appendChild(card);});}
+ document.getElementById("trigReviewSuggestion").style.display=wrong.length>0?"block":"none";document.getElementById("trigQuizProgressFill").style.width="100%";
 }
-
-function showTrigResults() {
-  document.getElementById("trigQuiz").style.display = "none";
-  document.getElementById("trigQuizResults").style.display = "block";
-
-  let correct = 0;
-  let wrong = [];
-
-  trigAnswers.forEach(answer => {
-    const question = trigQuestions[answer.questionIndex];
-
-    if (answer.selected === question.answer) {
-      correct++;
-    } else {
-      wrong.push({
-        question: question,
-        selected: answer.selected
-      });
-    }
-  });
-
-  document.getElementById("trigCorrectCount").textContent = correct;
-  document.getElementById("trigWrongCount").textContent = wrong.length;
-
-  document.getElementById("trigResultMessage").textContent =
-    "Toplam " + trigQuestions.length + " sorudan " + correct +
-    " tanesini doğru, " + wrong.length + " tanesini yanlış cevapladın.";
-
-  const explanations = document.getElementById("trigWrongExplanations");
-  explanations.innerHTML = "";
-
-  if (wrong.length === 0) {
-    explanations.innerHTML =
-      "<p>Mükemmel! Bütün soruları doğru cevapladın.</p>";
-  } else {
-    wrong.forEach((item, index) => {
-      const card = document.createElement("div");
-      card.className = "trig-wrong-item";
-
-      const title = document.createElement("h4");
-      title.textContent = "Yanlış cevaplanan soru " + (index + 1);
-
-      const questionText = document.createElement("p");
-      questionText.textContent = item.question.question;
-
-      const selectedText = document.createElement("p");
-      selectedText.textContent =
-        "Senin cevabın: " + item.question.options[item.selected];
-
-      const correctText = document.createElement("p");
-      correctText.textContent =
-        "Doğru cevap: " + item.question.options[item.question.answer];
-
-      const explanation = document.createElement("p");
-      explanation.textContent = item.question.explanation;
-
-      card.append(title, questionText, selectedText, correctText, explanation);
-      explanations.appendChild(card);
-    });
-  }
-
-  document.getElementById("trigReviewSuggestion").style.display =
-    wrong.length > 0 ? "block" : "none";
-
-  document.getElementById("trigQuizProgressFill").style.width = "100%";
-}
-
-function restartTrigQuiz() {
-  resetTrigQuiz();
-}
-
-
-// ========================================
-// DERS SAYFASI ENTEGRASYONU
-// ========================================
-
-const originalTrigOpenLesson = openLesson;
-
-openLesson = function(key, index) {
-  originalTrigOpenLesson(key, index);
-
-  const module = document.getElementById("trigModule");
-
-  if (!module) return;
-
-  const isTrigonometry = key === "math" && index === 0;
-
-  module.style.display = isTrigonometry ? "block" : "none";
-
-  const placeholder = document.querySelector(
-    "#lessonPage .lesson-box p[data-tr]"
-  );
-
-  if (placeholder) {
-    placeholder.style.display = isTrigonometry ? "none" : "";
-  }
-
-  if (isTrigonometry) {
-    showTrigStage(1);
-    replayTrigAnimation();
-  } else {
-    clearInterval(trigAnimationTimer);
-  }
-};
-
-
+function restartTrigQuiz(){resetTrigQuiz();}
 </script>
-
 </body>
 </html>
