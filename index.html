@@ -21,8 +21,8 @@ header{width:100%;padding:22px 6%;display:flex;align-items:center;justify-conten
 nav{display:flex;align-items:center;gap:30px}
 nav a{text-decoration:none;color:var(--dark);font-size:14px;font-weight:700;transition:.2s}
 nav a:hover{color:#d47b3b}
-.header-right{display:flex;align-items:center;gap:12px}
-.search{width:210px;height:42px;border:1px solid rgba(25,78,74,.18);border-radius:30px;display:flex;align-items:center;padding:0 14px;gap:8px;background:rgba(255,255,255,.48)}
+.header-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.search{flex:0 1 240px;min-width:140px;height:42px;border:1px solid rgba(25,78,74,.18);border-radius:30px;display:flex;align-items:center;padding:0 14px;gap:8px;background:rgba(255,255,255,.48)}
 .search input{width:100%;border:0;outline:0;background:transparent;color:var(--dark);font-size:12px}
 .search input::placeholder{color:#66877e}
 .language{background:var(--dark);color:white;border:0;border-radius:30px;padding:11px 15px;font-weight:700;font-size:12px}
@@ -247,6 +247,8 @@ footer{flex-direction:column;text-align:center}
 
 <body>
 
+<header>
+  <div class="logo">Visual<span>Mind.</span></div>
     <nav>
     <a href="#" onclick="goHome();return false" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
     <a href="#subjects" onclick="goSubjects()" data-tr="Dersler" data-en="Subjects">Dersler</a>
@@ -625,7 +627,7 @@ footer{flex-direction:column;text-align:center}
 
 <footer>
   <div class="logo">Visual<span>Mind.</span></div>
-  <p>© 2026 VisualMind · Learn visually, think differently.</p>
+   <p data-tr="© 2026 VisualMind · Görsel öğren, farklı düşün." data-en="© 2026 VisualMind · Learn visually, think differently.">© 2026 VisualMind · Görsel öğren, farklı düşün.</p>
 </footer>
 
 <script>
@@ -2503,6 +2505,29 @@ const chemistryModuleHTML = `
 lessonBox.insertAdjacentHTML("beforeend", chemistryModuleHTML);
 
 /* ================= CHEMISTRY MODULE JAVASCRIPT ================= */
+    function chemIsTR(){return currentLanguage==="tr";}
+function chemL(tr,en){return currentLanguage==="tr"?tr:en;}
+const chemScenesTR=[
+{title:"1. Atom Nedir?",text:"Etrafımızdaki her şey maddeden oluşur. Madde, kimyasal elementlerin temel birimleri olan atomlardan meydana gelir. Atomlar proton, nötron ve elektron adı verilen daha küçük parçacıklar içerir."},
+{title:"2. Dalton Atom Modeli",text:"John Dalton, maddenin atom adı verilen çok küçük parçacıklardan oluştuğunu öne sürdü. Atomları katı ve bölünemez küreler olarak gösterdi. Günümüzde atomların daha küçük parçacıklar içerdiğini biliyoruz."},
+{title:"3. Thomson Modeli",text:"J. J. Thomson elektronu keşfetti. Üzümlü kek modelini önerdi: negatif yüklü elektronlar, pozitif yüklü bir kürenin içine gömülüdür."},
+{title:"4. Rutherford Modeli",text:"Rutherford'un deneyleri, atomun çok küçük, yoğun ve pozitif yüklü bir çekirdeğe sahip olduğunu gösterdi. Atom hacminin büyük kısmı boşluktur."},
+{title:"5. Bohr Modeli",text:"Niels Bohr, elektronların çekirdek çevresinde belirli enerji düzeylerinde bulunduğunu öne sürdü. Bu basitleştirilmiş katman modeli, elektron dizilimini anlamak için yararlıdır."},
+{title:"6. Modern Atom Modeli",text:"Modern atom teorisi elektronları orbitaller ve olasılık dağılımlarıyla açıklar. Elektronlar sabit dairesel yörüngelerde dönen küçük gezegenler değildir. Orbital adı verilen bölgelerde bulunurlar."}
+];
+const chemElementsTR=[null,"Hidrojen","Helyum","Lityum","Berilyum","Bor","Karbon","Azot","Oksijen","Flor","Neon","Sodyum","Magnezyum","Alüminyum","Silisyum","Fosfor","Kükürt","Klor","Argon","Potasyum","Kalsiyum"];
+const chemQuestionsTR=[
+{q:"Hangi parçacık pozitif elektrik yüküne sahiptir?",a:["Elektron","Nötron","Proton","Foton"],e:"Protonlar pozitif (+1) yüklüdür ve çekirdekte bulunur."},
+{q:"Hangi atom altı parçacığın elektrik yükü yoktur?",a:["Proton","Nötron","Elektron","İyon"],e:"Nötronlar elektriksel olarak nötr olup çekirdekte bulunur."},
+{q:"Elektronlar atomun neresinde bulunur?",a:["Protonların içinde","Çekirdekte","Çekirdek çevresindeki orbitallerde","Nötronların içinde"],e:"Elektronlar, çekirdeğin çevresinde bulunma olasılıklarının yüksek olduğu bölgeler olan orbitallerde yer alır."},
+{q:"Bir elementin atom numarasını ne belirler?",a:["Nötron sayısı","Proton sayısı","Elektron ve nötron sayısı","Kütle numarası"],e:"Atom numarası, çekirdekteki proton sayısına eşittir."},
+{q:"Kütle numarası nasıl hesaplanır?",a:["Proton + elektron","Nötron + elektron","Proton + nötron","Proton − nötron"],e:"Kütle numarası, proton ve nötronların toplam sayısıdır."},
+{q:"Nötr bir atomun 8 protonu vardır. Kaç elektronu vardır?",a:["6","7","8","10"],e:"Nötr bir atomda proton ve elektron sayıları eşittir."},
+{q:"Bir atom elektron kaybederse ne olur?",a:["Pozitif iyon olur","Negatif iyon olur","Atom numarası azalır","Nötron olur"],e:"Negatif yüklü elektronların kaybı atomu toplamda pozitif yüklü bırakır."},
+{q:"İzotop nedir?",a:["Proton sayıları farklı atomlar","Proton sayıları aynı, nötron sayıları farklı atomlar","Elektronu olmayan atomlar","Yalnızca kütle numaraları aynı olan atomlar"],e:"İzotoplar, proton sayısı aynı ancak nötron sayısı farklı olan aynı elemente ait atomlardır."},
+{q:"Hangi parçacıklar çekirdekte bulunur?",a:["Yalnızca elektronlar","Proton ve nötronlar","Yalnızca nötronlar","Elektronlar ve protonlar"],e:"Çekirdek proton ve nötron içerir. Elektronlar çekirdeğin dışındaki bölgelerde bulunur."},
+{q:"Basitleştirilmiş Bohr modelinde ilk katman en fazla kaç elektron alabilir?",a:["2","4","8","18"],e:"İlk enerji düzeyi en fazla 2 elektron alabilir."}
+];
 const chemScenes = [
 {
 title:"1. What is an Atom?",
@@ -2603,17 +2628,18 @@ function chemBuildAtom() {
  svg+="</svg>";
  document.getElementById("chemAtomVisual").innerHTML=svg;
 
- const chargeText=charge===0?"Neutral atom":charge>0?"Positive ion (cation)":"Negative ion (anion)";
+ const chargeText=charge===0?chemL("Nötr atom","Neutral atom"):charge>0?chemL("Pozitif iyon (katyon)","Positive ion (cation)"):chemL("Negatif iyon (anyon)","Negative ion (anion)");
+ const elementName=chemIsTR()?chemElementsTR[p]:element[1];
  const chargeLabel=charge===0?"0":charge>0?"+"+charge:charge;
 
  document.getElementById("chemAtomResult").innerHTML=`
- <strong>Element:</strong> ${element[1]} (${element[0]})<br>
- <strong>Atomic number:</strong> ${p}<br>
- <strong>Mass number:</strong> ${mass}<br>
- <strong>Charge:</strong> ${chargeLabel}<br>
- <strong>Type:</strong> ${chargeText}<br>
- <strong>Electron arrangement:</strong> ${shellCounts.filter(x=>x>0).join(" – ")||"No electrons"}`;
-}
+
+ <strong>Element:</strong> ${elementName} (${element[0]})<br>
+ <strong>${chemL("Atom numarası:","Atomic number:")}</strong> ${p}<br>
+ <strong>${chemL("Kütle numarası:","Mass number:")}</strong> ${mass}<br>
+ <strong>${chemL("Yük:","Charge:")}</strong> ${chargeLabel}<br>
+ <strong>${chemL("Tür:","Type:")}</strong> ${chargeText}<br>
+ <strong>${chemL("Elektron dizilimi:","Electron arrangement:")}</strong> ${shellCounts.filter(x=>x>0).join(" – ")||chemL("Elektron yok","No electrons")}`;
 
 const chemQuestions=[
 {q:"Which particle has a positive electric charge?",a:["Electron","Neutron","Proton","Photon"],c:2,e:"Protons have a positive (+1) charge and are located in the nucleus."},
@@ -2633,16 +2659,21 @@ let chemCorrectAnswers=0;
 let chemAnswered=false;
 
 function chemRenderQuestion(){
+let chemLastIndex=-1;
+
+function chemRenderQuestion(){
  const q=chemQuestions[chemQuestionIndex];
+ const tq=chemIsTR()?chemQuestionsTR[chemQuestionIndex]:q;
  chemAnswered=false;
- document.getElementById("chemQuestionNumber").textContent=`Question ${chemQuestionIndex+1} / ${chemQuestions.length}`;
- document.getElementById("chemScore").textContent=`Score: ${chemCorrectAnswers}`;
+ document.getElementById("chemQuestionNumber").textContent=`${chemL("Soru","Question")} ${chemQuestionIndex+1} / ${chemQuestions.length}`;
+ document.getElementById("chemScore").textContent=`${chemL("Puan","Score")}: ${chemCorrectAnswers}`;
  document.getElementById("chemQuizProgress").style.width=((chemQuestionIndex+1)/chemQuestions.length*100)+"%";
- document.getElementById("chemQuestion").textContent=q.q;
+ document.getElementById("chemQuestion").textContent=tq.q;
  document.getElementById("chemFeedback").style.display="none";
  document.getElementById("chemQuizNext").disabled=true;
+ document.getElementById("chemQuizNext").textContent=chemL("Sonraki Soru →","Next Question →");
  document.getElementById("chemOptions").innerHTML="";
- q.a.forEach((answer,index)=>{
+ tq.a.forEach((answer,index)=>{
   const button=document.createElement("button");
   button.className="chem-option";
   button.textContent=answer;
@@ -2651,10 +2682,12 @@ function chemRenderQuestion(){
  });
 }
 
-function chemSelectAnswer(index){
+function chemSelectAnswer(index,replay){
  if(chemAnswered)return;
  chemAnswered=true;
+ chemLastIndex=index;
  const q=chemQuestions[chemQuestionIndex];
+ const tq=chemIsTR()?chemQuestionsTR[chemQuestionIndex]:q;
  const buttons=document.querySelectorAll("#chemOptions .chem-option");
  buttons.forEach((button,i)=>{
   button.disabled=true;
@@ -2664,27 +2697,32 @@ function chemSelectAnswer(index){
  const feedback=document.getElementById("chemFeedback");
  feedback.style.display="block";
  if(index===q.c){
-  chemCorrectAnswers++;
-  feedback.innerHTML=`<strong>✓ Correct!</strong><br>${q.e}`;
+  if(!replay)chemCorrectAnswers++;
+  feedback.innerHTML=`<strong>${chemL("✓ Doğru!","✓ Correct!")}</strong><br>${tq.e}`;
  }else{
-  feedback.innerHTML=`<strong>Not quite!</strong><br>Correct answer: <strong>${q.a[q.c]}</strong><br>${q.e}`;
+  feedback.innerHTML=`<strong>${chemL("Tam olmadı!","Not quite!")}</strong><br>${chemL("Doğru cevap:","Correct answer:")} <strong>${tq.a[q.c]}</strong><br>${tq.e}`;
  }
- document.getElementById("chemScore").textContent=`Score: ${chemCorrectAnswers}`;
+ document.getElementById("chemScore").textContent=`${chemL("Puan","Score")}: ${chemCorrectAnswers}`;
  document.getElementById("chemQuizNext").disabled=false;
- document.getElementById("chemQuizNext").textContent=chemQuestionIndex===chemQuestions.length-1?"See Results →":"Next Question →";
+ document.getElementById("chemQuizNext").textContent=chemQuestionIndex===chemQuestions.length-1?chemL("Sonuçları Gör →","See Results →"):chemL("Sonraki Soru →","Next Question →");
 }
 
-function chemNextQuestion(){
+function chemShowFinal(){
+ document.getElementById("chemQuizArea").style.display="none";
+ document.getElementById("chemQuizResult").style.display="block";
+ document.getElementById("chemFinalScore").textContent=chemCorrectAnswers+"/10";
+ const c=chemCorrectAnswers;
+ document.getElementById("chemFinalMessage").textContent=
+  c>=9?chemL("Harika iş! Atomun yapısını çok iyi anlamışsın.","Excellent work! You have a strong understanding of atomic structure."):
+  c>=7?chemL("Güzel iş! Atomun yapısına alışmaya başladın.","Great job! You are getting familiar with the structure of atoms."):
+  c>=5?chemL("İyi bir çaba! Açıklamaları gözden geçirip tekrar dene.","Good effort! Review the explanations and try again."):
+  chemL("Keşfetmeye devam et! Dersi tekrar incele ve testi yeniden dene.","Keep exploring! Review the lesson and give the quiz another try.");
+}
+
+function document.getElementById("chemNext").textContent=chemCurrentScene===chemScenes.length-1?chemL("Bitir ✓","Finish ✓"):chemL("Sonraki →","Next →");
  if(!chemAnswered)return;
  chemQuestionIndex++;
- if(chemQuestionIndex>=chemQuestions.length){
-  document.getElementById("chemQuizArea").style.display="none";
-  document.getElementById("chemQuizResult").style.display="block";
-  document.getElementById("chemFinalScore").textContent=chemCorrectAnswers+"/10";
-  let message=chemCorrectAnswers>=9?"Excellent work! You have a strong understanding of atomic structure.":chemCorrectAnswers>=7?"Great job! You are getting familiar with the structure of atoms.":chemCorrectAnswers>=5?"Good effort! Review the explanations and try again.":"Keep exploring! Review the lesson and give the quiz another try.";
-  document.getElementById("chemFinalMessage").textContent=message;
-  return;
- }
+ if(chemQuestionIndex>=chemQuestions.length){chemShowFinal();return;}
  chemRenderQuestion();
 }
 
@@ -2697,6 +2735,14 @@ function chemRestartQuiz(){
  chemRenderQuestion();
 }
 
+function chemRefresh(){
+ chemRenderScene();
+ chemBuildAtom();
+ if(document.getElementById("chemQuizResult").style.display==="block"){chemShowFinal();return;}
+ const wasAnswered=chemAnswered,idx=chemLastIndex;
+ chemRenderQuestion();
+ if(wasAnswered)chemSelectAnswer(idx,true);
+}
 function chemSetStage(stage){
  [1,2,3].forEach(number=>{
   document.getElementById("chemStage"+number).style.display=number===stage?"block":"none";
