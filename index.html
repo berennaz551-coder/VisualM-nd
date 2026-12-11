@@ -492,6 +492,209 @@ footer p { font-size: 12px; opacity: .7; }
   .about h2 { font-size: 34px; }
   footer { flex-direction: column; text-align: center; }
 }
+/* ===== VISUALMIND TRIGONOMETRİ ===== */
+
+#trigModule {
+  width: 100%;
+  margin-top: 32px;
+  animation: trigAppear .6s ease;
+}
+
+@keyframes trigAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trig-intro {
+  padding: 34px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e4f3ed, #f5eee3);
+}
+
+.trig-label,
+.trig-step {
+  display: inline-block;
+  color: #56877a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.trig-intro h2 {
+  margin: 14px 0;
+  color: #214d45;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.trig-intro p {
+  color: #61766e;
+  line-height: 1.8;
+}
+
+.trig-card {
+  padding: 28px;
+  margin-bottom: 22px;
+  border: 1px solid #e5eee9;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(40, 80, 65, .06);
+}
+
+.trig-card h3 {
+  margin: 12px 0;
+  color: #28564c;
+  font-size: 22px;
+}
+
+.trig-card p {
+  color: #687b73;
+  line-height: 1.8;
+}
+
+.trig-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  padding: 12px;
+  max-width: 360px;
+  border-radius: 20px;
+  background: #f3f8f5;
+}
+
+.trig-visual svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+}
+
+#trigRadius,
+#trigPoint {
+  transition: all .15s ease;
+}
+
+#trigAngle {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  accent-color: #df8b49;
+  cursor: pointer;
+}
+
+.trig-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.trig-values div {
+  padding: 16px 8px;
+  text-align: center;
+  border-radius: 14px;
+  background: #edf5f0;
+}
+
+.trig-values small {
+  display: block;
+  margin-bottom: 7px;
+  color: #71877c;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.trig-values strong {
+  color: #28564c;
+  font-size: 20px;
+}
+
+.trig-hint {
+  padding: 12px 15px;
+  border-left: 3px solid #dfaa73;
+  border-radius: 8px;
+  background: #faf5ed;
+}
+
+.trig-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.trig-options button,
+#trigNextButton {
+  padding: 14px 18px;
+  border: 1px solid #dce9e1;
+  border-radius: 12px;
+  background: #f2f7f3;
+  color: #315b50;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.trig-options button:hover,
+#trigNextButton:hover {
+  background: #dceee4;
+  transform: translateY(-2px);
+}
+
+.trig-options button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.trig-options button.correct {
+  border-color: #65a989;
+  background: #e1f3e8;
+}
+
+.trig-options button.wrong {
+  border-color: #d99b86;
+  background: #fae9e3;
+}
+
+#trigActivityFeedback,
+#trigQuizFeedback {
+  min-height: 24px;
+  margin-top: 15px;
+  font-weight: 700;
+}
+
+#trigNextButton {
+  margin-top: 12px;
+  background: #285c50;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .trig-intro,
+  .trig-card {
+    padding: 20px;
+  }
+
+  .trig-options {
+    grid-template-columns: 1fr;
+  }
+
+  .trig-values {
+    gap: 7px;
+  }
+
+  .trig-values strong {
+    font-size: 16px;
+  }
+}
+
 </style>
 </head>
 
