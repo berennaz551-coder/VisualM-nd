@@ -2149,6 +2149,556 @@ renderBioScene();
 renderBioCell();
 resetBioQuiz();
   updatePhysicsLab();
+<!-- ================= CHEMISTRY MODULE ================= -->
+
+<style>
+#chemistryModule {
+  --chem-green: #63a88c;
+  --chem-dark: #244c40;
+  --chem-orange: #e99a58;
+  --chem-bg: #f3f8f4;
+  color: #29483d;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+}
+
+#chemistryModule * { box-sizing: border-box; }
+
+#chemistryModule .chem-header {
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(135deg,#e6f2e9,#fff1df);
+  border-radius: 24px;
+  margin-bottom: 25px;
+}
+
+#chemistryModule .chem-header h2 {
+  font-size: clamp(25px,4vw,36px);
+  color: #244c40;
+  margin: 0 0 10px;
+}
+
+#chemistryModule .chem-header p { color: #668174; margin: 0; }
+
+#chemistryModule .chem-stage-nav {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+#chemistryModule .chem-stage-button {
+  border: 1px solid #dce9df;
+  background: white;
+  padding: 16px 10px;
+  border-radius: 15px;
+  color: #537365;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#chemistryModule .chem-stage-button.active {
+  background: #315e4d;
+  color: white;
+  border-color: #315e4d;
+}
+
+#chemistryModule .chem-panel {
+  background: white;
+  border: 1px solid #e3ece5;
+  border-radius: 22px;
+  padding: clamp(18px,3vw,30px);
+  box-shadow: 0 8px 25px rgba(40,80,55,.05);
+}
+
+#chemistryModule .chem-panel h3 { color: #315e4d; font-size: 23px; margin-top: 0; }
+
+#chemistryModule .chem-scene {
+  min-height: 350px;
+  background: linear-gradient(145deg,#f0f7f1,#fff8ed);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+#chemistryModule .chem-visual {
+  width: 100%;
+  max-width: 430px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#chemistryModule .chem-visual svg { width: 100%; height: 100%; }
+
+#chemistryModule .chem-scene h4 { color: #315e4d; font-size: 21px; margin: 10px 0; }
+#chemistryModule .chem-scene p { max-width: 650px; line-height: 1.8; color: #61796c; }
+
+#chemistryModule .chem-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+#chemistryModule .chem-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  background: #315e4d;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#chemistryModule .chem-btn.secondary { background: #eaf2ec; color: #315e4d; }
+#chemistryModule .chem-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+#chemistryModule .chem-progress {
+  height: 7px;
+  background: #e8f0e9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#chemistryModule .chem-progress div {
+  height: 100%;
+  background: #69a88b;
+  transition: width .3s;
+}
+
+#chemistryModule .chem-lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#chemistryModule .chem-atom-display {
+  background: #f1f7f2;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+}
+
+#chemistryModule .chem-atom-display svg { width: 100%; max-width: 340px; height: 280px; }
+
+#chemistryModule .chem-controls-box {
+  background: #fbfcfa;
+  border: 1px solid #e4ece5;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+#chemistryModule .chem-number-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+#chemistryModule .chem-number-control label { font-weight: 700; color: #456b58; }
+
+#chemistryModule .chem-number-control input {
+  width: 85px;
+  border: 1px solid #d6e4d9;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 16px;
+  color: #315e4d;
+  background: white;
+}
+
+#chemistryModule .chem-result {
+  background: #edf5ef;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+#chemistryModule .chem-result strong { color: #315e4d; }
+
+#chemistryModule .chem-quiz-question {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #315e4d;
+  margin: 20px 0;
+}
+
+#chemistryModule .chem-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #dce8df;
+  background: white;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #476456;
+  font-size: 15px;
+}
+
+#chemistryModule .chem-option.correct { background: #e2f4e7; border-color: #6db58a; }
+#chemistryModule .chem-option.wrong { background: #fff0e9; border-color: #e6a17d; }
+
+#chemistryModule .chem-feedback {
+  background: #f0f6f1;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 15px;
+  line-height: 1.7;
+  display: none;
+}
+
+#chemistryModule .chem-quiz-top {
+  display: flex;
+  justify-content: space-between;
+  color: #698273;
+  font-weight: 700;
+}
+
+#chemistryModule .chem-quiz-result { text-align: center; padding: 35px 15px; }
+#chemistryModule .chem-quiz-result .score { font-size: 55px; font-weight: 800; color: #4d9470; margin: 15px; }
+
+#chemistryModule .chem-legend {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: #61796c;
+  font-size: 13px;
+}
+
+#chemistryModule .chem-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+@media(max-width:700px) {
+  #chemistryModule .chem-stage-nav { grid-template-columns: 1fr; }
+  #chemistryModule .chem-lab-grid { grid-template-columns: 1fr; }
+  #chemistryModule .chem-controls { justify-content: center; }
+}
+</style>
+
+<section id="chemistryModule" style="display:none;">
+
+  <div class="chem-header">
+    <h2>🧪 Chemistry Laboratory</h2>
+    <p>Discover the invisible world that makes up everything around us.</p>
+  </div>
+
+  <div class="chem-stage-nav">
+    <button class="chem-stage-button active" data-stage="1" onclick="chemSetStage(1)">01 · Animated Learning</button>
+    <button class="chem-stage-button" data-stage="2" onclick="chemSetStage(2)">02 · Atom Laboratory</button>
+    <button class="chem-stage-button" data-stage="3" onclick="chemSetStage(3)">03 · Knowledge Test</button>
+  </div>
+
+  <div class="chem-panel" id="chemStage1">
+    <h3>01 — The Structure of the Atom</h3>
+    <p>Explore how our understanding of the atom changed throughout history.</p>
+
+    <div class="chem-progress"><div id="chemSceneProgress" style="width:16.6%"></div></div>
+
+    <div class="chem-scene">
+      <div class="chem-visual" id="chemSceneVisual"></div>
+      <h4 id="chemSceneTitle"></h4>
+      <p id="chemSceneText"></p>
+    </div>
+
+    <div class="chem-controls">
+      <button class="chem-btn secondary" id="chemPrev" onclick="chemChangeScene(-1)">← Previous</button>
+      <button class="chem-btn secondary" onclick="chemStartScenes()">↻ Replay</button>
+      <button class="chem-btn" id="chemNext" onclick="chemChangeScene(1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="chem-panel" id="chemStage2" style="display:none;">
+    <h3>02 — Build Your Own Atom</h3>
+    <p>Change the number of protons, neutrons and electrons. Observe how the atom changes!</p>
+
+    <div class="chem-lab-grid">
+      <div class="chem-atom-display">
+        <div id="chemAtomVisual"></div>
+        <div class="chem-legend">
+          <span><i class="chem-dot" style="background:#e88b75"></i>Proton</span>
+          <span><i class="chem-dot" style="background:#8499bd"></i>Neutron</span>
+          <span><i class="chem-dot" style="background:#e5b85d"></i>Electron</span>
+        </div>
+      </div>
+
+      <div class="chem-controls-box">
+        <h3>Particle Settings</h3>
+        <div class="chem-number-control"><label for="chemProtons">Protons (+)</label><input type="number" id="chemProtons" min="1" max="20" value="6"></div>
+        <div class="chem-number-control"><label for="chemNeutrons">Neutrons (0)</label><input type="number" id="chemNeutrons" min="0" max="30" value="6"></div>
+        <div class="chem-number-control"><label for="chemElectrons">Electrons (−)</label><input type="number" id="chemElectrons" min="0" max="20" value="6"></div>
+        <button class="chem-btn" style="width:100%;" onclick="chemBuildAtom()">Build Atom</button>
+        <div class="chem-result" id="chemAtomResult"></div>
+      </div>
+    </div>
+
+    <div class="chem-result">
+      <strong>Remember:</strong> The atomic number is determined by the number of protons. The mass number is the total number of protons and neutrons. A neutral atom has equal numbers of protons and electrons.
+    </div>
+  </div>
+
+  <div class="chem-panel" id="chemStage3" style="display:none;">
+    <h3>03 — Test Your Knowledge</h3>
+    <p>Let's see how much you have learned about atomic structure.</p>
+
+    <div id="chemQuizArea">
+      <div class="chem-quiz-top">
+        <span id="chemQuestionNumber">Question 1 / 10</span>
+        <span id="chemScore">Score: 0</span>
+      </div>
+      <div class="chem-progress"><div id="chemQuizProgress" style="width:10%"></div></div>
+      <div class="chem-quiz-question" id="chemQuestion"></div>
+      <div id="chemOptions"></div>
+      <div class="chem-feedback" id="chemFeedback"></div>
+      <div class="chem-controls">
+        <button class="chem-btn" id="chemQuizNext" onclick="chemNextQuestion()" disabled>Next Question →</button>
+      </div>
+    </div>
+
+    <div class="chem-quiz-result" id="chemQuizResult" style="display:none;">
+      <h3>Laboratory Completed!</h3>
+      <div class="score" id="chemFinalScore">0/10</div>
+      <p id="chemFinalMessage"></p>
+      <button class="chem-btn" onclick="chemRestartQuiz()">Try Again</button>
+    </div>
+  </div>
+
+</section>
+
+<script>
+const chemScenes = [
+{
+title:"1. What is an Atom?",
+text:"Everything around us is made of matter. Matter consists of atoms, the basic units of chemical elements. Atoms contain smaller particles called protons, neutrons and electrons.",
+visual:`<svg viewBox="0 0 400 220"><circle cx="200" cy="110" r="72" fill="#e6f0e8" stroke="#76a98a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="200" cy="110" r="37" fill="#e9ad72" opacity=".25"/><circle cx="200" cy="110" r="19" fill="#e88b75"/><circle cx="190" cy="104" r="7" fill="#fff0d8"/><circle cx="210" cy="116" r="7" fill="#8499bd"/><circle cx="272" cy="110" r="8" fill="#e5b85d"/><circle cx="128" cy="110" r="8" fill="#e5b85d"/></svg>`
+},
+{
+title:"2. Dalton's Atomic Model",
+text:"John Dalton proposed that matter is made of tiny particles called atoms. He represented atoms as solid, indivisible spheres. We now know atoms contain smaller particles.",
+visual:`<svg viewBox="0 0 400 220"><circle cx="200" cy="105" r="66" fill="#9dbca5" stroke="#547b61" stroke-width="3"><animate attributeName="r" values="62;68;62" dur="3s" repeatCount="indefinite"/></circle></svg>`
+},
+{
+title:"3. Thomson's Model",
+text:"J. J. Thomson discovered the electron. He proposed the plum pudding model: negatively charged electrons embedded in a positively charged sphere.",
+visual:`<svg viewBox="0 0 400 220"><circle cx="200" cy="105" r="76" fill="#f0d9a9" stroke="#d4a968" stroke-width="2"/><g fill="#6886b7"><circle cx="158" cy="75" r="9"/><circle cx="215" cy="65" r="9"/><circle cx="245" cy="112" r="9"/><circle cx="185" cy="132" r="9"/><circle cx="145" cy="128" r="9"/><circle cx="220" cy="151" r="9"/></g><g fill="white" font-size="12" text-anchor="middle"><text x="158" y="79">−</text><text x="215" y="69">−</text><text x="245" y="116">−</text><text x="185" y="136">−</text><text x="145" y="132">−</text><text x="220" y="155">−</text></g></svg>`
+},
+{
+title:"4. Rutherford's Model",
+text:"Rutherford's experiments showed that an atom has a tiny, dense, positively charged nucleus. Most of the atom's volume is empty space.",
+visual:`<svg viewBox="0 0 400 220"><ellipse cx="200" cy="105" rx="110" ry="55" fill="none" stroke="#8eaa9a" stroke-width="2"/><ellipse cx="200" cy="105" rx="55" ry="110" fill="none" stroke="#8eaa9a" stroke-width="2" transform="rotate(45 200 105)"/><circle cx="200" cy="105" r="17" fill="#e88b75"/><circle cx="310" cy="105" r="8" fill="#e5b85d"><animateMotion path="M0 0 C-100 -90 -200 0 -100 0 C0 0 100 90 0 0" dur="5s" repeatCount="indefinite"/></circle></svg>`
+},
+{
+title:"5. Bohr's Model",
+text:"Niels Bohr suggested that electrons occupy specific energy levels around the nucleus. This simplified shell model is useful for understanding electron arrangements.",
+visual:`<svg viewBox="0 0 400 220"><circle cx="200" cy="105" r="30" fill="none" stroke="#8cae99" stroke-width="2"/><circle cx="200" cy="105" r="65" fill="none" stroke="#8cae99" stroke-width="2"/><circle cx="200" cy="105" r="95" fill="none" stroke="#8cae99" stroke-width="2"/><circle cx="200" cy="105" r="15" fill="#e88b75"/><circle cx="230" cy="105" r="6" fill="#e5b85d"/><circle cx="135" cy="105" r="6" fill="#e5b85d"/><circle cx="200" cy="10" r="6" fill="#e5b85d"/></svg>`
+},
+{
+title:"6. The Modern Atomic Model",
+text:"Modern atomic theory describes electrons using orbitals and probability distributions. Electrons are not tiny planets following fixed circular paths. They occupy regions called orbitals.",
+visual:`<svg viewBox="0 0 400 220"><ellipse cx="200" cy="105" rx="100" ry="50" fill="#9fc8ac" opacity=".18"/><ellipse cx="200" cy="105" rx="80" ry="80" fill="#9fc8ac" opacity=".2"/><ellipse cx="200" cy="105" rx="55" ry="100" fill="#9fc8ac" opacity=".2"/><g fill="#78a98b" opacity=".5"><circle cx="125" cy="80" r="5"/><circle cx="150" cy="140" r="7"/><circle cx="270" cy="70" r="6"/><circle cx="245" cy="145" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="200" cy="180" r="6"/><circle cx="105" cy="110" r="4"/><circle cx="295" cy="110" r="4"/></g><circle cx="190" cy="100" r="13" fill="#e88b75"/><circle cx="208" cy="110" r="13" fill="#8499bd"/></svg>`
+}
+];
+
+let chemCurrentScene = 0;
+
+function chemRenderScene() {
+ const scene=chemScenes[chemCurrentScene];
+ document.getElementById("chemSceneVisual").innerHTML=scene.visual;
+ document.getElementById("chemSceneTitle").textContent=scene.title;
+ document.getElementById("chemSceneText").textContent=scene.text;
+ document.getElementById("chemSceneProgress").style.width=((chemCurrentScene+1)/chemScenes.length*100)+"%";
+ document.getElementById("chemPrev").disabled=chemCurrentScene===0;
+ document.getElementById("chemNext").textContent=chemCurrentScene===chemScenes.length-1?"Finish ✓":"Next →";
+}
+
+function chemChangeScene(direction) {
+ if(direction===1 && chemCurrentScene===chemScenes.length-1){chemSetStage(2);return;}
+ chemCurrentScene=Math.max(0,Math.min(chemScenes.length-1,chemCurrentScene+direction));
+ chemRenderScene();
+}
+
+function chemStartScenes(){chemCurrentScene=0;chemRenderScene();}
+
+const chemElements=[null,["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"],["K","Potassium"],["Ca","Calcium"]];
+
+function chemBuildAtom() {
+ const p=Math.max(1,Math.min(20,parseInt(document.getElementById("chemProtons").value)||1));
+ const n=Math.max(0,Math.min(30,parseInt(document.getElementById("chemNeutrons").value)||0));
+ const e=Math.max(0,Math.min(20,parseInt(document.getElementById("chemElectrons").value)||0));
+
+ document.getElementById("chemProtons").value=p;
+ document.getElementById("chemNeutrons").value=n;
+ document.getElementById("chemElectrons").value=e;
+
+ const element=chemElements[p];
+ const charge=p-e;
+ const mass=p+n;
+ const capacities=[2,8,8,2];
+ let remaining=e;
+ let shellCounts=capacities.map(cap=>{let count=Math.min(remaining,cap);remaining-=count;return count;});
+
+ let svg=`<svg viewBox="0 0 340 300"><circle cx="170" cy="145" r="48" fill="none" stroke="#b5cdbb" stroke-dasharray="4 4"/><circle cx="170" cy="145" r="82" fill="none" stroke="#b5cdbb" stroke-dasharray="4 4"/><circle cx="170" cy="145" r="116" fill="none" stroke="#b5cdbb" stroke-dasharray="4 4"/><circle cx="170" cy="145" r="137" fill="none" stroke="#b5cdbb" stroke-dasharray="4 4"/>`;
+
+ let particles=[];
+ for(let i=0;i<p;i++)particles.push("p");
+ for(let i=0;i<n;i++)particles.push("n");
+
+ const maxNucleus=Math.min(particles.length,34);
+ for(let i=0;i<maxNucleus;i++){
+  const angle=i*2.399;
+  const radius=Math.sqrt(i/Math.max(1,maxNucleus))*27;
+  const x=170+Math.cos(angle)*radius;
+  const y=145+Math.sin(angle)*radius;
+  const fill=particles[i]==="p"?"#e88b75":"#8499bd";
+  svg+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${fill}" stroke="white"/>`;
+ }
+
+ shellCounts.forEach((count,shellIndex)=>{
+  const r=[48,82,116,137][shellIndex];
+  for(let i=0;i<count;i++){
+   const angle=(Math.PI*2*i/count)-Math.PI/2;
+   const x=170+Math.cos(angle)*r;
+   const y=145+Math.sin(angle)*r;
+   svg+=`<circle cx="${x}" cy="${y}" r="6" fill="#e5b85d" stroke="white"/>`;
+  }
+ });
+
+ svg+="</svg>";
+ document.getElementById("chemAtomVisual").innerHTML=svg;
+
+ const chargeText=charge===0?"Neutral atom":charge>0?"Positive ion (cation)":"Negative ion (anion)";
+ const chargeLabel=charge===0?"0":charge>0?"+"+charge:charge;
+
+ document.getElementById("chemAtomResult").innerHTML=`
+ <strong>Element:</strong> ${element[1]} (${element[0]})<br>
+ <strong>Atomic number:</strong> ${p}<br>
+ <strong>Mass number:</strong> ${mass}<br>
+ <strong>Charge:</strong> ${chargeLabel}<br>
+ <strong>Type:</strong> ${chargeText}<br>
+ <strong>Electron arrangement:</strong> ${shellCounts.filter(x=>x>0).join(" – ")||"No electrons"}`;
+}
+
+const chemQuestions=[
+{q:"Which particle has a positive electric charge?",a:["Electron","Neutron","Proton","Photon"],c:2,e:"Protons have a positive (+1) charge and are located in the nucleus."},
+{q:"Which subatomic particle has no electric charge?",a:["Proton","Neutron","Electron","Ion"],c:1,e:"Neutrons are electrically neutral particles found in the nucleus."},
+{q:"Where are electrons found in an atom?",a:["Inside protons","In the nucleus","In orbitals around the nucleus","Inside neutrons"],c:2,e:"Electrons occupy orbitals, regions around the nucleus where they are likely to be found."},
+{q:"What determines the atomic number of an element?",a:["Number of neutrons","Number of protons","Number of electrons and neutrons","Mass number"],c:1,e:"The atomic number is equal to the number of protons in the nucleus."},
+{q:"How do we calculate the mass number?",a:["Protons + electrons","Neutrons + electrons","Protons + neutrons","Protons − neutrons"],c:2,e:"Mass number is the total number of protons and neutrons."},
+{q:"A neutral atom has 8 protons. How many electrons does it have?",a:["6","7","8","10"],c:2,e:"A neutral atom has equal numbers of protons and electrons."},
+{q:"What happens when an atom loses electrons?",a:["It becomes a positive ion","It becomes a negative ion","Its atomic number decreases","It becomes a neutron"],c:0,e:"Losing negatively charged electrons leaves the atom with an overall positive charge."},
+{q:"What are isotopes?",a:["Atoms with different proton numbers","Atoms with the same proton number but different neutron numbers","Atoms with no electrons","Atoms with identical mass numbers only"],c:1,e:"Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons."},
+{q:"Which particles are located in the nucleus?",a:["Only electrons","Protons and neutrons","Only neutrons","Electrons and protons"],c:1,e:"The nucleus contains protons and neutrons. Electrons occupy regions outside the nucleus."},
+{q:"In a simplified Bohr model, how many electrons can the first shell hold?",a:["2","4","8","18"],c:0,e:"The first energy level can hold a maximum of 2 electrons."}
+];
+
+let chemQuestionIndex=0;
+let chemCorrectAnswers=0;
+let chemAnswered=false;
+
+function chemRenderQuestion(){
+ const q=chemQuestions[chemQuestionIndex];
+ chemAnswered=false;
+ document.getElementById("chemQuestionNumber").textContent=`Question ${chemQuestionIndex+1} / ${chemQuestions.length}`;
+ document.getElementById("chemScore").textContent=`Score: ${chemCorrectAnswers}`;
+ document.getElementById("chemQuizProgress").style.width=((chemQuestionIndex+1)/chemQuestions.length*100)+"%";
+ document.getElementById("chemQuestion").textContent=q.q;
+ document.getElementById("chemFeedback").style.display="none";
+ document.getElementById("chemQuizNext").disabled=true;
+ document.getElementById("chemOptions").innerHTML="";
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="chem-option";
+  button.textContent=answer;
+  button.onclick=()=>chemSelectAnswer(index);
+  document.getElementById("chemOptions").appendChild(button);
+ });
+}
+
+function chemSelectAnswer(index){
+ if(chemAnswered)return;
+ chemAnswered=true;
+ const q=chemQuestions[chemQuestionIndex];
+ const buttons=document.querySelectorAll("#chemOptions .chem-option");
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(i===q.c)button.classList.add("correct");
+  if(i===index&&index!==q.c)button.classList.add("wrong");
+ });
+ const feedback=document.getElementById("chemFeedback");
+ feedback.style.display="block";
+ if(index===q.c){
+  chemCorrectAnswers++;
+  feedback.innerHTML=`<strong>✓ Correct!</strong><br>${q.e}`;
+ }else{
+  feedback.innerHTML=`<strong>Not quite!</strong><br>Correct answer: <strong>${q.a[q.c]}</strong><br>${q.e}`;
+ }
+ document.getElementById("chemScore").textContent=`Score: ${chemCorrectAnswers}`;
+ document.getElementById("chemQuizNext").disabled=false;
+ document.getElementById("chemQuizNext").textContent=chemQuestionIndex===chemQuestions.length-1?"See Results →":"Next Question →";
+}
+
+function chemNextQuestion(){
+ if(!chemAnswered)return;
+ chemQuestionIndex++;
+ if(chemQuestionIndex>=chemQuestions.length){
+  document.getElementById("chemQuizArea").style.display="none";
+  document.getElementById("chemQuizResult").style.display="block";
+  document.getElementById("chemFinalScore").textContent=chemCorrectAnswers+"/10";
+  let message=chemCorrectAnswers>=9?"Excellent work! You have a strong understanding of atomic structure.":chemCorrectAnswers>=7?"Great job! You are getting familiar with the structure of atoms.":chemCorrectAnswers>=5?"Good effort! Review the explanations and try again.":"Keep exploring! Review the lesson and give the quiz another try.";
+  document.getElementById("chemFinalMessage").textContent=message;
+  return;
+ }
+ chemRenderQuestion();
+}
+
+function chemRestartQuiz(){
+ chemQuestionIndex=0;
+ chemCorrectAnswers=0;
+ chemAnswered=false;
+ document.getElementById("chemQuizArea").style.display="block";
+ document.getElementById("chemQuizResult").style.display="none";
+ chemRenderQuestion();
+}
+
+function chemSetStage(stage){
+ [1,2,3].forEach(number=>{
+  document.getElementById("chemStage"+number).style.display=number===stage?"block":"none";
+  document.querySelector(`#chemistryModule .chem-stage-button[data-stage="${number}"]`).classList.toggle("active",number===stage);
+ });
+ if(stage===2)chemBuildAtom();
+ if(stage===3)chemRestartQuiz();
+}
+
+chemRenderScene();
+chemBuildAtom();
+chemRenderQuestion();
+</script>
+
+<!-- ================= END CHEMISTRY MODULE ================= -->
 </script>
 </body>
 </html>
