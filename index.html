@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+f<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -2640,7 +2640,10 @@ function chemBuildAtom() {
  <strong>${chemL("Yük:","Charge:")}</strong> ${chargeLabel}<br>
  <strong>${chemL("Tür:","Type:")}</strong> ${chargeText}<br>
  <strong>${chemL("Elektron dizilimi:","Electron arrangement:")}</strong> ${shellCounts.filter(x=>x>0).join(" – ")||chemL("Elektron yok","No electrons")}`;
+ <strong>${chemL("Elektron dizilimi:","Electron arrangement:")}</strong> ${shellCounts.filter(x=>x>0).join(" – ")||chemL("Elektron yok","No electrons")}`;
+}
 
+const chemQuestions=[
 const chemQuestions=[
 {q:"Which particle has a positive electric charge?",a:["Electron","Neutron","Proton","Photon"],c:2,e:"Protons have a positive (+1) charge and are located in the nucleus."},
 {q:"Which subatomic particle has no electric charge?",a:["Proton","Neutron","Electron","Ion"],c:1,e:"Neutrons are electrically neutral particles found in the nucleus."},
