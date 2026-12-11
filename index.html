@@ -1251,6 +1251,226 @@ document.addEventListener("mousemove", function(event) {
     eye.setAttribute("transform", `translate(${x} ${y})`);
   });
 });
+
+// ===== VISUALMIND TRİGONOMETRİ SİSTEMİ =====
+
+const trigAngle = document.getElementById("trigAngle");
+
+function updateTrigCircle() {
+  if (!trigAngle) return;
+
+  const angle = Number(trigAngle.value);
+  const radians = angle * Math.PI / 180;
+
+  const x = 160 + 110 * Math.cos(radians);
+  const y = 160 - 110 * Math.sin(radians);
+
+  const point = document.getElementById("trigPoint");
+  const radius = document.getElementById("trigRadius");
+
+  if (point) {
+    point.setAttribute("cx", x);
+    point.setAttribute("cy", y);
+  }
+
+  if (radius) {
+    radius.setAttribute("x2", x);
+    radius.setAttribute("y2", y);
+  }
+
+  document.getElementById("trigAngleValue").textContent = angle + "°";
+  document.getElementById("trigSinValue").textContent =
+    Math.sin(radians).toFixed(3);
+  document.getElementById("trigCosValue").textContent =
+    Math.cos(radians).toFixed(3);
+}
+
+if (trigAngle) {
+  trigAngle.addEventListener("input", updateTrigCircle);
+  updateTrigCircle();
+}
+
+// ETKİNLİK CEVAP KONTROLÜ
+
+function checkTrigActivity(button) {
+  const buttons = document.querySelectorAll(".trig-options button");
+  const feedback = document.getElementById("trigActivityFeedback");
+
+  buttons.forEach(item => {
+    item.disabled = true;
+  });
+
+  if (button.dataset.correct === "true") {
+    button.classList.add("correct");
+    feedback.textContent = "Harika! Doğru cevap. sin(30°) = 1/2";
+    feedback.style.color = "#438766";
+  } else {
+    button.classList.add("wrong");
+    feedback.textContent = "Tekrar düşün! sin(30°) = 1/2 olmalı.";
+    feedback.style.color = "#b66c55";
+  }
+}
+
+// MİNİ TEST
+
+const trigQuestions = [
+  {
+    question: "sin(30°) kaçtır?",
+    options: ["1/2", "√3/2", "1", "0"],
+    answer: 0,
+    explanation: "30° açısının sinüs değeri 1/2'dir."
+  },
+  {
+    question: "cos(60°) kaçtır?",
+    options: ["√3/2", "1/2", "0", "1"],
+    answer: 1,
+    explanation: "cos(60°) = 1/2'dir."
+  },
+  {
+    question: "sin(90°) kaçtır?",
+    options: ["0", "1/2", "1", "-1"],
+    answer: 2,
+    explanation: "90° açısında sinüs değeri 1 olur."
+  },
+  {
+    question: "cos(0°) kaçtır?",
+    options: ["0", "1", "-1", "1/2"],
+    answer: 1,
+    explanation: "cos(0°) = 1'dir."
+  },
+  {
+    question: "tan(45°) kaçtır?",
+    options: ["0", "√3", "1", "1/2"],
+    answer: 2,
+    explanation: "tan(45°) = 1'dir."
+  },
+  {
+    question: "sin(180°) kaçtır?",
+    options: ["1", "-1", "1/2", "0"],
+    answer: 3,
+    explanation: "180° açısında sinüs sıfırdır."
+  },
+  {
+    question: "cos(180°) kaçtır?",
+    options: ["1", "0", "-1", "1/2"],
+    answer: 2,
+    explanation: "cos(180°) = -1'dir."
+  },
+  {
+    question: "sin(0°) kaçtır?",
+    options: ["0", "1", "-1", "1/2"],
+    answer: 0,
+    explanation: "sin(0°) = 0'dır."
+  },
+  {
+    question: "cos(90°) kaçtır?",
+    options: ["1", "0", "-1", "1/2"],
+    answer: 1,
+    explanation: "cos(90°) = 0'dır."
+  },
+  {
+    question: "Birim çemberin yarıçapı kaç birimdir?",
+    options: ["2", "0", "1", "3"],
+    answer: 2,
+    explanation: "Birim çemberin yarıçapı 1 birimdir."
+  }
+];
+
+let trigCurrentQuestion = -1;
+let trigScore = 0;
+let trigAnswered = false;
+
+function nextTrigQuestion() {
+  const nextButton = document.getElementById("trigNextButton");
+  const question = document.getElementById("trigQuestion");
+  const optionsArea = document.getElementById("trigQuizOptions");
+  const feedback = document.getElementById("trigQuizFeedback");
+
+  trigCurrentQuestion++;
+
+  if (trigCurrentQuestion >= trigQuestions.length) {
+    question.textContent =
+      "Test tamamlandı! " + trigScore + " / " +
+      trigQuestions.length + " doğru cevap.";
+    optionsArea.innerHTML = "";
+    feedback.textContent = "Başarını görmek için testi yeniden başlatabilirsin.";
+    nextButton.textContent = "Yeniden başla";
+
+    trigCurrentQuestion = -1;
+    trigScore = 0;
+    return;
+  }
+
+  trigAnswered = false;
+  const current = trigQuestions[trigCurrentQuestion];
+
+  question.textContent =
+    (trigCurrentQuestion + 1) + ". Soru — " + current.question;
+
+  feedback.textContent = "";
+  optionsArea.innerHTML = "";
+
+  current.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.className = "trig-quiz-option";
+    button.style.cssText =
+      "display:block;width:100%;padding:13px;margin:8px 0;" +
+      "border:1px solid #dce9e1;border-radius:12px;" +
+      "background:#f2f7f3;color:#315b50;cursor:pointer;";
+
+    button.addEventListener("click", () => {
+      if (trigAnswered) return;
+      trigAnswered = true;
+
+      if (index === current.answer) {
+        trigScore++;
+        button.style.background = "#dff2e5";
+        feedback.textContent = "Doğru cevap! " + current.explanation;
+        feedback.style.color = "#438766";
+      } else {
+        button.style.background = "#fae9e3";
+        feedback.textContent =
+          "Doğru cevap: " + current.options[current.answer] +
+          ". " + current.explanation;
+        feedback.style.color = "#b66c55";
+      }
+
+      nextButton.textContent =
+        trigCurrentQuestion === trigQuestions.length - 1
+          ? "Sonucu gör"
+          : "Sonraki soru";
+    });
+
+    optionsArea.appendChild(button);
+  });
+
+  nextButton.textContent = "Sonraki soru";
+}
+
+// DERS SAYFASINDA MODÜLÜ GÖSTERME
+
+const originalOpenLesson = openLesson;
+
+openLesson = function(key, index) {
+  originalOpenLesson(key, index);
+
+  const module = document.getElementById("trigModule");
+
+  if (module) {
+    const isTrigonometry = key === "math" && index === 0;
+    module.style.display = isTrigonometry ? "block" : "none";
+
+    const placeholder = document.querySelector(
+      "#lessonPage .lesson-box p[data-tr]"
+    );
+
+    if (placeholder) {
+      placeholder.style.display = isTrigonometry ? "none" : "";
+    }
+  }
+};
+
 </script>
 
 </body>
