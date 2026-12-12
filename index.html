@@ -3041,6 +3041,49 @@ function chemSetStage(stage) {
   #vmGameQuestion { font-size: 16px; }
   .vm-game-option { font-size: 13px; }
 }
+  
+/* OYUN ALANINI YAN YANA DÜZENLE */
+*:has(> .cat-stage):has(> #vmGamePanel) {
+  display: grid !important;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(300px, 1.2fr);
+  align-items: center;
+  gap: 24px;
+  width: min(900px, 95%);
+  margin-inline: auto;
+}
+
+.cat-stage {
+  width: 100% !important;
+  max-width: 340px;
+  margin: 0 auto !important;
+}
+
+#vmGamePanel {
+  width: 100% !important;
+  max-width: 480px;
+  max-height: 75vh;
+  overflow-y: auto;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+
+/* Telefon ve dar ekranlar */
+@media (max-width: 650px) {
+  *:has(> .cat-stage):has(> #vmGamePanel) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cat-stage {
+    max-width: 230px;
+  }
+
+  #vmGamePanel {
+    max-width: 100%;
+    max-height: none;
+  }
+}
+
 </style>
 
 <script>
