@@ -2830,5 +2830,616 @@ function chemSetStage(stage) {
 }
 
 </script>
+  
+<style>
+/* VISUALMIND CAT RUN GAME */
+#vmGameLaunch{
+  position:absolute;
+  right:-115px;
+  top:48%;
+  transform:translateY(-50%);
+  border:0;
+  border-radius:18px;
+  padding:16px 25px;
+  background:linear-gradient(135deg,#13b8a6,#087f80);
+  color:white;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:0 10px 25px #087f8040;
+  transition:.2s;
+  z-index:5;
+}
+#vmGameLaunch:hover{transform:translateY(-50%) scale(1.06)}
+#vmGameOverlay{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(8,35,39,.88);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  font-family:inherit;
+}
+#vmGamePanel{
+  width:min(760px,100%);
+  max-height:95vh;
+  overflow:auto;
+  background:#f2fbf8;
+  border-radius:25px;
+  padding:25px;
+  color:#183b3a;
+  position:relative;
+  box-shadow:0 25px 80px #0005;
+}
+#vmGameClose{
+  position:absolute;
+  right:18px;
+  top:15px;
+  border:0;
+  background:#dcefeb;
+  color:#285c57;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  font-size:22px;
+  cursor:pointer;
+}
+.vm-game-heading{text-align:center;margin:5px 0 20px}
+.vm-game-heading small{
+  color:#0b9c91;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.vm-game-heading h2{font-size:29px;margin:7px 0}
+.vm-game-stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+.vm-game-stat{
+  background:white;
+  border-radius:13px;
+  padding:10px 14px;
+  flex:1;
+  text-align:center;
+  font-weight:800;
+}
+.vm-game-stat span{
+  display:block;
+  font-size:12px;
+  color:#78908b;
+  margin-bottom:4px;
+}
+#vmGameTrack{
+  height:180px;
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:linear-gradient(#d9f4ed 0%,#effaf4 72%,#a6d8c5 72%);
+  margin-bottom:20px;
+}
+#vmGameTrack:before{
+  content:"";
+  position:absolute;
+  bottom:45px;
+  left:0;
+  width:100%;
+  height:3px;
+  background:#4a9c7e;
+}
+#vmGameRunner{
+  position:absolute;
+  left:35px;
+  bottom:42px;
+  width:100px;
+  height:110px;
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  animation:vmRun .45s ease-in-out infinite alternate;
+  transform-origin:center bottom;
+}
+#vmGameRunner svg{width:100%;height:100%;overflow:visible}
+@keyframes vmRun{
+  from{transform:translateY(0) rotate(-2deg)}
+  to{transform:translateY(-5px) rotate(2deg)}
+}
+#vmGameRunner.vm-jump{
+  animation:vmJump .65s ease-out;
+}
+@keyframes vmJump{
+  0%{transform:translateY(0) rotate(0)}
+  45%{transform:translateY(-85px) rotate(-8deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+#vmGameObstacle{
+  position:absolute;
+  right:-55px;
+  bottom:43px;
+  width:38px;
+  height:48px;
+  border-radius:9px 9px 3px 3px;
+  background:#e99a4b;
+  box-shadow:inset -7px 0 #c87938;
+  animation:vmObstacle 2s linear infinite;
+}
+@keyframes vmObstacle{
+  from{right:-55px}
+  to{right:110%}
+}
+#vmGameQuestionCard{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 5px 18px #245d4c12;
+}
+#vmGameCategory{
+  display:inline-block;
+  background:#dff5ef;
+  color:#087f75;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+#vmGameQuestion{
+  font-size:19px;
+  line-height:1.5;
+  margin:5px 0 17px;
+}
+#vmGameOptions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.vm-game-option{
+  border:2px solid #dcece6;
+  border-radius:12px;
+  padding:13px;
+  background:#f9fdfb;
+  color:#244b43;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:left;
+  transition:.2s;
+}
+.vm-game-option:hover:not(:disabled){
+  border-color:#16a99a;
+  background:#e9f9f4;
+}
+.vm-game-option:disabled{cursor:default;opacity:1}
+.vm-game-option.vm-correct{
+  background:#d9f5e5;
+  border-color:#36a96b;
+}
+.vm-game-option.vm-wrong{
+  background:#ffe6df;
+  border-color:#e47d68;
+}
+#vmGameTimerBar{
+  height:9px;
+  background:#e4eee9;
+  border-radius:20px;
+  overflow:hidden;
+  margin:0 0 15px;
+}
+#vmGameTimerFill{
+  width:100%;
+  height:100%;
+  background:#16aa9a;
+  transition:width 1s linear;
+}
+#vmGameFeedback{
+  min-height:25px;
+  font-weight:800;
+  text-align:center;
+  margin:12px 0 0;
+}
+#vmGameResult{
+  display:none;
+  text-align:center;
+  padding:25px 10px;
+}
+#vmGameResult .vm-result-emoji{font-size:55px}
+#vmGameResult h2{font-size:28px}
+#vmGameResult p{color:#55746b;line-height:1.6}
+.vm-game-result-button{
+  border:0;
+  background:#0d9e91;
+  color:white;
+  padding:13px 22px;
+  border-radius:12px;
+  font-weight:800;
+  cursor:pointer;
+  margin:8px 5px;
+}
+@media(max-width:600px){
+  #vmGameLaunch{
+    position:relative;
+    right:auto;
+    top:auto;
+    transform:none;
+    display:block;
+    margin:12px auto 0;
+  }
+  #vmGameLaunch:hover{transform:scale(1.04)}
+  #vmGamePanel{padding:18px}
+  #vmGameOptions{grid-template-columns:1fr}
+  #vmGameQuestion{font-size:17px}
+  .vm-game-stats{gap:6px}
+  .vm-game-stat{padding:9px 5px;font-size:13px}
+}
+</style>
+
+<script>
+(function(){
+
+  /* 1. ANA SAYFAYA OYNA BUTONU EKLE */
+  const catStage=document.querySelector(".cat-stage");
+  if(!catStage)return;
+
+  catStage.style.position="relative";
+
+  const launch=document.createElement("button");
+  launch.id="vmGameLaunch";
+  launch.type="button";
+  launch.textContent="▶ OYNA";
+  launch.onclick=vmStartGame;
+  catStage.appendChild(launch);
+
+  /* 2. OYUN EKRANINI OLUŞTUR */
+  const overlay=document.createElement("div");
+  overlay.id="vmGameOverlay";
+  overlay.innerHTML=`
+    <div id="vmGamePanel">
+      <button id="vmGameClose" type="button" aria-label="Oyunu kapat">×</button>
+
+      <div class="vm-game-heading">
+        <small>VISUALMIND ARCADE</small>
+        <h2>Muhtar'ın Bilgi Koşusu!</h2>
+        <p>Doğru cevapla, Muhtar engelleri aşsın!</p>
+      </div>
+
+      <div id="vmGameStats" class="vm-game-stats">
+        <div class="vm-game-stat"><span>SORU</span><b id="vmGameProgress">1 / 3</b></div>
+        <div class="vm-game-stat"><span>SÜRE</span><b id="vmGameTime">30</b></div>
+        <div class="vm-game-stat"><span>PUAN</span><b id="vmGameScore">0</b></div>
+      </div>
+
+      <div id="vmGameTrack">
+        <div id="vmGameRunner"></div>
+        <div id="vmGameObstacle"></div>
+      </div>
+
+      <div id="vmGameTimerBar"><div id="vmGameTimerFill"></div></div>
+
+      <div id="vmGameQuestionCard">
+        <span id="vmGameCategory">MATEMATİK</span>
+        <h3 id="vmGameQuestion">Soru yükleniyor...</h3>
+        <div id="vmGameOptions"></div>
+        <p id="vmGameFeedback" aria-live="polite"></p>
+      </div>
+
+      <div id="vmGameResult">
+        <div class="vm-result-emoji" id="vmGameResultEmoji">🏆</div>
+        <h2 id="vmGameResultTitle">Tur tamamlandı!</h2>
+        <p id="vmGameResultText"></p>
+        <button class="vm-game-result-button" id="vmGameRestart">↻ Yeniden oyna</button>
+        <button class="vm-game-result-button" id="vmGameHome">Ana sayfaya dön</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const runner=document.getElementById("vmGameRunner");
+  const originalCat=catStage.querySelector("svg");
+  if(originalCat){
+    runner.appendChild(originalCat.cloneNode(true));
+  }else{
+    runner.textContent="🐈";
+    runner.style.fontSize="75px";
+  }
+
+  document.getElementById("vmGameClose").onclick=vmCloseGame;
+  document.getElementById("vmGameHome").onclick=vmCloseGame;
+  document.getElementById("vmGameRestart").onclick=vmStartGame;
+
+  /* 3. MEVCUT SORU HAVUZLARINI ORTAK FORMATA DÖNÜŞTÜR */
+  function vmGetQuestionPool(){
+    const pool=[];
+
+    function addBank(bank,subject,languageBank){
+      if(!Array.isArray(bank))return;
+
+      bank.forEach((item,index)=>{
+        let question,options,answer,explanation;
+
+        if(item.question!==undefined){
+          question=item.question;
+          options=item.options;
+          answer=item.answer;
+          explanation=item.explanation||"";
+        }else if(item.q!==undefined){
+          const translated=Array.isArray(languageBank)
+            ? languageBank[index]
+            : null;
+
+          const useTurkish=typeof currentLanguage!=="undefined"
+            && currentLanguage==="tr";
+
+          const selected=useTurkish&&translated?translated:item;
+
+          question=selected.q;
+          options=selected.a;
+          answer=item.c;
+          explanation=selected.e||item.e||"";
+        }
+
+        if(
+          typeof question==="string" &&
+          Array.isArray(options) &&
+          Number.isInteger(answer) &&
+          answer>=0 &&
+          answer<options.length
+        ){
+          pool.push({
+            subject:subject,
+            question:question,
+            options:options.slice(),
+            answer:answer,
+            explanation:explanation
+          });
+        }
+      });
+    }
+
+    if(typeof trigQuestions!=="undefined")
+      addBank(trigQuestions,"Matematik");
+
+    if(typeof physicsQuestions!=="undefined")
+      addBank(physicsQuestions,"Fizik");
+
+    if(typeof bioQuestions!=="undefined")
+      addBank(bioQuestions,"Biyoloji");
+
+    if(typeof chemQuestions!=="undefined"){
+      const translations=
+        typeof chemQuestionsTR!=="undefined"
+          ? chemQuestionsTR
+          : null;
+
+      addBank(chemQuestions,"Kimya",translations);
+    }
+
+    return pool;
+  }
+
+  /* 4. OYUN DEĞİŞKENLERİ */
+  let vmQuestions=[];
+  let vmQuestionIndex=0;
+  let vmScore=0;
+  let vmSeconds=30;
+  let vmTimer=null;
+  let vmLocked=false;
+  let vmGameActive=false;
+
+  function vmShuffle(array){
+    const copy=array.slice();
+    for(let i=copy.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  }
+
+  /* 5. OYUNU BAŞLAT */
+  function vmStartGame(){
+    clearInterval(vmTimer);
+
+    const pool=vmGetQuestionPool();
+
+    if(pool.length<3){
+      alert("Oyun için yeterli sayıda soru bulunamadı. Önce ders soru havuzlarını kontrol et.");
+      return;
+    }
+
+    vmQuestions=vmShuffle(pool).slice(0,3);
+    vmQuestionIndex=0;
+    vmScore=0;
+    vmGameActive=true;
+
+    document.getElementById("vmGameOverlay").style.display="flex";
+    document.getElementById("vmGameStats").style.display="flex";
+    document.getElementById("vmGameTrack").style.display="block";
+    document.getElementById("vmGameTimerBar").style.display="block";
+    document.getElementById("vmGameQuestionCard").style.display="block";
+    document.getElementById("vmGameResult").style.display="none";
+
+    document.getElementById("vmGameObstacle").style.display="block";
+
+    vmRenderQuestion();
+  }
+
+  /* 6. SORUYU GÖSTER */
+  function vmRenderQuestion(){
+    clearInterval(vmTimer);
+    vmLocked=false;
+    vmSeconds=30;
+
+    const q=vmQuestions[vmQuestionIndex];
+
+    document.getElementById("vmGameProgress").textContent=
+      (vmQuestionIndex+1)+" / 3";
+
+    document.getElementById("vmGameScore").textContent=vmScore;
+    document.getElementById("vmGameTime").textContent=vmSeconds;
+    document.getElementById("vmGameTimerFill").style.width="100%";
+
+    document.getElementById("vmGameCategory").textContent=
+      q.subject.toLocaleUpperCase("tr-TR");
+
+    document.getElementById("vmGameQuestion").textContent=q.question;
+    document.getElementById("vmGameFeedback").textContent="";
+
+    const options=document.getElementById("vmGameOptions");
+    options.innerHTML="";
+
+    q.options.forEach((option,index)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="vm-game-option";
+      button.textContent=String.fromCharCode(65+index)+") "+option;
+
+      button.onclick=()=>vmAnswer(index,button);
+      options.appendChild(button);
+    });
+
+    vmTimer=setInterval(()=>{
+      vmSeconds--;
+
+      document.getElementById("vmGameTime").textContent=vmSeconds;
+      document.getElementById("vmGameTimerFill").style.width=
+        (vmSeconds/30*100)+"%";
+
+      if(vmSeconds<=0){
+        vmTimeExpired();
+      }
+    },1000);
+  }
+
+  /* 7. CEVABI KONTROL ET */
+  function vmAnswer(selected,selectedButton){
+    if(vmLocked||!vmGameActive)return;
+
+    vmLocked=true;
+    clearInterval(vmTimer);
+
+    const q=vmQuestions[vmQuestionIndex];
+    const buttons=document.querySelectorAll(".vm-game-option");
+
+    buttons.forEach((button,index)=>{
+      button.disabled=true;
+
+      if(index===q.answer)
+        button.classList.add("vm-correct");
+    });
+
+    if(selected===q.answer){
+      vmScore++;
+      document.getElementById("vmGameScore").textContent=vmScore;
+
+      document.getElementById("vmGameFeedback").textContent=
+        "✓ Doğru cevap! Muhtar engeli aşıyor!";
+
+      selectedButton.classList.add("vm-correct");
+      vmCatJump();
+    }else{
+      selectedButton.classList.add("vm-wrong");
+
+      document.getElementById("vmGameFeedback").textContent=
+        "Bu kez olmadı! Doğru cevap: "+q.options[q.answer];
+    }
+
+    setTimeout(vmNextQuestion,1100);
+  }
+
+  /* 8. SÜRE BİTİNCE */
+  function vmTimeExpired(){
+    if(vmLocked||!vmGameActive)return;
+
+    vmLocked=true;
+    clearInterval(vmTimer);
+
+    const q=vmQuestions[vmQuestionIndex];
+
+    document.querySelectorAll(".vm-game-option").forEach((button,index)=>{
+      button.disabled=true;
+      if(index===q.answer)button.classList.add("vm-correct");
+    });
+
+    document.getElementById("vmGameFeedback").textContent=
+      "Süre doldu! Doğru cevap: "+q.options[q.answer];
+
+    setTimeout(vmNextQuestion,1300);
+  }
+
+  /* 9. KEDİ ZIPLAMA ANİMASYONU */
+  function vmCatJump(){
+    runner.classList.remove("vm-jump");
+    void runner.offsetWidth;
+    runner.classList.add("vm-jump");
+
+    setTimeout(()=>{
+      runner.classList.remove("vm-jump");
+    },700);
+  }
+
+  /* 10. SONRAKİ SORU */
+  function vmNextQuestion(){
+    if(!vmGameActive)return;
+
+    vmQuestionIndex++;
+
+    if(vmQuestionIndex<3){
+      vmRenderQuestion();
+    }else{
+      vmFinishGame();
+    }
+  }
+
+  /* 11. SONUÇ EKRANI */
+  function vmFinishGame(){
+    clearInterval(vmTimer);
+    vmGameActive=false;
+
+    document.getElementById("vmGameStats").style.display="none";
+    document.getElementById("vmGameTrack").style.display="none";
+    document.getElementById("vmGameTimerBar").style.display="none";
+    document.getElementById("vmGameQuestionCard").style.display="none";
+    document.getElementById("vmGameResult").style.display="block";
+
+    let title,message,emoji;
+
+    if(vmScore===3){
+      title="Muhteşem bir tur!";
+      message="Üç sorunun üçünü de doğru cevapladın. Muhtar'ın gerçek bir bilgi şampiyonu var!";
+      emoji="🏆";
+    }else if(vmScore===2){
+      title="Harika iş çıkardın!";
+      message="3 sorudan 2 tanesini doğru cevapladın. Bir sonraki turda daha da iyisini yapabilirsin!";
+      emoji="🥇";
+    }else if(vmScore===1){
+      title="Güzel bir başlangıç!";
+      message="3 sorudan 1 tanesini doğru cevapladın. Öğrenmeye ve denemeye devam!";
+      emoji="⭐";
+    }else{
+      title="Tur tamamlandı!";
+      message="Bu turda doğru cevabın olmadı. Bir sonraki turda şansını tekrar deneyebilirsin!";
+      emoji="🐱";
+    }
+
+    document.getElementById("vmGameResultTitle").textContent=title;
+    document.getElementById("vmGameResultText").textContent=
+      "Puanın: "+vmScore+" / 3. "+message;
+
+    document.getElementById("vmGameResultEmoji").textContent=emoji;
+  }
+
+  /* 12. OYUNU KAPAT */
+  function vmCloseGame(){
+    clearInterval(vmTimer);
+    vmGameActive=false;
+    document.getElementById("vmGameOverlay").style.display="none";
+    runner.classList.remove("vm-jump");
+  }
+
+})();
+</script>
 </body>
 </html>
