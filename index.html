@@ -3043,47 +3043,14 @@ function chemSetStage(stage) {
 }
   
 /* OYUN ALANINI YAN YANA DÜZENLE */
-*:has(> .cat-stage):has(> #vmGamePanel) {
-  display: grid !important;
-  grid-template-columns: minmax(180px, 0.8fr) minmax(300px, 1.2fr);
-  align-items: center;
-  gap: 24px;
-  width: min(900px, 95%);
-  margin-inline: auto;
+.vm-play-area{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:28px;width:min(1000px,100%);margin-top:5px}
+.vm-play-area .cat-stage{flex:0 1 340px;width:min(340px,85vw);margin-top:0}
+.vm-play-area #vmGamePanel{flex:1 1 400px;max-width:480px;max-height:75vh;overflow-y:auto;margin:0}
+@media(max-width:760px){
+  .vm-play-area{flex-direction:column;gap:14px}
+  .vm-play-area .cat-stage{flex:none;width:min(240px,70vw)}
+  .vm-play-area #vmGamePanel{flex:none;width:100%;max-width:100%;max-height:none}
 }
-
-.cat-stage {
-  width: 100% !important;
-  max-width: 340px;
-  margin: 0 auto !important;
-}
-
-#vmGamePanel {
-  width: 100% !important;
-  max-width: 480px;
-  max-height: 75vh;
-  overflow-y: auto;
-  margin: 0 auto !important;
-  box-sizing: border-box;
-}
-
-/* Telefon ve dar ekranlar */
-@media (max-width: 650px) {
-  *:has(> .cat-stage):has(> #vmGamePanel) {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .cat-stage {
-    max-width: 230px;
-  }
-
-  #vmGamePanel {
-    max-width: 100%;
-    max-height: none;
-  }
-}
-
 </style>
 
 <script>
@@ -3130,7 +3097,11 @@ function chemSetStage(stage) {
       <button type="button" id="vmGameRestart">↻ Yeniden oyna</button>
     </div>
   `;
-  catStage.parentElement.appendChild(panel);
+const playArea = document.createElement("div");
+playArea.className = "vm-play-area";
+catStage.parentNode.insertBefore(playArea, catStage);
+playArea.appendChild(catStage);
+playArea.appendChild(panel);
 
   const $ = id => document.getElementById(id);
 
